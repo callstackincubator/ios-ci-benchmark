@@ -5,6 +5,7 @@ import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 const remote = process.platform === 'linux';
 const result = {
   framework: 'e2e',
+  verifyInputs: process.env.BENCH_VERIFY_INPUTS === 'true',
   cases: Number(process.env.BENCH_CASES ?? 1),
   target: process.env.BENCH_TARGET,
   host: process.env.BENCH_HOST,
