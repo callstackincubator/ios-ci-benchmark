@@ -1,0 +1,53 @@
+name: iOS checkout
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        type: choice
+        options: [macos, linux, both]
+        default: macos
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: ios-benchmark
+  cancel-in-progress: false
+jobs:
+  checkout:
+    if: github.ref == 'refs/heads/main'
+    strategy:
+      fail-fast: false
+      matrix:
+        target: ${{ fromJSON(inputs.target == 'both' && '["macos","linux"]' || inputs.target == 'macos' && '["macos"]' || '["linux"]') }}
+    runs-on: ${{ matrix.target == 'macos' && 'blacksmith-6vcpu-macos-26' || 'blacksmith-2vcpu-ubuntu-2404' }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Install tools
+        run: |
+          npm ci --ignore-scripts
+          ./node_modules/.bin/agent-device plugins add @agent-device/replay@0.22.4
+          if [ "$RUNNER_OS" = Linux ]; then
+            ./node_modules/.bin/agent-device plugins add @agent-device/router@0.22.4
+          fi
+      - name: Fetch verified Release app
+        run: |
+          curl -fsSL --retry 2 "https://github.com/$GITHUB_REPOSITORY/releases/download/fixture-v1/binary.tar.gz" -o binary.tar.gz
+          echo "53a687c03d0ee573d07d80ab52502c3d3b861ad4f639f8250280747727331a6f  binary.tar.gz" | shasum -a 256 -c -
+          tar xzf binary.tar.gz
+      - name: Measure checkout
+        env:
+          AGENT_DEVICE_CLOUD_API_KEY: ${{ matrix.target == 'linux' && secrets.AGENT_DEVICE_CLOUD_API_KEY || '' }}
+          AGENT_DEVICE_SESSION: benchmark
+        run: node benchmark.mjs
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: timing-${{ matrix.target }}
+          path: result.json
