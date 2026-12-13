@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
 
 const remote = process.platform === 'linux';
-const result = { runner: process.platform, run: process.env.GITHUB_RUN_ID, commit: process.env.GITHUB_SHA, ms: {} };
+const result = { host: process.env.BENCH_HOST, runner: process.platform, run: process.env.GITHUB_RUN_ID, commit: process.env.GITHUB_SHA, ms: {} };
 const cli = './node_modules/.bin/agent-device';
 function measure(name, args) {
   const start = performance.now();

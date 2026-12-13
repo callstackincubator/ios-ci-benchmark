@@ -2,6 +2,12 @@ name: iOS checkout
 on:
   workflow_dispatch:
     inputs:
+      host:
+        description: Only Blacksmith runs count towards the benchmark
+        type: choice
+        options: [blacksmith, github-smoke]
+        default: blacksmith
+        required: true
       target:
         type: choice
         options: [macos, linux, both]
@@ -10,7 +16,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: ios-benchmark
+  group: ios-benchmark-${{ inputs.host }}
   cancel-in-progress: false
 jobs:
   checkout:
@@ -19,7 +25,7 @@ jobs:
       fail-fast: false
       matrix:
         target: ${{ fromJSON(inputs.target == 'both' && '["macos","linux"]' || inputs.target == 'macos' && '["macos"]' || '["linux"]') }}
-    runs-on: ${{ matrix.target == 'macos' && 'blacksmith-6vcpu-macos-26' || 'blacksmith-2vcpu-ubuntu-2404' }}
+    runs-on: ${{ inputs.host == 'github-smoke' && (matrix.target == 'macos' && 'macos-26' || 'ubuntu-24.04') || (matrix.target == 'macos' && 'blacksmith-6vcpu-macos-26' || 'blacksmith-2vcpu-ubuntu-2404') }}
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
@@ -44,6 +50,7 @@ jobs:
       - name: Measure checkout
         env:
           AGENT_DEVICE_CLOUD_API_KEY: ${{ matrix.target == 'linux' && secrets.AGENT_DEVICE_CLOUD_API_KEY || '' }}
+          BENCH_HOST: ${{ inputs.host }}
           AGENT_DEVICE_SESSION: benchmark
         run: node benchmark.mjs
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
