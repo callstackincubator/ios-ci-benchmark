@@ -1,3 +1,4 @@
+import { checkout } from './checkout.mjs';
 import { execFileSync } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
 
@@ -18,7 +19,7 @@ function measure(name, args) {
       const detail = e.details?.reason;
       if (/^[a-z0-9_-]{1,60}$/.test(detail ?? '')) console.error('Reason:', detail);
       if (Number.isInteger(e.details?.line)) console.error('Script line:',e.details.line);
-      if (remote && name === 'checkout') {
+      if (remote && name.startsWith('step')) {
         const terms = ['plugin','session','platform','target','requires','not supported','app','bundle','file','path','flag','wait','timeout','open','selector','missing','replay','cloud','device','script','driver','provider','connect','local','remote','context','command','lease','daemon','invalid','unsupported','ios','not found','argument'];
         console.error('Diagnostic categories:',terms.filter(t => e.message?.toLowerCase().includes(t)));
       }
@@ -53,12 +54,17 @@ try {
   }
   measure('install', ['install','./AgentDeviceTester.app', ...local]);
   if (!remote) measure('prepare', ['prepare','ios-runner', ...local,'--timeout','420000']);
-  measure('checkout', ['replay','checkout.ad', ...local]);
+  const checkoutStart = performance.now();
+  try {
+    checkout.forEach((args, i) => measure('step'+(i+1)+'-'+args[0], i === 0 ? [...args,...local] : args));
+  } finally {
+    result.ms.checkout = Math.round(performance.now() - checkoutStart);
+  }
   result.passed = true;
 } finally {
   try {
     if (remote && process.env.AGENT_DEVICE_CLOUD_API_KEY) measure('disconnect', ['disconnect']);
-    if (!remote && result.ms.checkout) measure('close', ['close']);
+    if (!remote && result.ms.checkout) measure('close', ['close','com.callstack.agentdevicelab',...local]);
   } finally {
     result.elapsedMs = Math.round(performance.now() - start);
     result.success = !!result.passed && !process.exitCode;

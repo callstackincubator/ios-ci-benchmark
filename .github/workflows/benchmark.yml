@@ -38,7 +38,6 @@ jobs:
       - name: Install tools
         run: |
           npm ci --ignore-scripts
-          ./node_modules/.bin/agent-device plugins add @agent-device/replay@0.22.4
           if [ "$RUNNER_OS" = Linux ]; then
             ./node_modules/.bin/agent-device plugins add @agent-device/router@0.22.4
           fi
