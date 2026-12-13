@@ -5,6 +5,7 @@ import { deviceRouter } from './devicerouter.ts';
 const session = 'benchmark';
 export default defineConfig({
   workers: 1,
+  trace: "off",
   retries: 0,
   timeout: 150_000,
   assertionTimeout: 15_000,
