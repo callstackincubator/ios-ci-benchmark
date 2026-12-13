@@ -62,7 +62,8 @@ export function deviceRouter(session: string): DeviceProvider {
       root = mkdtempSync(join(tmpdir(), 'e2e-router-'));
       try {
         const booking = run(['connect', 'cloud', '--platform', 'ios', '--vendor', vendor,
-          '--device', vendor === 'limrun' ? 'iphone' : 'iphone-17e', '--os', 'iOS 26', '--max-minutes', '5'], env);
+          ...(vendor === 'runcloud' ? [] : ['--device', vendor === 'limrun' ? 'iphone' : 'iphone-17e', '--os', 'iOS 26']),
+          '--max-minutes', '5'], env);
         id = booking.cloudSessionId;
         if (!id || booking.vendor !== vendor) throw Error('Unexpected booking');
         const lease = { id: session + '-0', installedApp: app };
