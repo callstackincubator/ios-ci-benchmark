@@ -99,7 +99,7 @@ export function deviceRouter(session: string): DeviceProvider {
               ? []
               : ['--device', vendor === 'limrun' ? 'iphone' : 'iphone-17', '--os', 'iOS 26']),
             '--max-minutes',
-            '5',
+            env.BENCH_CASES === '10' ? '15' : '5',
           ],
           env,
         );

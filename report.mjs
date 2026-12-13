@@ -37,6 +37,8 @@ for (const id of ids) {
         throw Error('Inconsistent result');
       Object.assign(entry, {
         framework: data.framework,
+        cases: data.cases,
+        caseMs: data.caseMs,
         host: data.host,
         phasesMs: data.ms,
         elapsedMs: data.elapsedMs,

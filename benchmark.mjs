@@ -5,6 +5,7 @@ import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 const remote = process.platform === 'linux';
 const result = {
   framework: 'e2e',
+  cases: process.env.BENCH_CASES === '10' ? 10 : 1,
   target: process.env.BENCH_TARGET,
   host: process.env.BENCH_HOST,
   runner: process.platform,
@@ -36,7 +37,7 @@ try {
     );
     await ensureDaemon();
   }
-  const run = spawnSync('./node_modules/.bin/e2e', ['run'], { encoding: 'utf8', timeout: 720000 });
+  const run = spawnSync('./node_modules/.bin/e2e', ['run'], { encoding: 'utf8', timeout: 1080000 });
   const log = run.stdout + '\n' + run.stderr;
   if (!remote) console.log(log);
   if (run.status !== 0) {
@@ -81,10 +82,19 @@ try {
     );
     throw Error('e2e failed');
   }
-  const timing = JSON.parse(readFileSync('checkout-time.json', 'utf8'));
-  result.ms.setup = timing.start - start;
-  result.ms.checkout = timing.end - timing.start;
-  result.ms.cleanup = Date.now() - timing.end;
+  const timings = readFileSync('checkout-time.json', 'utf8')
+    .trim()
+    .split('\n')
+    .map((line) => JSON.parse(line));
+  if (
+    timings.length !== result.cases ||
+    timings.some((t, i) => t.index !== i || t.end <= t.start || (i && t.start < timings[i - 1].end))
+  )
+    throw Error('Incomplete or overlapping checkout cases');
+  result.caseMs = timings.map((t) => t.end - t.start);
+  result.ms.setup = timings[0].start - start;
+  result.ms.checkout = timings.at(-1).end - timings[0].start;
+  result.ms.cleanup = Date.now() - timings.at(-1).end;
   result.success = true;
 } finally {
   if (remote && existsSync('cloud-time.json'))

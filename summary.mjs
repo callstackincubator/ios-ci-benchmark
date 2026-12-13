@@ -25,6 +25,7 @@ for (const file of files) {
   rows.push(...batch);
 }
 assert.equal(new Set(rows.map((j) => j.commit)).size, 1, 'Mixed revisions');
+assert(new Set(rows.filter((j) => j.framework).map((j) => j.cases ?? 1)).size <= 1, 'Mixed suite sizes');
 function median(values) {
   const sorted = [...values].sort((a, b) => a - b);
   const i = Math.floor(sorted.length / 2);
@@ -40,6 +41,7 @@ for (const target of mobile ? targets : ['macos', 'linux']) {
     assert.equal(j.host, 'blacksmith');
     if (mobile) {
       assert.equal(j.framework, 'e2e');
+      if (j.cases) assert.equal(j.caseMs?.length, j.cases);
       const { setup, checkout, cleanup } = j.phasesMs;
       assert([setup, checkout, cleanup].every((v) => Number.isFinite(v) && v >= 0));
       assert(Math.abs(setup + checkout + cleanup - j.elapsedMs) < 1000, 'Inconsistent timing boundaries');
