@@ -14,21 +14,30 @@ export function deviceRouter(session: string): DeviceProvider {
   function run(args: string[], env: NodeJS.ProcessEnv) {
     const start = Date.now();
     try {
-      const result = execFileSync('./node_modules/.bin/agent-device',
+      const result = execFileSync(
+        './node_modules/.bin/agent-device',
         [...args, '--state-dir', root, '--session', session + '-0', '--json'],
-        { env, timeout: 150_000, stdio: 'pipe', encoding: 'utf8' });
+        { env, timeout: 150_000, stdio: 'pipe', encoding: 'utf8' },
+      );
       return JSON.parse(result).data;
     } catch (error) {
-      let reason, tags: string[] = [];
+      let reason;
       try {
         const failure = JSON.parse((error as { stdout: string }).stdout).error;
         reason = failure.details?.reason ?? failure.code;
-        const words = 'requires required unsupported platform provider hosted plugin version install available missing disabled field device name cloud session configuration runcloud vendor ios os target daemon transport invalid request argument flag limit maximum minutes scope malformed attachment url token compatible credentials environment simulator region api start connect account offer backend server capacity lease feature enabled plan iphone valid runtime linux executable command capability app rejected access choice not supported cannot found unavailable has needs value port macos android workspace browser binaries dependency dependencies dependency failed quota price max duration timeout remaining balance model permission denied readiness runtime file path'.split(' ');
-        tags = String(failure.message).toLowerCase().split(/[^a-z]+/).filter(word => words.includes(word));
       } catch {}
-      const known = ['concurrency_limit', 'device_unavailable', 'insufficient_balance', 'account_throttled',
-        'provider_unavailable', 'vendor_unavailable', 'COMMAND_FAILED', 'INVALID_ARGS', 'UNSUPPORTED_OPERATION'];
-      if (known.includes(reason)) writeFileSync('failure-code.txt', [reason, ...tags].join(' '));
+      const known = [
+        'concurrency_limit',
+        'device_unavailable',
+        'insufficient_balance',
+        'account_throttled',
+        'provider_unavailable',
+        'vendor_unavailable',
+        'COMMAND_FAILED',
+        'INVALID_ARGS',
+        'UNSUPPORTED_OPERATION',
+      ];
+      if (known.includes(reason)) writeFileSync('failure-code.txt', reason);
       throw Error(args[0] + ' failed');
     } finally {
       ms[args[0]] = Date.now() - start;
@@ -36,8 +45,14 @@ export function deviceRouter(session: string): DeviceProvider {
     }
   }
   async function status(key: string, attach = false) {
-    const response = await fetch(origin + '/v1/sessions/' + encodeURIComponent(id!) + (attach ? '?attach=1' : ''),
-      { headers: { authorization: 'Bearer ' + key }, redirect: 'error', signal: AbortSignal.timeout(12000) });
+    const response = await fetch(
+      origin + '/v1/sessions/' + encodeURIComponent(id!) + (attach ? '?attach=1' : ''),
+      {
+        headers: { authorization: 'Bearer ' + key },
+        redirect: 'error',
+        signal: AbortSignal.timeout(12000),
+      },
+    );
     if (!response.ok) throw Error('Session lookup failed');
     const data = await response.json();
     if (data.id !== id) throw Error('Unexpected booking');
@@ -59,26 +74,57 @@ export function deviceRouter(session: string): DeviceProvider {
       const { env, platform, slots, slot, appPath, app } = request;
       const vendor = env.BENCH_TARGET;
       const key = env.AGENT_DEVICE_CLOUD_API_KEY;
-      if (!appPath || !app || platform !== 'ios' || slots !== 1 || slot !== 0 || !key ||
-          !vendor || !['limrun', 'expo', 'runcloud'].includes(vendor)) throw Error('Invalid worker configuration');
+      if (
+        !appPath ||
+        !app ||
+        platform !== 'ios' ||
+        slots !== 1 ||
+        slot !== 0 ||
+        !key ||
+        !vendor ||
+        !['limrun', 'expo', 'runcloud'].includes(vendor)
+      )
+        throw Error('Invalid worker configuration');
       root = mkdtempSync(join(tmpdir(), 'e2e-router-'));
       try {
-        const booking = run(['connect', 'cloud', '--platform', 'ios', '--vendor', vendor,
-          ...(vendor === 'runcloud' ? [] : ['--device', vendor === 'limrun' ? 'iphone' : 'iphone-17', '--os', 'iOS 26']),
-          '--max-minutes', '5'], env);
+        const booking = run(
+          [
+            'connect',
+            'cloud',
+            '--platform',
+            'ios',
+            '--vendor',
+            vendor,
+            ...(vendor === 'runcloud'
+              ? []
+              : ['--device', vendor === 'limrun' ? 'iphone' : 'iphone-17', '--os', 'iOS 26']),
+            '--max-minutes',
+            '5',
+          ],
+          env,
+        );
         id = booking.cloudSessionId;
         if (!id || booking.vendor !== vendor) throw Error('Unexpected booking');
         const lease = { id: session + '-0', installedApp: app };
         if (vendor === 'expo') {
           const start = Date.now();
           const { attach } = await status(key, true);
-          if (attach?.kind !== 'agent-device-daemon' || !attach.daemonAuthToken ||
-              new URL(attach.daemonBaseUrl).protocol !== 'https:') throw Error('Missing Expo daemon');
+          if (
+            attach?.kind !== 'agent-device-daemon' ||
+            !attach.daemonAuthToken ||
+            new URL(attach.daemonBaseUrl).protocol !== 'https:'
+          )
+            throw Error('Missing Expo daemon');
           ms.attach = Date.now() - start;
           const install = Date.now();
           try {
-            return await installLeasedApp(request, { id: lease.id, daemon: {
-              baseUrl: attach.daemonBaseUrl, authToken: attach.daemonAuthToken } });
+            return await installLeasedApp(request, {
+              id: lease.id,
+              daemon: {
+                baseUrl: attach.daemonBaseUrl,
+                authToken: attach.daemonAuthToken,
+              },
+            });
           } finally {
             ms.install = Date.now() - install;
             save();
@@ -90,10 +136,24 @@ export function deviceRouter(session: string): DeviceProvider {
         if (dirs.length !== 1 || !booking.leaseId) throw Error('Missing hosted lease');
         const { tenant, runId, leaseId, leaseBackend, leaseProvider } = booking;
         const { clientId, deviceKey } = JSON.parse(readFileSync(booking.remoteConfig, 'utf8'));
-        return { ...lease, client: { stateDir: dirs[0], ...clientId && { clientId }, ...deviceKey && { deviceKey },
-          tenant, runId, leaseId, leaseBackend, leaseProvider, sessionIsolation: 'tenant' } };
+        return {
+          ...lease,
+          client: {
+            stateDir: dirs[0],
+            ...(clientId && { clientId }),
+            ...(deviceKey && { deviceKey }),
+            tenant,
+            runId,
+            leaseId,
+            leaseBackend,
+            leaseProvider,
+            sessionIsolation: 'tenant',
+          },
+        };
       } catch (error) {
-        await disconnect(env).catch(() => { throw Error('Failed to clean up booking'); });
+        await disconnect(env).catch(() => {
+          throw Error('Failed to clean up booking');
+        });
         throw error;
       }
     },

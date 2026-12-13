@@ -1,0 +1,77 @@
+[
+  {
+    "run": "https://github.com/callstackincubator/ios-ci-benchmark/actions/runs/49153129210",
+    "commit": "f8594daf2d9f302750c2442b91e7052488136528",
+    "target": "expo",
+    "conclusion": "success",
+    "jobSeconds": 79,
+    "framework": "e2e",
+    "host": "blacksmith",
+    "phasesMs": {
+      "setup": 46232,
+      "checkout": 20040,
+      "cleanup": 1558,
+      "connect": 22836,
+      "attach": 361,
+      "install": 7098,
+      "disconnect": 583,
+      "billed": 49000
+    },
+    "elapsedMs": 67830
+  },
+  {
+    "run": "https://github.com/callstackincubator/ios-ci-benchmark/actions/runs/49153129210",
+    "commit": "f8594daf2d9f302750c2442b91e7052488136528",
+    "target": "macos",
+    "conclusion": "success",
+    "jobSeconds": 102,
+    "framework": "e2e",
+    "host": "blacksmith",
+    "phasesMs": {
+      "setup": 54615,
+      "checkout": 23373,
+      "cleanup": 983
+    },
+    "elapsedMs": 78971,
+    "runtime": "iOS 26.5",
+    "model": "iPhone 16 Pro"
+  },
+  {
+    "run": "https://github.com/callstackincubator/ios-ci-benchmark/actions/runs/49153129210",
+    "commit": "f8594daf2d9f302750c2442b91e7052488136528",
+    "target": "runcloud",
+    "conclusion": "success",
+    "jobSeconds": 61,
+    "framework": "e2e",
+    "host": "blacksmith",
+    "phasesMs": {
+      "setup": 14766,
+      "checkout": 35071,
+      "cleanup": 1262,
+      "connect": 3795,
+      "install": 10483,
+      "disconnect": 726,
+      "billed": 48000
+    },
+    "elapsedMs": 51099
+  },
+  {
+    "run": "https://github.com/callstackincubator/ios-ci-benchmark/actions/runs/49153129210",
+    "commit": "f8594daf2d9f302750c2442b91e7052488136528",
+    "target": "limrun",
+    "conclusion": "success",
+    "jobSeconds": 51,
+    "framework": "e2e",
+    "host": "blacksmith",
+    "phasesMs": {
+      "setup": 19309,
+      "checkout": 18612,
+      "cleanup": 2091,
+      "connect": 2296,
+      "install": 2863,
+      "disconnect": 658,
+      "billed": 38000
+    },
+    "elapsedMs": 40012
+  }
+]

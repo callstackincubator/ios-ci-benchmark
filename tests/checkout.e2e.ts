@@ -3,7 +3,7 @@ import { expect } from 'e2e';
 import { writeFileSync } from 'node:fs';
 
 beforeAll(async ({ device }) => {
-  if (process.platform !== "linux") await device.installApp();
+  if (process.platform !== 'linux') await device.installApp();
 });
 
 test('Ada checks out with pickup and cash', async ({ app, screen }) => {

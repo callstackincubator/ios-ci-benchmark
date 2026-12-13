@@ -1,0 +1,19 @@
+[
+  {
+    "run": "https://github.com/callstackincubator/ios-ci-benchmark/actions/runs/49152073403",
+    "commit": "7ca44762732df14480c65bf9a855cec7dbf36afb",
+    "target": "expo",
+    "conclusion": "failure",
+    "jobSeconds": 144,
+    "framework": "e2e",
+    "host": "blacksmith",
+    "phasesMs": {
+      "connect": 76849,
+      "attach": 340,
+      "install": 10008,
+      "disconnect": 520,
+      "billed": 60000
+    },
+    "elapsedMs": 132798
+  }
+]

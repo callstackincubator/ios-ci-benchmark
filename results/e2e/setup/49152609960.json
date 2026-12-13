@@ -1,0 +1,18 @@
+[
+  {
+    "run": "https://github.com/callstackincubator/ios-ci-benchmark/actions/runs/49152609960",
+    "commit": "4fb36afdd0b51c450de8f35e149c4c5bef54401f",
+    "target": "runcloud",
+    "conclusion": "failure",
+    "jobSeconds": 86,
+    "framework": "e2e",
+    "host": "blacksmith",
+    "phasesMs": {
+      "connect": 2866,
+      "install": 8807,
+      "disconnect": 769,
+      "billed": 73000
+    },
+    "elapsedMs": 75249
+  }
+]

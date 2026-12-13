@@ -1,0 +1,71 @@
+[
+  {
+    "run": "https://github.com/callstackincubator/ios-ci-benchmark/actions/runs/49152413382",
+    "commit": "bd59332b82cc8371eb357f821a7c03d8b854cee0",
+    "target": "macos",
+    "conclusion": "success",
+    "jobSeconds": 103,
+    "framework": "e2e",
+    "host": "blacksmith",
+    "phasesMs": {
+      "setup": 61039,
+      "checkout": 24641,
+      "cleanup": 833
+    },
+    "elapsedMs": 86513,
+    "runtime": "iOS 26.5",
+    "model": "iPhone 16 Pro"
+  },
+  {
+    "run": "https://github.com/callstackincubator/ios-ci-benchmark/actions/runs/49152413382",
+    "commit": "bd59332b82cc8371eb357f821a7c03d8b854cee0",
+    "target": "runcloud",
+    "conclusion": "failure",
+    "jobSeconds": 53,
+    "framework": "e2e",
+    "host": "blacksmith",
+    "phasesMs": {
+      "connect": 3540,
+      "install": 10905,
+      "disconnect": 699,
+      "billed": 40000
+    },
+    "elapsedMs": 42367
+  },
+  {
+    "run": "https://github.com/callstackincubator/ios-ci-benchmark/actions/runs/49152413382",
+    "commit": "bd59332b82cc8371eb357f821a7c03d8b854cee0",
+    "target": "expo",
+    "conclusion": "failure",
+    "jobSeconds": 159,
+    "framework": "e2e",
+    "host": "blacksmith",
+    "phasesMs": {
+      "connect": 104050,
+      "attach": 315,
+      "install": 15223,
+      "disconnect": 499,
+      "billed": 60000
+    },
+    "elapsedMs": 147938
+  },
+  {
+    "run": "https://github.com/callstackincubator/ios-ci-benchmark/actions/runs/49152413382",
+    "commit": "bd59332b82cc8371eb357f821a7c03d8b854cee0",
+    "target": "limrun",
+    "conclusion": "success",
+    "jobSeconds": 52,
+    "framework": "e2e",
+    "host": "blacksmith",
+    "phasesMs": {
+      "setup": 19686,
+      "checkout": 18886,
+      "cleanup": 2060,
+      "connect": 2126,
+      "install": 3234,
+      "disconnect": 596,
+      "billed": 39000
+    },
+    "elapsedMs": 40632
+  }
+]

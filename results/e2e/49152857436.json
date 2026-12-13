@@ -1,0 +1,77 @@
+[
+  {
+    "run": "https://github.com/callstackincubator/ios-ci-benchmark/actions/runs/49152857436",
+    "commit": "f8594daf2d9f302750c2442b91e7052488136528",
+    "target": "limrun",
+    "conclusion": "success",
+    "jobSeconds": 52,
+    "framework": "e2e",
+    "host": "blacksmith",
+    "phasesMs": {
+      "setup": 20218,
+      "checkout": 18602,
+      "cleanup": 2064,
+      "connect": 2366,
+      "install": 3587,
+      "disconnect": 646,
+      "billed": 39000
+    },
+    "elapsedMs": 40884
+  },
+  {
+    "run": "https://github.com/callstackincubator/ios-ci-benchmark/actions/runs/49152857436",
+    "commit": "f8594daf2d9f302750c2442b91e7052488136528",
+    "target": "runcloud",
+    "conclusion": "success",
+    "jobSeconds": 68,
+    "framework": "e2e",
+    "host": "blacksmith",
+    "phasesMs": {
+      "setup": 11848,
+      "checkout": 43751,
+      "cleanup": 1433,
+      "connect": 3081,
+      "install": 8311,
+      "disconnect": 719,
+      "billed": 55000
+    },
+    "elapsedMs": 57032
+  },
+  {
+    "run": "https://github.com/callstackincubator/ios-ci-benchmark/actions/runs/49152857436",
+    "commit": "f8594daf2d9f302750c2442b91e7052488136528",
+    "target": "expo",
+    "conclusion": "success",
+    "jobSeconds": 76,
+    "framework": "e2e",
+    "host": "blacksmith",
+    "phasesMs": {
+      "setup": 43222,
+      "checkout": 19821,
+      "cleanup": 1487,
+      "connect": 20076,
+      "attach": 326,
+      "install": 7302,
+      "disconnect": 544,
+      "billed": 48000
+    },
+    "elapsedMs": 64530
+  },
+  {
+    "run": "https://github.com/callstackincubator/ios-ci-benchmark/actions/runs/49152857436",
+    "commit": "f8594daf2d9f302750c2442b91e7052488136528",
+    "target": "macos",
+    "conclusion": "success",
+    "jobSeconds": 104,
+    "framework": "e2e",
+    "host": "blacksmith",
+    "phasesMs": {
+      "setup": 59300,
+      "checkout": 26498,
+      "cleanup": 1054
+    },
+    "elapsedMs": 86852,
+    "runtime": "iOS 26.5",
+    "model": "iPhone 16 Pro"
+  }
+]
