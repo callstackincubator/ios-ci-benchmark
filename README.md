@@ -28,3 +28,13 @@ Use a fresh dispatch for each pair. The workflow also accepts `macos` or `linux`
 - For publication, use the same commit on both arms, retain failures and compare the median of several fresh pairs. Report job seconds alongside replay time. Cost per successful checkout should include failed attempts.
 
 The [upstream flow](https://github.com/callstack/agent-device/blob/7c1934fc035d41aa456a8e96af6f7f93191ee9af/examples/test-app/replays/checkout-form.ad) is adapted for a Release app with cleanup timed separately. The workflow verifies the [fixture archive](https://github.com/callstackincubator/ios-ci-benchmark/releases/tag/fixture-v1) against its SHA-256 digest before extraction.
+
+## Model a different device rate
+
+Use the Linux **job** duration and the device **billable** seconds separately. This example uses hypothetical durations. Adjust both billing units to the terms of your account. Units are either `minute` (round each job or session up) or `second` (round up to the next second).
+
+```sh
+node estimate.mjs --job-seconds 90 --device-seconds 50 --device-rate 0.08 --device-unit minute --runner-unit minute
+```
+
+This is a single-job list-price scenario before any discounts. Do not add this total to the report's estimate. It replaces it.
