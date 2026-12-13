@@ -39,6 +39,7 @@ for (const id of ids) {
         framework: data.framework,
         cases: data.cases,
         caseMs: data.caseMs,
+        caseProgress: data.caseProgress,
         host: data.host,
         phasesMs: data.ms,
         elapsedMs: data.elapsedMs,

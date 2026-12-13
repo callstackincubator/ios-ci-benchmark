@@ -40,6 +40,22 @@ try {
   const run = spawnSync('./node_modules/.bin/e2e', ['run'], { encoding: 'utf8', timeout: 1080000 });
   const log = run.stdout + '\n' + run.stderr;
   if (!remote) console.log(log);
+  const events = existsSync('checkout-time.json')
+    ? readFileSync('checkout-time.json', 'utf8')
+        .trim()
+        .split('\n')
+        .map((line) => JSON.parse(line))
+    : [];
+  const timings = events.filter((e) => e.stage === 'verified');
+  result.caseProgress = Array.from({ length: result.cases }, (_, index) => {
+    const event = events.findLast((e) => e.index === index);
+    return {
+      case: index + 1,
+      stages: events.filter((e) => e.index === index).map((e) => e.stage),
+      stage: event?.stage ?? 'not-started',
+      elapsedMs: event ? event.end - event.start : null,
+    };
+  });
   if (run.status !== 0) {
     // Never forward cloud daemon output, recordings or credentials to Actions.
     const keywords = [
@@ -82,10 +98,6 @@ try {
     );
     throw Error('e2e failed');
   }
-  const timings = readFileSync('checkout-time.json', 'utf8')
-    .trim()
-    .split('\n')
-    .map((line) => JSON.parse(line));
   if (
     timings.length !== result.cases ||
     timings.some((t, i) => t.index !== i || t.end <= t.start || (i && t.start < timings[i - 1].end))

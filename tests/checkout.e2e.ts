@@ -13,6 +13,12 @@ for (let i = 0; i < count; i++) {
   const name = names[i]!;
   test(`Case ${i + 1} - ${name} checks out with pickup and cash`, async ({ app, screen }) => {
     const start = Date.now();
+    const record = (stage: string) =>
+      appendFileSync(
+        'checkout-time.json',
+        JSON.stringify({ index: i, start, end: Date.now(), stage }) + '\n',
+      );
+    record('started');
     // Keep the simulator and installation, reset only the app's in-memory form state.
     if (i === 0) await app.open();
     else await app.restart();
@@ -33,9 +39,42 @@ for (let i = 0; i < count; i++) {
       momentum: 'none',
     });
     await expect(screen.getByText('Order summary')).toBeVisible();
-    await expect(
-      screen.getByText(new RegExp(name + ' chose pickup with cash payment[.]', 'i')),
-    ).toBeVisible();
-    appendFileSync('checkout-time.json', JSON.stringify({ index: i, start, end: Date.now() }) + '\n');
+    record('summary-visible');
+    const expected = screen.getByText(new RegExp(name + ' chose pickup with cash payment[.]', 'i'));
+    try {
+      await expect(expected).toBeVisible();
+    } catch (failure) {
+      // Only fixed categories from synthetic checkout data may leave this runner.
+      const messages = await screen
+        .getByText(/chose .* payment/i)
+        .allTextContents()
+        .catch(() => []);
+      const summary = messages
+        .map((text) => /([a-z ]*) chose (pickup|delivery) with (cash|card) payment/i.exec(text))
+        .find(Boolean);
+      if (summary) {
+        const actual = summary[1]!.trim().toLowerCase();
+        record(
+          actual === name.toLowerCase()
+            ? 'name-correct'
+            : actual.length < name.length
+              ? 'short-name'
+              : actual.length > name.length
+                ? 'long-name'
+                : 'other-name',
+        );
+        record(summary[2]!.toLowerCase() === 'pickup' ? 'pickup' : 'delivery');
+        record(summary[3]!.toLowerCase() === 'cash' ? 'cash' : 'card');
+      } else record('summary-text-absent');
+      try {
+        await screen.scrollUntilVisible(expected, { direction: 'down', momentum: 'none', timeout: 8000 });
+        await expect(expected).toBeVisible({ timeout: 2000 });
+        record('visible-after-scroll');
+      } catch {
+        record('still-missing');
+      }
+      throw failure;
+    }
+    record('verified');
   });
 }
