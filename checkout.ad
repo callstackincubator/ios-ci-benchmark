@@ -1,5 +1,5 @@
 context platform=ios timeout=60000
-env APP_TARGET="Agent Device Tester"
+env APP_TARGET="com.callstack.agentdevicelab"
 open "${APP_TARGET}" --relaunch
 wait "label=\"Form\"" 30000
 click "label=\"Form\""

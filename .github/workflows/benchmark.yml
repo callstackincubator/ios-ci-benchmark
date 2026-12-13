@@ -16,7 +16,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: ios-benchmark-${{ inputs.host }}
+  group: ios-benchmark-${{ inputs.host }}-${{ inputs.target }}
   cancel-in-progress: false
 jobs:
   checkout:

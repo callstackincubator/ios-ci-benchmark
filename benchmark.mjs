@@ -12,7 +12,17 @@ function measure(name, args) {
   } catch (error) {
     // Keep cloud URLs, session identifiers and raw CLI responses out of public logs.
     let reason = 'command failed';
-    try { reason = JSON.parse(error.stdout).error.code; } catch {}
+    try {
+      const e = JSON.parse(error.stdout).error;
+      reason = e.code;
+      const detail = e.details?.reason;
+      if (/^[a-z0-9_-]{1,60}$/.test(detail ?? '')) console.error('Reason:', detail);
+      if (Number.isInteger(e.details?.line)) console.error('Script line:',e.details.line);
+      if (remote && name === 'checkout') {
+        const terms = ['plugin','session','platform','target','requires','not supported','app','bundle','file','path','flag','wait','timeout','open','selector','missing','replay','cloud','device','script','driver','provider','connect','local','remote','context','command','lease','daemon','invalid','unsupported','ios','not found','argument'];
+        console.error('Diagnostic categories:',terms.filter(t => e.message?.toLowerCase().includes(t)));
+      }
+    } catch {}
     console.error(name, error.code, error.signal, /^[A-Z_0-9]+$/i.test(reason) ? reason : 'failed');
     if (!remote) console.error(error.stdout?.slice(-1800), error.stderr?.slice(-800));
     process.exitCode = 1;
@@ -43,7 +53,7 @@ try {
   }
   measure('install', ['install','./AgentDeviceTester.app', ...local]);
   if (!remote) measure('prepare', ['prepare','ios-runner', ...local,'--timeout','420000']);
-  measure('checkout', ['replay','checkout.ad','--keep-session', ...local]);
+  measure('checkout', ['replay','checkout.ad', ...local]);
   result.passed = true;
 } finally {
   try {
