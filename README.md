@@ -98,3 +98,7 @@ Ten cases exercise the same checkout with ten three-letter names and correspondi
 ## Earlier CLI benchmark
 
 The [original experiment](https://github.com/callstackincubator/ios-ci-benchmark/tree/799e0d2bc8e70aae0bda0f947cb9070b8c58d5de) ran 17 individual agent-device commands. Its [results](results/) are a separate sample. Use `node summary.mjs results/*.json` to reproduce that historical comparison.
+
+## Follow-up on the run.cloud assertion
+
+[Plugin issue #1](https://github.com/newly-app/run-cloud-agent-device/issues/1) tracks the intermittent confirmation mismatch. We added per-case stage logging, retaining the original assertion. Both diagnostic runs passed all ten cases ([405 seconds](https://github.com/callstackincubator/ios-ci-benchmark/actions/runs/49156988468) and [417 seconds](https://github.com/callstackincubator/ios-ci-benchmark/actions/runs/49157756975)). The added instrumentation changes timing. These [diagnostic results](results/diagnostics/) are separate from the fixed-revision comparison. The cause remains unconfirmed.

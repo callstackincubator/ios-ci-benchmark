@@ -1,0 +1,136 @@
+[
+  {
+    "run": "https://github.com/callstackincubator/ios-ci-benchmark/actions/runs/49156988468",
+    "commit": "dd52787cdfa1d14e94769087e7f08a64823e5547",
+    "target": "runcloud",
+    "conclusion": "success",
+    "jobSeconds": 405,
+    "framework": "e2e",
+    "cases": 10,
+    "caseMs": [
+      48605,
+      36037,
+      35036,
+      35855,
+      40053,
+      35552,
+      35772,
+      35300,
+      34451,
+      33824
+    ],
+    "caseProgress": [
+      {
+        "case": 1,
+        "stages": [
+          "started",
+          "summary-visible",
+          "verified"
+        ],
+        "stage": "verified",
+        "elapsedMs": 48605
+      },
+      {
+        "case": 2,
+        "stages": [
+          "started",
+          "summary-visible",
+          "verified"
+        ],
+        "stage": "verified",
+        "elapsedMs": 36037
+      },
+      {
+        "case": 3,
+        "stages": [
+          "started",
+          "summary-visible",
+          "verified"
+        ],
+        "stage": "verified",
+        "elapsedMs": 35036
+      },
+      {
+        "case": 4,
+        "stages": [
+          "started",
+          "summary-visible",
+          "verified"
+        ],
+        "stage": "verified",
+        "elapsedMs": 35855
+      },
+      {
+        "case": 5,
+        "stages": [
+          "started",
+          "summary-visible",
+          "verified"
+        ],
+        "stage": "verified",
+        "elapsedMs": 40053
+      },
+      {
+        "case": 6,
+        "stages": [
+          "started",
+          "summary-visible",
+          "verified"
+        ],
+        "stage": "verified",
+        "elapsedMs": 35552
+      },
+      {
+        "case": 7,
+        "stages": [
+          "started",
+          "summary-visible",
+          "verified"
+        ],
+        "stage": "verified",
+        "elapsedMs": 35772
+      },
+      {
+        "case": 8,
+        "stages": [
+          "started",
+          "summary-visible",
+          "verified"
+        ],
+        "stage": "verified",
+        "elapsedMs": 35300
+      },
+      {
+        "case": 9,
+        "stages": [
+          "started",
+          "summary-visible",
+          "verified"
+        ],
+        "stage": "verified",
+        "elapsedMs": 34451
+      },
+      {
+        "case": 10,
+        "stages": [
+          "started",
+          "summary-visible",
+          "verified"
+        ],
+        "stage": "verified",
+        "elapsedMs": 33824
+      }
+    ],
+    "host": "blacksmith",
+    "phasesMs": {
+      "setup": 22396,
+      "checkout": 370501,
+      "cleanup": 1264,
+      "connect": 3357,
+      "install": 18575,
+      "disconnect": 730,
+      "billed": 392000
+    },
+    "elapsedMs": 394161
+  }
+]
