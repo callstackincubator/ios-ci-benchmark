@@ -28,7 +28,7 @@ export function deviceRouter(session: string): DeviceProvider {
         const { tenant, runId, leaseId, leaseBackend, leaseProvider } = booking;
         const { clientId, deviceKey } = JSON.parse(readFileSync(booking.remoteConfig, "utf8"));
         return { id: session + '-0', installedApp: app,
-          client: { stateDir: dirs[0], clientId, deviceKey, tenant, runId, leaseId, leaseBackend, leaseProvider,
+          client: { stateDir: dirs[0], ...clientId && { clientId }, ...deviceKey && { deviceKey }, tenant, runId, leaseId, leaseBackend, leaseProvider,
             sessionIsolation: 'tenant' } };
       } catch (error) {
         run(['disconnect'], env);
