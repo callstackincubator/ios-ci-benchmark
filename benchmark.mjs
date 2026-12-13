@@ -7,13 +7,13 @@ const cli = './node_modules/.bin/agent-device';
 function measure(name, args) {
   const start = performance.now();
   try {
-    const output = execFileSync(cli, [...args, '--json'], {timeout: 180000, encoding:'utf8', stdio:'pipe'});
+    const output = execFileSync(cli, [...args, '--json'], {timeout: name === 'prepare' ? 465000 : 180000, encoding:'utf8', stdio:'pipe'});
     return JSON.parse(output);
   } catch (error) {
     // Keep cloud URLs, session identifiers and raw CLI responses out of public logs.
     let reason = 'command failed';
     try { reason = JSON.parse(error.stdout).error.code; } catch {}
-    console.error(name, /^[A-Z_0-9]+$/i.test(reason) ? reason : 'failed');
+    console.error(name, error.code, error.signal, /^[A-Z_0-9]+$/i.test(reason) ? reason : 'failed');
     if (!remote) console.error(error.stdout?.slice(-1800), error.stderr?.slice(-800));
     process.exitCode = 1;
     throw new Error(name + ' failed');
@@ -39,9 +39,10 @@ try {
     const id = simctl('create', 'Benchmark', 'com.apple.CoreSimulator.SimDeviceType.iPhone-16-Pro', ios.identifier);
     local = ['--platform','ios','--udid',id];
     result.ms.provision = Math.round(performance.now() - start);
-    measure('prepare', ['prepare','ios-runner', ...local,'--timeout','150000']);
+    measure('boot', ['boot', ...local,'--timeout','150000']);
   }
   measure('install', ['install','./AgentDeviceTester.app', ...local]);
+  if (!remote) measure('prepare', ['prepare','ios-runner', ...local,'--timeout','420000']);
   measure('checkout', ['replay','checkout.ad','--keep-session', ...local]);
   result.passed = true;
 } finally {
