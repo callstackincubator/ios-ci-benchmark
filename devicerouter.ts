@@ -18,14 +18,16 @@ export function deviceRouter(session: string): DeviceProvider {
         { env, timeout: 150_000, stdio: 'pipe', encoding: 'utf8' });
       return JSON.parse(result).data;
     } catch (error) {
-      let reason;
+      let reason, tags: string[] = [];
       try {
         const failure = JSON.parse((error as { stdout: string }).stdout).error;
         reason = failure.details?.reason ?? failure.code;
+        const words = 'requires required unsupported platform provider hosted plugin version install available missing disabled field device name cloud session configuration runcloud vendor ios os target daemon transport invalid request argument flag limit maximum minutes scope malformed attachment url token compatible credentials environment simulator region api start connect account offer backend server capacity lease feature enabled plan iphone valid runtime linux executable command capability app rejected access choice not supported cannot found unavailable has needs value port macos android workspace browser binaries dependency dependencies dependency failed quota price max duration timeout remaining balance model permission denied readiness runtime file path'.split(' ');
+        tags = String(failure.message).toLowerCase().split(/[^a-z]+/).filter(word => words.includes(word));
       } catch {}
       const known = ['concurrency_limit', 'device_unavailable', 'insufficient_balance', 'account_throttled',
         'provider_unavailable', 'vendor_unavailable', 'COMMAND_FAILED', 'INVALID_ARGS', 'UNSUPPORTED_OPERATION'];
-      if (known.includes(reason)) writeFileSync('failure-code.txt', reason);
+      if (known.includes(reason)) writeFileSync('failure-code.txt', [reason, ...tags].join(' '));
       throw Error(args[0] + ' failed');
     } finally {
       ms[args[0]] = Date.now() - start;
