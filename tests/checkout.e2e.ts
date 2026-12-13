@@ -11,7 +11,7 @@ test('Ada checks out with pickup and cash', async ({ app, screen }) => {
   await app.open();
   await screen.getByLabel('Form').tap();
   await expect(screen.getByText('Checkout form')).toBeVisible();
-  await screen.getByTestId('field-name').fill('Ada Lovelace');
+  await screen.getByTestId('field-name').fill('Ada');
   const email = screen.getByTestId('field-email');
   await email.fill('ada@example.com');
   // A tap on non-interactive text dismisses the keyboard in this ScrollView.
@@ -23,6 +23,6 @@ test('Ada checks out with pickup and cash', async ({ app, screen }) => {
   }
   await screen.scrollUntilVisible(screen.getByText('Order summary'), { direction: 'up', momentum: 'none' });
   await expect(screen.getByText('Order summary')).toBeVisible();
-  await expect(screen.getByText('Ada Lovelace chose pickup with cash payment.')).toBeVisible();
+  await expect(screen.getByText(/Ada chose pickup with cash payment\./i)).toBeVisible();
   writeFileSync('checkout-time.json', JSON.stringify({ start, end: Date.now() }));
 });

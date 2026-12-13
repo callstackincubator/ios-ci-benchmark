@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { globSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { installLeasedApp } from '@e2e-dev/mobile/lease';
 import type { DeviceProvider } from '@e2e-dev/mobile';
 
 const origin = 'https://cloud.agent-device.dev';
@@ -54,7 +55,8 @@ export function deviceRouter(session: string): DeviceProvider {
   }
   return {
     name: 'DeviceRouter',
-    async acquire({ env, platform, slots, slot, appPath, app }) {
+    async acquire(request) {
+      const { env, platform, slots, slot, appPath, app } = request;
       const vendor = env.BENCH_TARGET;
       const key = env.AGENT_DEVICE_CLOUD_API_KEY;
       if (!appPath || !app || platform !== 'ios' || slots !== 1 || slot !== 0 || !key ||
@@ -62,7 +64,7 @@ export function deviceRouter(session: string): DeviceProvider {
       root = mkdtempSync(join(tmpdir(), 'e2e-router-'));
       try {
         const booking = run(['connect', 'cloud', '--platform', 'ios', '--vendor', vendor,
-          ...(vendor === 'runcloud' ? [] : ['--device', vendor === 'limrun' ? 'iphone' : 'iphone-17e', '--os', 'iOS 26']),
+          ...(vendor === 'runcloud' ? [] : ['--device', vendor === 'limrun' ? 'iphone' : 'iphone-17', '--os', 'iOS 26']),
           '--max-minutes', '5'], env);
         id = booking.cloudSessionId;
         if (!id || booking.vendor !== vendor) throw Error('Unexpected booking');
@@ -73,8 +75,14 @@ export function deviceRouter(session: string): DeviceProvider {
           if (attach?.kind !== 'agent-device-daemon' || !attach.daemonAuthToken ||
               new URL(attach.daemonBaseUrl).protocol !== 'https:') throw Error('Missing Expo daemon');
           ms.attach = Date.now() - start;
-          run(['install', appPath], env);
-          return { ...lease, daemon: { baseUrl: attach.daemonBaseUrl, authToken: attach.daemonAuthToken } };
+          const install = Date.now();
+          try {
+            return await installLeasedApp(request, { id: lease.id, daemon: {
+              baseUrl: attach.daemonBaseUrl, authToken: attach.daemonAuthToken } });
+          } finally {
+            ms.install = Date.now() - install;
+            save();
+          }
         }
         run(['install', appPath], env);
         // agent-device 0.22.4 starts one hosted daemon inside this disposable worker's state root.
