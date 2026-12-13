@@ -23,14 +23,24 @@ function measure(name, args) {
   }
 }
 const start = performance.now();
+let local = [];
 try {
   if (remote) {
     if (!process.env.AGENT_DEVICE_CLOUD_API_KEY) throw new Error('Missing CI key');
     measure('connect', ['connect','cloud','--platform','ios','--vendor','limrun','--device','iphone','--os','iOS 26','--max-minutes','5']);
   } else {
-    measure('prepare', ['prepare','ios-runner','--platform','ios','--device','iPhone 16 Pro']);
+    const simctl = (...args) => execFileSync('xcrun', ['simctl', ...args], {encoding:'utf8'}).trim();
+    const ios = JSON.parse(simctl('list','runtimes','-j')).runtimes
+      .filter(r => r.isAvailable && r.name.startsWith('iOS 26.'))
+      .sort((a,b) => b.version.localeCompare(a.version, 'en', {numeric:true}))[0];
+    if (!ios) throw new Error('iOS 26 runtime required');
+    result.runtime = ios.name;
+    result.model = 'iPhone 16 Pro';
+    const id = simctl('create', 'Benchmark', 'com.apple.CoreSimulator.SimDeviceType.iPhone-16-Pro', ios.identifier);
+    local = ['--platform','ios','--udid',id];
+    result.ms.provision = Math.round(performance.now() - start);
+    measure('prepare', ['prepare','ios-runner', ...local,'--timeout','150000']);
   }
-  const local = remote ? [] : ['--platform','ios','--device','iPhone 16 Pro'];
   measure('install', ['install','./AgentDeviceTester.app', ...local]);
   measure('checkout', ['replay','checkout.ad','--keep-session', ...local]);
   result.passed = true;
