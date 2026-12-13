@@ -28,7 +28,7 @@ try {
   if (run.status !== 0) {
     // Never forward cloud daemon output, recordings or credentials to Actions.
     const keywords = ["Missing hosted lease","permission","denied","requires","refused","scope","tenant","bound","plugin","mismatch","unknown","not found","not configured","no longer","not permitted","No daemon","boot failed","prepare failed","install failed","not running","unsupported","not available","not supported","unable","action","beforeAll","failed to","No matching","timed out","missing","failed","not visible","device","attach","not installed","iOS","error","reason",'leased','released','booting','prepare','runner','install','connect','disconnect','lease','session','plugin','daemon','timeout','platform','invalid','unsupported','not found','Form','field-name','field-email','shipping-pickup','payment-cash','checkbox-agree','submit-order','Order summary','Ada Lovelace chose'];
-    console.error('e2e diagnostics', keywords.filter(s=>log.includes(s)), log.match(/\b[A-Z]{2,}_[A-Z_]{2,}\b/g)?.slice(0,8));
+    console.error('e2e diagnostics', keywords.filter(s=>log.includes(s)), log.replace(/\x1b\[[0-9;]*m/g,"").match(/\b[A-Z]{2,}_[A-Z_]{2,}\b/g)?.slice(0,8));
     throw Error('e2e failed');
   }
   const timing = JSON.parse(readFileSync('checkout-time.json','utf8'));

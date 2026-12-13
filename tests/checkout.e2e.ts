@@ -15,10 +15,11 @@ test('Ada checks out with pickup and cash', async ({ app, screen }) => {
   const email = screen.getByTestId('field-email');
   await email.fill('ada@example.com');
   await email.press('Enter');
-  await screen.getByTestId('shipping-pickup').tap();
-  await screen.getByTestId('payment-cash').tap();
-  await screen.getByTestId('checkbox-agree').tap();
-  await screen.getByTestId('submit-order').tap();
+  for (const id of ['shipping-pickup', 'payment-cash', 'checkbox-agree', 'submit-order']) {
+    const control = screen.getByTestId(id);
+    await screen.scrollUntilVisible(control, { momentum: 'none' });
+    await control.tap();
+  }
   await expect(screen.getByText('Order summary')).toBeVisible();
   await expect(screen.getByText('Ada Lovelace chose pickup with cash payment.')).toBeVisible();
   writeFileSync('checkout-time.json', JSON.stringify({ start, end: Date.now() }));

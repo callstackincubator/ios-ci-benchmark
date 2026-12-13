@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { globSync, mkdtempSync } from 'node:fs';
+import { globSync, mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { DeviceProvider } from '@e2e-dev/mobile';
@@ -26,8 +26,9 @@ export function deviceRouter(session: string): DeviceProvider {
         const dirs = globSync(join(root, 'cloud-connections', '*', 'daemon-*'));
         if (dirs.length !== 1 || !booking?.leaseId) throw Error('Missing hosted lease');
         const { tenant, runId, leaseId, leaseBackend, leaseProvider } = booking;
+        const { clientId, deviceKey } = JSON.parse(readFileSync(booking.remoteConfig, "utf8"));
         return { id: session + '-0', installedApp: app,
-          client: { stateDir: dirs[0], tenant, runId, leaseId, leaseBackend, leaseProvider,
+          client: { stateDir: dirs[0], clientId, deviceKey, tenant, runId, leaseId, leaseBackend, leaseProvider,
             sessionIsolation: 'tenant' } };
       } catch (error) {
         run(['disconnect'], env);
