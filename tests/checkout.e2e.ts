@@ -14,7 +14,8 @@ test('Ada checks out with pickup and cash', async ({ app, screen }) => {
   await screen.getByTestId('field-name').fill('Ada Lovelace');
   const email = screen.getByTestId('field-email');
   await email.fill('ada@example.com');
-  await email.press('Enter');
+  // A tap on non-interactive text dismisses the keyboard in this ScrollView.
+  await screen.getByText('Contact details').tap();
   for (const id of ['shipping-pickup', 'payment-cash', 'checkbox-agree', 'submit-order']) {
     const control = screen.getByTestId(id);
     await screen.scrollUntilVisible(control, { momentum: 'none' });
