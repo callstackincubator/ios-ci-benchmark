@@ -1,0 +1,114 @@
+[
+  {
+    "run": "https://github.com/callstackincubator/ios-ci-benchmark/actions/runs/49155593731",
+    "commit": "6df05035671f1c7d083b3f6909b89339491e1607",
+    "target": "expo",
+    "conclusion": "success",
+    "jobSeconds": 266,
+    "framework": "e2e",
+    "cases": 10,
+    "caseMs": [
+      18964,
+      18044,
+      18547,
+      17947,
+      20043,
+      17917,
+      17966,
+      17936,
+      19492,
+      19129
+    ],
+    "host": "blacksmith",
+    "phasesMs": {
+      "setup": 67310,
+      "checkout": 185997,
+      "cleanup": 1507,
+      "connect": 45028,
+      "attach": 325,
+      "install": 6582,
+      "disconnect": 516,
+      "billed": 213000
+    },
+    "elapsedMs": 254814
+  },
+  {
+    "run": "https://github.com/callstackincubator/ios-ci-benchmark/actions/runs/49155593731",
+    "commit": "6df05035671f1c7d083b3f6909b89339491e1607",
+    "target": "macos",
+    "conclusion": "success",
+    "jobSeconds": 244,
+    "framework": "e2e",
+    "cases": 10,
+    "caseMs": [
+      22858,
+      16968,
+      16334,
+      15935,
+      16240,
+      16373,
+      15980,
+      14939,
+      15881,
+      17091
+    ],
+    "host": "blacksmith",
+    "phasesMs": {
+      "setup": 58107,
+      "checkout": 168617,
+      "cleanup": 750
+    },
+    "elapsedMs": 227474,
+    "runtime": "iOS 26.5",
+    "model": "iPhone 16 Pro"
+  },
+  {
+    "run": "https://github.com/callstackincubator/ios-ci-benchmark/actions/runs/49155593731",
+    "commit": "6df05035671f1c7d083b3f6909b89339491e1607",
+    "target": "runcloud",
+    "conclusion": "failure",
+    "jobSeconds": 403,
+    "framework": "e2e",
+    "cases": 10,
+    "host": "blacksmith",
+    "phasesMs": {
+      "connect": 3310,
+      "install": 9965,
+      "disconnect": 778,
+      "billed": 389000
+    },
+    "elapsedMs": 391793
+  },
+  {
+    "run": "https://github.com/callstackincubator/ios-ci-benchmark/actions/runs/49155593731",
+    "commit": "6df05035671f1c7d083b3f6909b89339491e1607",
+    "target": "limrun",
+    "conclusion": "success",
+    "jobSeconds": 224,
+    "framework": "e2e",
+    "cases": 10,
+    "caseMs": [
+      19463,
+      20508,
+      18853,
+      18531,
+      20275,
+      18443,
+      18546,
+      18601,
+      18270,
+      18960
+    ],
+    "host": "blacksmith",
+    "phasesMs": {
+      "setup": 19849,
+      "checkout": 190465,
+      "cleanup": 2182,
+      "connect": 2015,
+      "install": 3570,
+      "disconnect": 658,
+      "billed": 211000
+    },
+    "elapsedMs": 212496
+  }
+]
