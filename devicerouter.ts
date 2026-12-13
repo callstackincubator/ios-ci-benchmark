@@ -9,13 +9,14 @@ export function deviceRouter(session: string): DeviceProvider {
   }
   return {
     name: 'DeviceRouter',
-    async acquire({ env, platform, slots, slot }) {
-      if (platform !== 'ios' || slots !== 1 || slot !== 0 || !env.AGENT_DEVICE_CLOUD_API_KEY)
+    async acquire({ env, platform, slots, slot, appPath, app }) {
+      if (!appPath || !app || platform !== 'ios' || slots !== 1 || slot !== 0 || !env.AGENT_DEVICE_CLOUD_API_KEY)
         throw Error('Expected one iOS worker and a DeviceRouter key');
       try {
         run(['connect', 'cloud', '--platform', 'ios', '--vendor', 'limrun',
           '--device', 'iphone', '--os', 'iOS 26', '--max-minutes', '5'], env);
-        return { id: 'benchmark-0', client: {} };
+        run(["install", appPath], env);
+        return { id: session + "-0", client: {}, installedApp: app };
       } catch (error) {
         run(['disconnect'], env);
         throw error;
