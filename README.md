@@ -6,6 +6,27 @@ Both Blacksmith jobs use the same prebuilt [Agent Device Tester](https://github.
 
 Manual runs only. See [the workflow](.github/workflows/benchmark.yml) for the exact setup. Linux requires a dedicated AGENT_DEVICE_CLOUD_API_KEY Actions secret and a funded account. Each cloud session is capped at five minutes. Treat all runs as potentially billable. Results are experimental.
 
+## Results · December 13, 2026
+
+All six jobs passed at [799e0d2](https://github.com/callstackincubator/ios-ci-benchmark/tree/799e0d2bc8e70aae0bda0f947cb9070b8c58d5de). The median Linux job finished 61 seconds sooner (58% less time) even though the checkout itself took about seven seconds longer. The short test benefited from skipping local simulator boot and XCTest preparation.
+
+| Median of three fresh jobs | macOS M4 · 6 vCPU | Linux x64 · 2 vCPU + Limrun |
+| --- | ---: | ---: |
+| Full job, excluding queue | 105 s | 44 s |
+| Simulator setup and install before opening app | 57.8 s | 5.6 s |
+| Checkout including app open | 20.3 s | 27.2 s |
+| Whole-minute list-price estimate | $0.160 | $0.084 |
+
+The rows are independent medians. Full jobs include tool setup, downloads and cleanup. The price scenario uses two macOS minutes versus one Linux minute and one Limrun minute. It excludes the original app build, setup experiments and any discounts. We did not verify invoices.
+
+| Blacksmith dispatch | macOS job | Linux job |
+| --- | ---: | ---: |
+| [1](https://github.com/callstackincubator/ios-ci-benchmark/actions/runs/49149499862) | 105 s | 44 s |
+| [2](https://github.com/callstackincubator/ios-ci-benchmark/actions/runs/49149630318) | 116 s | 44 s |
+| [3](https://github.com/callstackincubator/ios-ci-benchmark/actions/runs/49149743790) | 98 s | 44 s |
+
+See [raw timing data, scope and failed setup attempts](results/). Run `node summary.mjs results/*.json` to reproduce the comparison. This sample covers one short checkout on fresh runners. Reusing a simulator over a longer suite can change the outcome.
+
 ## Reproduce
 
 Run from a clone with GitHub CLI access to the repository. The Blacksmith GitHub App must be enabled for that repo. The benchmark runs only on the main branch. No pull request can dispatch it automatically.
@@ -27,7 +48,7 @@ Use a fresh dispatch for each pair. The workflow also accepts `macos` or `linux`
 - For another provider, multiply its per-minute price by its billable time in minutes using its own rounding rule. Holding duration constant models a price change only. Startup, install and test speed can differ.
 - For publication, use the same commit on both arms, retain failures and compare the median of several fresh pairs. Report job seconds alongside checkout time. Cost per successful checkout should include failed attempts.
 
-The [upstream flow](https://github.com/callstack/agent-device/blob/7c1934fc035d41aa456a8e96af6f7f93191ee9af/examples/test-app/checkouts/checkout-form.ad) is adapted for a Release app with cleanup timed separately. The workflow verifies the [fixture archive](https://github.com/callstackincubator/ios-ci-benchmark/releases/tag/fixture-v1) against its SHA-256 digest before extraction.
+The [upstream flow](https://github.com/callstack/agent-device/blob/7c1934fc035d41aa456a8e96af6f7f93191ee9af/examples/test-app/replays/checkout-form.ad) is adapted for a Release app with cleanup timed separately. The workflow verifies the [fixture archive](https://github.com/callstackincubator/ios-ci-benchmark/releases/tag/fixture-v1) against its SHA-256 digest before extraction.
 
 ## Model a different device rate
 
