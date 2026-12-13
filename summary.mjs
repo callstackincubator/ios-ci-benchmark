@@ -24,6 +24,7 @@ for (const file of files) {
   seen.add(batch[0].run);
   rows.push(...batch);
 }
+assert(!rows.some((j) => j.verifyInputs), 'Input verification is diagnostic only');
 assert.equal(new Set(rows.map((j) => j.commit)).size, 1, 'Mixed revisions');
 assert(new Set(rows.filter((j) => j.framework).map((j) => j.cases ?? 1)).size <= 1, 'Mixed suite sizes');
 function median(values) {

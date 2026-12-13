@@ -8,6 +8,10 @@ on:
         options: [blacksmith, github-smoke]
         default: blacksmith
         required: true
+      verify_inputs:
+        description: Diagnose field and choice state before submission (exclude from timings)
+        type: boolean
+        default: false
       cases:
         description: Checkout cases sharing one simulator
         type: choice
@@ -54,6 +58,7 @@ jobs:
       - name: Measure checkout
         env:
           AGENT_DEVICE_CLOUD_API_KEY: ${{ matrix.target != 'macos' && secrets.AGENT_DEVICE_CLOUD_API_KEY || '' }}
+          BENCH_VERIFY_INPUTS: ${{ inputs.verify_inputs }}
           BENCH_CASES: ${{ inputs.cases }}
           BENCH_TARGET: ${{ matrix.target }}
           BENCH_HOST: ${{ inputs.host }}

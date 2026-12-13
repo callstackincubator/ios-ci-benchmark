@@ -7,6 +7,7 @@ beforeAll(async ({ device }) => {
 });
 
 const names = ['Ada', 'Ben', 'Cam', 'Dan', 'Eve', 'Fay', 'Gus', 'Hal', 'Ivy', 'Jay'];
+const verifyInputs = process.env.BENCH_VERIFY_INPUTS === 'true';
 const count = process.env.BENCH_CASES === '10' ? 10 : 1;
 
 for (let i = 0; i < count; i++) {
@@ -24,15 +25,32 @@ for (let i = 0; i < count; i++) {
     else await app.restart();
     await screen.getByLabel('Form').tap();
     await expect(screen.getByText('Checkout form')).toBeVisible();
-    await screen.getByTestId('field-name').fill(name);
+    const fullName = screen.getByTestId('field-name');
+    await fullName.fill(name);
+    if (verifyInputs) {
+      record('checking-name');
+      await expect(fullName).toHaveValue(new RegExp('^' + name + '$', 'i'));
+    }
     const email = screen.getByTestId('field-email');
-    await email.fill(`${name.toLowerCase()}@example.com`);
+    const address = `${name.toLowerCase()}@example.com`;
+    await email.fill(address);
+    if (verifyInputs) {
+      record('checking-email');
+      await expect(email).toHaveValue(address);
+      record('fields-verified');
+    }
     // A tap on non-interactive text dismisses the keyboard in this ScrollView.
     await screen.getByText('Contact details').tap();
     for (const id of ['shipping-pickup', 'payment-cash', 'checkbox-agree', 'submit-order']) {
       const control = screen.getByTestId(id);
       await screen.scrollUntilVisible(control, { momentum: 'none' });
       await control.tap();
+      if (verifyInputs && id !== 'submit-order') {
+        record('checking-' + id);
+        if (id === 'checkbox-agree') await expect(control).toBeChecked();
+        else await expect(control).toBeSelected();
+        record(id + '-verified');
+      }
     }
     await screen.scrollUntilVisible(screen.getByText('Order summary'), {
       direction: 'up',

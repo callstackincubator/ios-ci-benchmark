@@ -102,3 +102,5 @@ The [original experiment](https://github.com/callstackincubator/ios-ci-benchmark
 ## Follow-up on the run.cloud assertion
 
 [Plugin issue #1](https://github.com/newly-app/run-cloud-agent-device/issues/1) tracks the intermittent confirmation mismatch. We added per-case stage logging, retaining the original assertion. Both diagnostic runs passed all ten cases ([405 seconds](https://github.com/callstackincubator/ios-ci-benchmark/actions/runs/49156988468) and [417 seconds](https://github.com/callstackincubator/ios-ci-benchmark/actions/runs/49157756975)). The added instrumentation changes timing. These [diagnostic results](results/diagnostics/) are separate from the fixed-revision comparison. The cause remains unconfirmed.
+
+For a diagnostic dispatch add `-f verify_inputs=true`. This checks the input values, pickup, cash and consent through the accessibility tree after the corresponding actions. The last stage in `caseProgress` shows where a case stopped. Missing accessibility state can also fail a check, so it does not prove a missed input. These extra reads affect timing. The summary and cost scripts reject these jobs. The default remains off.

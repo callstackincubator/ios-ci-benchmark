@@ -19,6 +19,7 @@ const rows = files.flatMap((file) => {
   return batch;
 });
 assert.equal(new Set(rows.map((j) => j.run)).size, files.length, 'Duplicate dispatch');
+assert(!rows.some((j) => j.verifyInputs), 'Input verification is diagnostic only');
 assert.equal(new Set(rows.map((j) => j.commit)).size, 1, 'Mixed revisions');
 const sizes = new Set(rows.filter((j) => j.framework).map((j) => j.cases ?? 1));
 assert.equal(sizes.size, 1, 'Mixed suite sizes');
