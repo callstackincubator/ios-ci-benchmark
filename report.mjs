@@ -23,7 +23,7 @@ for (const id of ids) {
       const data = JSON.parse(readFileSync(join(dir,'result.json'),'utf8'));
       if (!data.success || data.commit !== run.headSha || data.run !== id ||
           data.runner !== (target === 'macos' ? 'darwin' : 'linux')) throw Error('Inconsistent result');
-      Object.assign(entry,{host:data.host, phasesMs:data.ms, elapsedMs:data.elapsedMs, runtime:data.runtime, model:data.model});
+      Object.assign(entry,{framework:data.framework,host:data.host, phasesMs:data.ms, elapsedMs:data.elapsedMs, runtime:data.runtime, model:data.model});
       if (data.host !== 'blacksmith') continue;
       const rate = target === 'macos' ? 0.08 : 0.004;
       entry.runnerUsdProrated = +(jobSeconds * rate / 60).toFixed(6);

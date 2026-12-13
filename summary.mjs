@@ -27,15 +27,16 @@ for (const target of ['macos','linux']) {
   if (!ok.length) continue;
   for (const j of ok) {
     assert.equal(j.host,'blacksmith');
+    if (j.framework === "e2e") continue;
     assert.equal(Object.keys(j.phasesMs).filter(k=>k.startsWith('step')).length,17);
   }
   const metrics = {
     'Job (s)': j=>j.jobSeconds,
     'Provision through cleanup (s)': j=>j.elapsedMs/1000,
-    'Setup before checkout (s)': j=>(j.phasesMs.install+(j.phasesMs.connect ??
+    'Setup before checkout (s)': j=>j.framework === "e2e" ? j.phasesMs.setup/1000 : (j.phasesMs.install+(j.phasesMs.connect ??
       j.phasesMs.provision+j.phasesMs.boot+j.phasesMs.prepare))/1000,
     'Checkout (s)': j=>j.phasesMs.checkout/1000,
-    'First open (s)': j=>j.phasesMs['step1-open']/1000,
+    ...(ok[0].framework === "e2e" ? {} : {"First open (s)": j=>j.phasesMs["step1-open"]/1000}),
     'Whole-minute model (USD)': j=>j.totalUsdWholeMinutesEstimate ?? j.runnerUsdWholeMinutes,
   };
   console.table(Object.fromEntries(Object.entries(metrics).map(([name,fn])=>{

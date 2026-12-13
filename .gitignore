@@ -4,3 +4,6 @@ node_modules/
 *.zip
 result.json
 .env*
+
+.e2e/
+checkout-time.json

@@ -50,7 +50,7 @@ jobs:
         env:
           AGENT_DEVICE_CLOUD_API_KEY: ${{ matrix.target == 'linux' && secrets.AGENT_DEVICE_CLOUD_API_KEY || '' }}
           BENCH_HOST: ${{ inputs.host }}
-          AGENT_DEVICE_SESSION: benchmark
+          E2E_TELEMETRY_DISABLED: "1"
         run: node benchmark.mjs
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         if: always()

@@ -2,11 +2,13 @@
 
 How long does a checkout test take when the simulator runs on the CI machine, or when a Linux worker rents one through DeviceRouter on Limrun?
 
-Both Blacksmith jobs use the same prebuilt [Agent Device Tester](https://github.com/callstack/agent-device/actions/runs/44355401998) iOS Simulator Release build, pinned CLI and [checkout flow](checkout.mjs). The flow enters a name and email, selects pickup and cash, submits the order and verifies its summary. The app runs locally on each simulator. No Mac build time is included.
+Both Blacksmith jobs use the same prebuilt [Agent Device Tester](https://github.com/callstack/agent-device/actions/runs/44355401998) iOS Simulator Release build, pinned agent-device and [e2e checkout](tests/checkout.e2e.ts). The flow enters a name and email, selects pickup and cash, submits the order and verifies its summary. The app runs locally on each simulator. No Mac build time is included.
 
 Manual runs only. See [the workflow](.github/workflows/benchmark.yml) for the exact setup. Linux requires a dedicated AGENT_DEVICE_CLOUD_API_KEY Actions secret and a funded account. Each cloud session is capped at five minutes. Treat all runs as potentially billable. Results are experimental.
 
-## Results · December 13, 2026
+The Linux job uses a [benchmark-local DeviceRouter provider](devicerouter.ts) for @e2e-dev/mobile, backed by the @agent-device/router plugin. Both jobs use one e2e worker with retries disabled.
+
+## Previous CLI-only results · December 13, 2026
 
 All six jobs passed at [799e0d2](https://github.com/callstackincubator/ios-ci-benchmark/tree/799e0d2bc8e70aae0bda0f947cb9070b8c58d5de). The median Linux job finished 61 seconds sooner (58% less time) even though the checkout itself took about seven seconds longer. The short test benefited from skipping local simulator boot and XCTest preparation.
 
