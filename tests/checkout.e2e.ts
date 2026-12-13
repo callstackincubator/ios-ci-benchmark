@@ -20,6 +20,7 @@ test('Ada checks out with pickup and cash', async ({ app, screen }) => {
     await screen.scrollUntilVisible(control, { momentum: 'none' });
     await control.tap();
   }
+  await screen.scrollUntilVisible(screen.getByText('Order summary'), { direction: 'up', momentum: 'none' });
   await expect(screen.getByText('Order summary')).toBeVisible();
   await expect(screen.getByText('Ada Lovelace chose pickup with cash payment.')).toBeVisible();
   writeFileSync('checkout-time.json', JSON.stringify({ start, end: Date.now() }));

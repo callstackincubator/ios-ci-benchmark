@@ -1,10 +1,11 @@
 import { ensureDaemon } from "agent-device";
 import { execFileSync, spawnSync } from 'node:child_process';
-import { readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 
 const remote = process.platform === 'linux';
-const result = { framework: 'e2e', host: process.env.BENCH_HOST, runner: process.platform,
+const result = { framework: 'e2e', target: process.env.BENCH_TARGET, host: process.env.BENCH_HOST, runner: process.platform,
   run: process.env.GITHUB_RUN_ID, commit: process.env.GITHUB_SHA, ms: {}, success: false };
+rmSync('cloud-time.json', {force:true});
 rmSync('checkout-time.json', {force:true});
 const start = Date.now();
 try {
@@ -27,7 +28,7 @@ try {
   if (!remote) console.log(log);
   if (run.status !== 0) {
     // Never forward cloud daemon output, recordings or credentials to Actions.
-    const keywords = ["Missing hosted lease", "returned a lease without", "scope", "tenant", "mismatch", "No daemon", "boot failed", "not supported", "requires", "not found", "install failed", "timed out", "not visible", "attach", "leased", "released", "booting", "prepare", "runner", "install", "connect", "disconnect", "plugin", "timeout", "Form", "field-name", "field-email", "shipping-pickup", "payment-cash", "checkbox-agree", "submit-order", "Order summary", "Ada Lovelace chose"];
+    const keywords = ["Unexpected booking","Session lookup failed","Missing Expo daemon","Missing hosted lease", "returned a lease without", "scope", "tenant", "mismatch", "No daemon", "boot failed", "not supported", "requires", "not found", "install failed", "timed out", "not visible", "attach", "leased", "released", "booting", "prepare", "runner", "install", "connect", "disconnect", "plugin", "timeout", "Form", "field-name", "field-email", "shipping-pickup", "payment-cash", "checkbox-agree", "submit-order", "Order summary", "Ada Lovelace chose"];
     console.error('e2e diagnostics', keywords.filter(s=>log.includes(s)), log.replace(/\x1b\[[0-9;]*m/g,"").match(/\b[A-Z]{2,}_[A-Z_]{2,}\b/g)?.slice(0,8));
     throw Error('e2e failed');
   }
@@ -37,6 +38,7 @@ try {
   result.ms.cleanup = Date.now() - timing.end;
   result.success = true;
 } finally {
+  if (remote && existsSync('cloud-time.json')) Object.assign(result.ms, JSON.parse(readFileSync('cloud-time.json','utf8')));
   result.elapsedMs = Date.now() - start;
   console.log('BENCHMARK', JSON.stringify(result));
   writeFileSync('result.json', JSON.stringify(result, null, 2));

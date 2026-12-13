@@ -1,42 +1,83 @@
 import { execFileSync } from 'node:child_process';
-import { globSync, mkdtempSync, readFileSync } from 'node:fs';
+import { globSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { DeviceProvider } from '@e2e-dev/mobile';
 
-// A single disposable CI worker. Share e2e's <session>-<slot> with the router plugin.
+const origin = 'https://cloud.agent-device.dev';
 export function deviceRouter(session: string): DeviceProvider {
   let root: string;
+  let id: string | undefined;
+  const ms: Record<string, number> = {};
+  const save = () => writeFileSync('cloud-time.json', JSON.stringify(ms));
   function run(args: string[], env: NodeJS.ProcessEnv) {
-    return JSON.parse(execFileSync('./node_modules/.bin/agent-device', [...args, '--state-dir', root, '--session', session + '-0', '--json'],
-      { env, timeout: 90_000, stdio: 'pipe', encoding: 'utf8' })).data;
+    const start = Date.now();
+    try {
+      const result = execFileSync('./node_modules/.bin/agent-device',
+        [...args, '--state-dir', root, '--session', session + '-0', '--json'],
+        { env, timeout: 150_000, stdio: 'pipe', encoding: 'utf8' });
+      return JSON.parse(result).data;
+    } finally {
+      ms[args[0]] = Date.now() - start;
+      save();
+    }
+  }
+  async function status(key: string, attach = false) {
+    const response = await fetch(origin + '/v1/sessions/' + encodeURIComponent(id!) + (attach ? '?attach=1' : ''),
+      { headers: { authorization: 'Bearer ' + key }, redirect: 'error', signal: AbortSignal.timeout(12000) });
+    if (!response.ok) throw Error('Session lookup failed');
+    const data = await response.json();
+    if (data.id !== id) throw Error('Unexpected booking');
+    return data;
+  }
+  async function disconnect(env: NodeJS.ProcessEnv) {
+    run(['disconnect'], env);
+    rmSync(root, { recursive: true, force: true });
+    if (!id) return;
+    const receipt = await status(env.AGENT_DEVICE_CLOUD_API_KEY!).catch(() => null);
+    if (receipt?.state === 'settled' && Number.isFinite(receipt.billedSeconds)) {
+      ms.billed = receipt.billedSeconds * 1000;
+      save();
+    }
   }
   return {
     name: 'DeviceRouter',
     async acquire({ env, platform, slots, slot, appPath, app }) {
-      if (!appPath || !app || platform !== 'ios' || slots !== 1 || slot !== 0 || !env.AGENT_DEVICE_CLOUD_API_KEY)
-        throw Error('Expected one iOS worker and a DeviceRouter key');
+      const vendor = env.BENCH_TARGET;
+      const key = env.AGENT_DEVICE_CLOUD_API_KEY;
+      if (!appPath || !app || platform !== 'ios' || slots !== 1 || slot !== 0 || !key ||
+          !vendor || !['limrun', 'expo', 'runcloud'].includes(vendor)) throw Error('Invalid worker configuration');
       root = mkdtempSync(join(tmpdir(), 'e2e-router-'));
       try {
-        const booking = run(['connect', 'cloud', '--platform', 'ios', '--vendor', 'limrun',
-          '--device', 'iphone', '--os', 'iOS 26', '--max-minutes', '5'], env);
-        run(["install", appPath], env);
-        // agent-device 0.22.4 starts a dedicated hosted daemon per booking.
-        // Resolve only the directory in this worker's newly created state root.
+        const booking = run(['connect', 'cloud', '--platform', 'ios', '--vendor', vendor,
+          '--device', vendor === 'limrun' ? 'iphone' : 'iphone-17e', '--os', 'iOS 26', '--max-minutes', '5'], env);
+        id = booking.cloudSessionId;
+        if (!id || booking.vendor !== vendor) throw Error('Unexpected booking');
+        const lease = { id: session + '-0', installedApp: app };
+        if (vendor === 'expo') {
+          const start = Date.now();
+          const { attach } = await status(key, true);
+          if (attach?.kind !== 'agent-device-daemon' || !attach.daemonAuthToken ||
+              new URL(attach.daemonBaseUrl).protocol !== 'https:') throw Error('Missing Expo daemon');
+          ms.attach = Date.now() - start;
+          run(['install', appPath], env);
+          return { ...lease, daemon: { baseUrl: attach.daemonBaseUrl, authToken: attach.daemonAuthToken } };
+        }
+        run(['install', appPath], env);
+        // agent-device 0.22.4 starts one hosted daemon inside this disposable worker's state root.
         const dirs = globSync(join(root, 'cloud-connections', '*', 'daemon-*'));
-        if (dirs.length !== 1 || !booking?.leaseId) throw Error('Missing hosted lease');
+        if (dirs.length !== 1 || !booking.leaseId) throw Error('Missing hosted lease');
         const { tenant, runId, leaseId, leaseBackend, leaseProvider } = booking;
-        const { clientId, deviceKey } = JSON.parse(readFileSync(booking.remoteConfig, "utf8"));
-        return { id: session + '-0', installedApp: app,
-          client: { stateDir: dirs[0], ...clientId && { clientId }, ...deviceKey && { deviceKey }, tenant, runId, leaseId, leaseBackend, leaseProvider,
-            sessionIsolation: 'tenant' } };
+        const { clientId, deviceKey } = JSON.parse(readFileSync(booking.remoteConfig, 'utf8'));
+        return { ...lease, client: { stateDir: dirs[0], ...clientId && { clientId }, ...deviceKey && { deviceKey },
+          tenant, runId, leaseId, leaseBackend, leaseProvider, sessionIsolation: 'tenant' } };
       } catch (error) {
-        run(['disconnect'], env);
+        await disconnect(env);
         throw error;
       }
     },
     async release(_lease, { env }) {
-      run(['disconnect'], env);
+      await disconnect(env);
     },
   };
 }

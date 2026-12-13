@@ -10,7 +10,7 @@ on:
         required: true
       target:
         type: choice
-        options: [macos, linux, both]
+        options: [macos, limrun, expo, runcloud, all]
         default: macos
         required: true
 permissions:
@@ -24,7 +24,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target: ${{ fromJSON(inputs.target == 'both' && '["macos","linux"]' || inputs.target == 'macos' && '["macos"]' || '["linux"]') }}
+        target: ${{ fromJSON(inputs.target == 'all' && '["macos","limrun","expo","runcloud"]' || format('["{0}"]', inputs.target)) }}
     runs-on: ${{ inputs.host == 'github-smoke' && (matrix.target == 'macos' && 'macos-26' || 'ubuntu-24.04') || (matrix.target == 'macos' && 'blacksmith-6vcpu-macos-26' || 'blacksmith-2vcpu-ubuntu-2404') }}
     timeout-minutes: 15
     steps:
@@ -48,7 +48,8 @@ jobs:
           tar xzf binary.tar.gz
       - name: Measure checkout
         env:
-          AGENT_DEVICE_CLOUD_API_KEY: ${{ matrix.target == 'linux' && secrets.AGENT_DEVICE_CLOUD_API_KEY || '' }}
+          AGENT_DEVICE_CLOUD_API_KEY: ${{ matrix.target != 'macos' && secrets.AGENT_DEVICE_CLOUD_API_KEY || '' }}
+          BENCH_TARGET: ${{ matrix.target }}
           BENCH_HOST: ${{ inputs.host }}
           E2E_TELEMETRY_DISABLED: "1"
         run: node benchmark.mjs
