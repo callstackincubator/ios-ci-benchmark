@@ -1,3 +1,4 @@
+import { ensureDaemon } from "agent-device";
 import { execFileSync, spawnSync } from 'node:child_process';
 import { readFileSync, rmSync, writeFileSync } from 'node:fs';
 
@@ -18,8 +19,9 @@ try {
     result.runtime = ios.name;
     result.model = 'iPhone 16 Pro';
     process.env.BENCH_UDID = simctl('create', 'Benchmark', 'com.apple.CoreSimulator.SimDeviceType.iPhone-16-Pro', ios.identifier);
-    execFileSync("./node_modules/.bin/agent-device", ["devices"], {stdio:"pipe"});
+
   }
+  await ensureDaemon();
   const run = spawnSync('./node_modules/.bin/e2e', ['run'], {encoding:'utf8', timeout:720000});
   const log = run.stdout + '\n' + run.stderr;
   if (!remote) console.log(log);
