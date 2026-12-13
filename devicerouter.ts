@@ -17,6 +17,16 @@ export function deviceRouter(session: string): DeviceProvider {
         [...args, '--state-dir', root, '--session', session + '-0', '--json'],
         { env, timeout: 150_000, stdio: 'pipe', encoding: 'utf8' });
       return JSON.parse(result).data;
+    } catch (error) {
+      let reason;
+      try {
+        const failure = JSON.parse((error as { stdout: string }).stdout).error;
+        reason = failure.details?.reason ?? failure.code;
+      } catch {}
+      const known = ['concurrency_limit', 'device_unavailable', 'insufficient_balance', 'account_throttled',
+        'provider_unavailable', 'vendor_unavailable', 'COMMAND_FAILED', 'INVALID_ARGS', 'UNSUPPORTED_OPERATION'];
+      if (known.includes(reason)) writeFileSync('failure-code.txt', reason);
+      throw Error(args[0] + ' failed');
     } finally {
       ms[args[0]] = Date.now() - start;
       save();
@@ -72,7 +82,7 @@ export function deviceRouter(session: string): DeviceProvider {
         return { ...lease, client: { stateDir: dirs[0], ...clientId && { clientId }, ...deviceKey && { deviceKey },
           tenant, runId, leaseId, leaseBackend, leaseProvider, sessionIsolation: 'tenant' } };
       } catch (error) {
-        await disconnect(env);
+        await disconnect(env).catch(() => { throw Error('Failed to clean up booking'); });
         throw error;
       }
     },

@@ -5,6 +5,7 @@ import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 const remote = process.platform === 'linux';
 const result = { framework: 'e2e', target: process.env.BENCH_TARGET, host: process.env.BENCH_HOST, runner: process.platform,
   run: process.env.GITHUB_RUN_ID, commit: process.env.GITHUB_SHA, ms: {}, success: false };
+rmSync('failure-code.txt', {force:true});
 rmSync('cloud-time.json', {force:true});
 rmSync('checkout-time.json', {force:true});
 const start = Date.now();
@@ -29,6 +30,7 @@ try {
   if (run.status !== 0) {
     // Never forward cloud daemon output, recordings or credentials to Actions.
     const keywords = ["Unexpected booking","Session lookup failed","Missing Expo daemon","Missing hosted lease", "returned a lease without", "scope", "tenant", "mismatch", "No daemon", "boot failed", "not supported", "requires", "not found", "install failed", "timed out", "not visible", "attach", "leased", "released", "booting", "prepare", "runner", "install", "connect", "disconnect", "plugin", "timeout", "Form", "field-name", "field-email", "shipping-pickup", "payment-cash", "checkbox-agree", "submit-order", "Order summary", "Ada Lovelace chose"];
+    if (existsSync('failure-code.txt')) console.error('Provider error', readFileSync('failure-code.txt','utf8'));
     console.error('e2e diagnostics', keywords.filter(s=>log.includes(s)), log.replace(/\x1b\[[0-9;]*m/g,"").match(/\b[A-Z]{2,}_[A-Z_]{2,}\b/g)?.slice(0,8));
     throw Error('e2e failed');
   }
