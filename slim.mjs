@@ -7,6 +7,9 @@ import { resolve } from 'node:path';
 const workers = Number(process.env.BENCH_WORKERS);
 if (process.platform !== 'darwin' || process.env.GITHUB_ACTIONS !== 'true' || ![2,3,4,5,6,7,8].includes(workers))
   throw Error('Run only on disposable macOS workers');
+const fixed = process.env.BENCH_SUITE === 'fixed-60';
+if (fixed && ![4,5,6].includes(workers)) throw Error('Unsupported fixed-work split');
+const total = fixed ? 60 : workers * 3;
 const mode = process.env.BENCH_MODE;
 if (!['full','slim'].includes(mode)) throw Error('Invalid mode');
 const home = mkdtempSync('/tmp/ios-ci-');
@@ -20,7 +23,7 @@ writeFileSync(home+'/config.json',JSON.stringify({
   warmPool:{enabled:false},update:{check:false}
 }));
 const start = Date.now();
-const result = {workers,mode,run:process.env.GITHUB_RUN_ID,commit:process.env.GITHUB_SHA,
+const result = {workers,total,mode,run:process.env.GITHUB_RUN_ID,commit:process.env.GITHUB_SHA,
   ram:totalmem(),version:'0.11.0',leases:[],samples:[],success:false};
 const save = ()=>writeFileSync('probe.json',JSON.stringify(result,null,2));
 const leases=[];
@@ -57,7 +60,7 @@ try {
   result.readyMs=Date.now()-start;
   mkdirSync('barrier');
   const outcome=await promisify(execFile)(process.execPath,['shards.mjs'],{
-    env:{...process.env,BENCH_CASES:String(workers*3),BENCH_TARGET:'macos',BENCH_HOST:'blacksmith',
+    env:{...process.env,BENCH_CASES:String(total),BENCH_TARGET:'macos',BENCH_HOST:'blacksmith',
       BENCH_DEVICES:JSON.stringify(devices),BENCH_BARRIER:resolve('barrier')},maxBuffer:8000000
   }).catch(e=>e);
   if(outcome.code) console.error(outcome.stdout?.slice(-1800),outcome.stderr?.slice(-500));
