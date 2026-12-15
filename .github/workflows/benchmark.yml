@@ -13,6 +13,10 @@ on:
         type: choice
         options: ['1', '10', '30', '60']
         default: '1'
+      stagger:
+        description: Space Mac simulator starts by 55 seconds, counted in job duration
+        type: boolean
+        default: false
       parallelism:
         description: Simulators per runner for 30 or 60 cases
         type: choice
@@ -26,7 +30,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: ${{ inputs.target == 'macos' && inputs.cases == '60' && (inputs.parallelism == 'two-macs' || inputs.parallelism == '4') && inputs.parallelism || 'ios' }}-benchmark-${{ inputs.host }}-${{ inputs.target }}
+  group: ${{ inputs.stagger && inputs.target == 'macos' && format('stagger-{0}-{1}',inputs.cases,inputs.parallelism) || inputs.target == 'macos' && inputs.cases == '60' && (inputs.parallelism == 'two-macs' || inputs.parallelism == '4') && inputs.parallelism || 'ios' }}-benchmark-${{ inputs.host }}-${{ inputs.target }}
   cancel-in-progress: false
 jobs:
   checkout:
@@ -66,6 +70,7 @@ jobs:
         env:
           AGENT_DEVICE_CLOUD_API_KEY: ${{ matrix.target != 'macos' && secrets.AGENT_DEVICE_CLOUD_API_KEY || '' }}
           BENCH_WORKERS: ${{ matrix.workers }}
+          BENCH_STAGGER: ${{ inputs.stagger }}
           BENCH_PART: ${{ matrix.part }}
           BENCH_CASES: ${{ matrix.part && '30' || inputs.cases }}
           BENCH_TARGET: ${{ matrix.target }}

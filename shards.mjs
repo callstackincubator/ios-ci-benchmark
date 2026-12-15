@@ -1,3 +1,4 @@
+import { setTimeout as delay } from 'node:timers/promises';
 import { spawn } from 'node:child_process';
 import { copyFileSync, mkdirSync, symlinkSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -12,8 +13,10 @@ if (![30,60].includes(total) || !['limrun','macos'].includes(target) ||
 const cases = total / workers;
 const part = Number(process.env.BENCH_PART ?? 0);
 const base = part === 2 ? total : 0;
+const spacingMs = target === 'macos' && process.env.BENCH_STAGGER === 'true' ? 55000 : 0;
 const start = Date.now();
 async function shard(index) {
+  if (index && spacingMs) await delay(index * spacingMs);
   const cwd = resolve('shard-' + index);
   mkdirSync(cwd);
   for (const file of ['node_modules','AgentDeviceTester.app'])
@@ -35,5 +38,5 @@ async function shard(index) {
 }
 const shards = await Promise.all(Array.from({length:workers},(_,i)=>shard(i)));
 const success = shards.every(s=>s.success);
-writeFileSync('result.json',JSON.stringify({part,total,workers,target,success,elapsedMs:Date.now()-start,shards},null,2));
+writeFileSync('result.json',JSON.stringify({spacingMs,part,total,workers,target,success,elapsedMs:Date.now()-start,shards},null,2));
 if (!success) process.exitCode = 1;
