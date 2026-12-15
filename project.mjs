@@ -12,7 +12,7 @@ const rows = [];
 for (const target of ['expo','runcloud','limrun']) {
   const sample = jobs.filter(j=>j.target===target && j.conclusion==='success' && j.cases===10);
   if (!sample.length) throw Error('Missing calibration data');
-  for (const total of [30,60]) for (const workers of total===30?[1,2,3]:[1,2,3,4,6,10]) {
+  for (const total of [30,60]) for (const workers of total===30?[1,2,3]:[1,2,3,4,5,6,10]) {
     const scenarios = sample.map(j=>{
       const warm = (j.phasesMs.checkout-j.caseMs[0])/9000;
       const delta = (total/workers-10)*warm;

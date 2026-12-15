@@ -7,7 +7,7 @@ const total = Number(process.env.BENCH_CASES);
 const workers = Number(process.env.BENCH_WORKERS);
 const target = process.env.BENCH_TARGET;
 if (![30,60].includes(total) || !['limrun','macos'].includes(target) ||
-    ![1,2,3,4,6,10].includes(workers) || total % workers ||
+    ![1,2,3,4,5,6,10].includes(workers) || total % workers ||
     (target === 'macos' && workers > 4) || (total === 30 && workers > 3))
   throw Error('Unsupported suite');
 const cases = total / workers;

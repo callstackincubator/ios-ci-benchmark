@@ -24,7 +24,7 @@ on:
       parallelism:
         description: Simulators per runner for 30 or 60 cases
         type: choice
-        options: ['basic', '1', '2', '3', '4', '6', '10', 'two-macs', 'scale']
+        options: ['basic', '1', '2', '3', '4', '5', '6', '10', 'two-macs', 'scale']
         default: basic
       target:
         type: choice
