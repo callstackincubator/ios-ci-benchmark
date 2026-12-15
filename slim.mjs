@@ -5,7 +5,7 @@ import { cpus, totalmem } from 'node:os';
 import { resolve } from 'node:path';
 
 const workers = Number(process.env.BENCH_WORKERS);
-if (process.platform !== 'darwin' || process.env.GITHUB_ACTIONS !== 'true' || ![2,3,4,5,6].includes(workers))
+if (process.platform !== 'darwin' || process.env.GITHUB_ACTIONS !== 'true' || ![2,3,4,5,6,7,8].includes(workers))
   throw Error('Run only on disposable macOS workers');
 const mode = process.env.BENCH_MODE;
 if (!['full','slim'].includes(mode)) throw Error('Invalid mode');
