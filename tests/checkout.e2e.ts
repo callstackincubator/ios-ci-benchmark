@@ -1,9 +1,18 @@
 import { beforeAll, test } from '@e2e-dev/mobile';
 import { expect } from 'e2e';
-import { appendFileSync } from 'node:fs';
+import { appendFileSync, readdirSync, writeFileSync } from 'node:fs';
 
 beforeAll(async ({ device }) => {
   if (process.platform !== 'linux') await device.installApp();
+  const barrier = process.env.BENCH_BARRIER;
+  if (barrier) {
+    writeFileSync(barrier + '/' + process.env.BENCH_SESSION, '');
+    const deadline = Date.now() + 90000;
+    while (readdirSync(barrier).length < Number(process.env.BENCH_WORKERS)) {
+      if (Date.now() > deadline) throw Error('Timed out waiting for other shards');
+      await new Promise(resolve => setTimeout(resolve, 100));
+    }
+  }
 });
 
 const names = ['Ada', 'Ben', 'Cam', 'Dan', 'Eve', 'Fay', 'Gus', 'Hal', 'Ivy', 'Jay'];

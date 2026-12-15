@@ -21,6 +21,8 @@ const start = Date.now();
 try {
   if (remote) {
     if (!process.env.AGENT_DEVICE_CLOUD_API_KEY) throw Error('Missing CI key');
+  } else if (process.env.BENCH_DEVICES && process.env.BENCH_UDID) {
+    await ensureDaemon();
   } else {
     const simctl = (...args) => execFileSync('xcrun', ['simctl', ...args], { encoding: 'utf8' }).trim();
     const ios = JSON.parse(simctl('list', 'runtimes', '-j'))
@@ -53,6 +55,7 @@ try {
         .split('\n')
         .map((line) => JSON.parse(line))
     : [];
+  if (process.env.BENCH_BARRIER) result.windows = events.filter(e=>e.stage==='verified').map(e=>[e.start,e.end]);
   const timings = events.filter((e) => e.stage === 'verified');
   result.caseProgress = Array.from({ length: result.cases }, (_, index) => {
     const event = events.findLast((e) => e.index === index);

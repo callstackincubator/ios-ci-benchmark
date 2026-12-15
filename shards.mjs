@@ -6,7 +6,8 @@ import { resolve } from 'node:path';
 const total = Number(process.env.BENCH_CASES);
 const workers = Number(process.env.BENCH_WORKERS);
 const target = process.env.BENCH_TARGET;
-if (![30,60].includes(total) || !['limrun','macos'].includes(target) ||
+const devices = JSON.parse(process.env.BENCH_DEVICES ?? 'null');
+if (devices ? (devices.length !== workers || total !== workers*3 || target !== 'macos') : ![30,60].includes(total) || !['limrun','macos'].includes(target) ||
     ![1,2,3,4,5,6,10].includes(workers) || total % workers ||
     (target === 'macos' && workers > 4) || (total === 30 && workers > 3))
   throw Error('Unsupported suite');
@@ -27,6 +28,7 @@ async function shard(index) {
   const env = {...process.env, BENCH_CASES:String(cases), BENCH_OFFSET:String(base + index*cases),
     BENCH_SESSION:'benchmark-' + index};
   if (target === 'macos') env.AGENT_DEVICE_STATE_DIR = resolve(cwd,'state');
+  if (devices) env.BENCH_UDID = devices[index];
   const child = spawn(process.execPath,['benchmark.mjs'],{cwd,env,stdio:'inherit'});
   const code = await new Promise(resolve => {
     child.once('error',()=>resolve(-1));

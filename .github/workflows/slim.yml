@@ -1,0 +1,51 @@
+name: Local Simlock contention
+on:
+  workflow_dispatch:
+    inputs:
+      workers:
+        type: choice
+        options: ['2', '3', '4', '5', '6', 'scale']
+        default: '2'
+      mode:
+        type: choice
+        options: [slim, full]
+        default: slim
+permissions:
+  contents: read
+jobs:
+  probe:
+    if: github.ref == 'refs/heads/main'
+    strategy:
+      fail-fast: false
+      matrix:
+        workers: ${{ fromJSON(inputs.workers == 'scale' && '[3,4,5,6]' || format('[{0}]', inputs.workers)) }}
+    runs-on: blacksmith-6vcpu-macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Install tools
+        run: |
+          npm ci --ignore-scripts
+          npm install --prefix tools --ignore-scripts --no-audit --no-fund simlock@0.11.0
+      - name: Fetch verified Release app
+        run: |
+          curl -fsSL --retry 2 "https://github.com/$GITHUB_REPOSITORY/releases/download/fixture-v1/binary.tar.gz" -o binary.tar.gz
+          echo "53a687c03d0ee573d07d80ab52502c3d3b861ad4f639f8250280747727331a6f  binary.tar.gz" | shasum -a 256 -c -
+          tar xzf binary.tar.gz
+      - name: Measure local Simlock
+        env:
+          BENCH_WORKERS: ${{ matrix.workers }}
+          BENCH_MODE: ${{ inputs.mode }}
+          E2E_TELEMETRY_DISABLED: '1'
+        run: node slim.mjs
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: probe-${{ inputs.mode }}-${{ matrix.workers }}
+          path: probe.json
