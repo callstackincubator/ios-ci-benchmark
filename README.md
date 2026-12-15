@@ -1,5 +1,7 @@
 # iOS checkout benchmarks on Blacksmith
 
+[60 checkouts with Simlock slim and Limrun](FIXED.md) compares whole jobs with four, five and six simulators on one runner.
+
 [Local Simlock contention](CONTENTION.md) measures two through eight slim iOS simulators on one Mac.
 
 [30 and 60 tests in parallel](SCALING.md) covers local and remote simulators, startup strategies, failed attempts, and separate Expo and run.cloud projections.

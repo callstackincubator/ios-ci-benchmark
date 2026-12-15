@@ -1,6 +1,6 @@
 # How many slim iOS simulators can share one Blacksmith Mac?
 
-Eight ran concurrently. Throughput flattened around five. Across these short jobs, going from five to eight added about 4% throughput while the median repeat checkout took 47% longer. Five is a candidate for a longer benchmark. We haven't found a hard maximum or tested steady-state reliability.
+Eight ran concurrently. Throughput flattened around five. Across these short jobs, going from five to eight added about 4% throughput while the median repeat checkout took 47% longer. We followed up with [60 checkouts on four, five and six simulators](FIXED.md). We haven't found a hard maximum or tested steady-state reliability.
 
 Each row is one fresh six-vCPU, 24 GiB Blacksmith macOS runner. Simlock 0.11.0 ran locally, with no gateway, warm pool, remote provider or standalone SimSlim installation. We requested concurrent iPhone 16 Pro leases on iOS 26.5, checked their modes and passed distinct UDIDs directly to e2e. Simlock held the leases through the test, then released them.
 

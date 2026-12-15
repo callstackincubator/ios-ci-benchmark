@@ -1,0 +1,4637 @@
+[
+  {
+    "url": "https://github.com/callstackincubator/ios-ci-benchmark/actions/runs/49536885691",
+    "startedAt": "2026-12-15T12:11:14Z",
+    "completedAt": "2026-12-15T12:17:40Z",
+    "conclusion": "success",
+    "data": {
+      "workers": 4,
+      "total": 60,
+      "mode": "slim",
+      "run": "49536885691",
+      "commit": "3d49f9b80b0ce753849cbfe088f60db209d0ac36",
+      "ram": 25769803776,
+      "version": "0.11.0",
+      "leases": [
+        {
+          "index": 1,
+          "ms": 54714,
+          "mode": "slim",
+          "os": "26.5",
+          "model": "iPhone 16 Pro"
+        },
+        {
+          "index": 2,
+          "ms": 55423,
+          "mode": "slim",
+          "os": "26.5",
+          "model": "iPhone 16 Pro"
+        },
+        {
+          "index": 0,
+          "ms": 55894,
+          "mode": "slim",
+          "os": "26.5",
+          "model": "iPhone 16 Pro"
+        },
+        {
+          "index": 3,
+          "ms": 56145,
+          "mode": "slim",
+          "os": "26.5",
+          "model": "iPhone 16 Pro"
+        }
+      ],
+      "samples": [
+        {
+          "ms": 3,
+          "cpu": null,
+          "compressed": 0,
+          "used": 8154447872
+        },
+        {
+          "ms": 5025,
+          "cpu": 68.31385642737897,
+          "compressed": 0,
+          "used": 9334685696
+        },
+        {
+          "ms": 10025,
+          "cpu": 100,
+          "compressed": 0,
+          "used": 10830823424
+        },
+        {
+          "ms": 15015,
+          "cpu": 100,
+          "compressed": 0,
+          "used": 11643863040
+        },
+        {
+          "ms": 20008,
+          "cpu": 100,
+          "compressed": 0,
+          "used": 12086165504
+        },
+        {
+          "ms": 25027,
+          "cpu": 93.66032699366032,
+          "compressed": 0,
+          "used": 12865765376
+        },
+        {
+          "ms": 30010,
+          "cpu": 93.13333333333334,
+          "compressed": 0,
+          "used": 10648682496
+        },
+        {
+          "ms": 35012,
+          "cpu": 19.277108433734934,
+          "compressed": 0,
+          "used": 10247766016
+        },
+        {
+          "ms": 40036,
+          "cpu": 53.86675594241714,
+          "compressed": 0,
+          "used": 10891280384
+        },
+        {
+          "ms": 45037,
+          "cpu": 100,
+          "compressed": 0,
+          "used": 12919947264
+        },
+        {
+          "ms": 50041,
+          "cpu": 100,
+          "compressed": 0,
+          "used": 13790756864
+        },
+        {
+          "ms": 55125,
+          "cpu": 100,
+          "compressed": 0,
+          "used": 14432174080
+        },
+        {
+          "ms": 60076,
+          "cpu": 100,
+          "compressed": 0,
+          "used": 14365032448
+        },
+        {
+          "ms": 65029,
+          "cpu": 100,
+          "compressed": 0,
+          "used": 14438596608
+        },
+        {
+          "ms": 70033,
+          "cpu": 100,
+          "compressed": 0,
+          "used": 14394966016
+        },
+        {
+          "ms": 75030,
+          "cpu": 100,
+          "compressed": 0,
+          "used": 14280261632
+        },
+        {
+          "ms": 80031,
+          "cpu": 99.53317772590864,
+          "compressed": 0,
+          "used": 14334066688
+        },
+        {
+          "ms": 85031,
+          "cpu": 95.32866199532866,
+          "compressed": 0,
+          "used": 14476214272
+        },
+        {
+          "ms": 90032,
+          "cpu": 94.29619746497664,
+          "compressed": 0,
+          "used": 14465351680
+        },
+        {
+          "ms": 95037,
+          "cpu": 57.2812291249165,
+          "compressed": 35274752,
+          "used": 14149091328
+        },
+        {
+          "ms": 100054,
+          "cpu": 98.59906604402934,
+          "compressed": 64454656,
+          "used": 14619131904
+        },
+        {
+          "ms": 105035,
+          "cpu": 92.53830779480346,
+          "compressed": 67239936,
+          "used": 14462681088
+        },
+        {
+          "ms": 110054,
+          "cpu": 56.1831550802139,
+          "compressed": 168525824,
+          "used": 14647721984
+        },
+        {
+          "ms": 115037,
+          "cpu": 79.63891675025076,
+          "compressed": 278511616,
+          "used": 14646870016
+        },
+        {
+          "ms": 120038,
+          "cpu": 53.8280725319006,
+          "compressed": 279756800,
+          "used": 14629814272
+        },
+        {
+          "ms": 125062,
+          "cpu": 78.43530591775327,
+          "compressed": 277790720,
+          "used": 14686666752
+        },
+        {
+          "ms": 130078,
+          "cpu": 70.31093279839519,
+          "compressed": 287064064,
+          "used": 14683455488
+        },
+        {
+          "ms": 135042,
+          "cpu": 58.02013422818793,
+          "compressed": 290963456,
+          "used": 14589231104
+        },
+        {
+          "ms": 140088,
+          "cpu": 55.50335570469799,
+          "compressed": 290881536,
+          "used": 14667186176
+        },
+        {
+          "ms": 145064,
+          "cpu": 93.2220367278798,
+          "compressed": 290881536,
+          "used": 14626865152
+        },
+        {
+          "ms": 150045,
+          "cpu": 72.29842756774842,
+          "compressed": 290881536,
+          "used": 14674509824
+        },
+        {
+          "ms": 155064,
+          "cpu": 49.51260504201681,
+          "compressed": 290193408,
+          "used": 14616543232
+        },
+        {
+          "ms": 160074,
+          "cpu": 89.58055925432757,
+          "compressed": 290193408,
+          "used": 14641938432
+        },
+        {
+          "ms": 165062,
+          "cpu": 87.67123287671232,
+          "compressed": 289849344,
+          "used": 14629781504
+        },
+        {
+          "ms": 170063,
+          "cpu": 73.85182701977875,
+          "compressed": 325517312,
+          "used": 14694694912
+        },
+        {
+          "ms": 175272,
+          "cpu": 77.55577755577757,
+          "compressed": 355729408,
+          "used": 14684667904
+        },
+        {
+          "ms": 180085,
+          "cpu": 94.26475491830611,
+          "compressed": 355729408,
+          "used": 14711963648
+        },
+        {
+          "ms": 185086,
+          "cpu": 69.14822266934944,
+          "compressed": 355729408,
+          "used": 14757003264
+        },
+        {
+          "ms": 190086,
+          "cpu": 48.80591994618231,
+          "compressed": 355237888,
+          "used": 14673870848
+        },
+        {
+          "ms": 195102,
+          "cpu": 90.86362120706902,
+          "compressed": 353566720,
+          "used": 14668054528
+        },
+        {
+          "ms": 200088,
+          "cpu": 85.02173186225342,
+          "compressed": 353566720,
+          "used": 14730297344
+        },
+        {
+          "ms": 205090,
+          "cpu": 47.19516291568693,
+          "compressed": 353566720,
+          "used": 14642839552
+        },
+        {
+          "ms": 210122,
+          "cpu": 71.98261451019725,
+          "compressed": 353517568,
+          "used": 14624456704
+        },
+        {
+          "ms": 215101,
+          "cpu": 91.76392130710236,
+          "compressed": 353517568,
+          "used": 14709080064
+        },
+        {
+          "ms": 220100,
+          "cpu": 63.07485733467606,
+          "compressed": 354205696,
+          "used": 14703509504
+        },
+        {
+          "ms": 225107,
+          "cpu": 54.20154000669568,
+          "compressed": 354107392,
+          "used": 14698102784
+        },
+        {
+          "ms": 230200,
+          "cpu": 96.1,
+          "compressed": 353796096,
+          "used": 14669004800
+        },
+        {
+          "ms": 235120,
+          "cpu": 90.19346230820547,
+          "compressed": 433618944,
+          "used": 14790377472
+        },
+        {
+          "ms": 240122,
+          "cpu": 53.451742627345844,
+          "compressed": 478085120,
+          "used": 14764294144
+        },
+        {
+          "ms": 245155,
+          "cpu": 70.2576112412178,
+          "compressed": 477806592,
+          "used": 14791147520
+        },
+        {
+          "ms": 250174,
+          "cpu": 90.30323225591471,
+          "compressed": 495927296,
+          "used": 14810398720
+        },
+        {
+          "ms": 255137,
+          "cpu": 64.57353928811283,
+          "compressed": 505806848,
+          "used": 14800011264
+        },
+        {
+          "ms": 260259,
+          "cpu": 61.61582299698291,
+          "compressed": 505790464,
+          "used": 14809055232
+        },
+        {
+          "ms": 265219,
+          "cpu": 92.7212020033389,
+          "compressed": 505790464,
+          "used": 14726840320
+        },
+        {
+          "ms": 270144,
+          "cpu": 83.45588235294117,
+          "compressed": 529727488,
+          "used": 14828027904
+        },
+        {
+          "ms": 275163,
+          "cpu": 50.77129443326627,
+          "compressed": 529727488,
+          "used": 14732443648
+        },
+        {
+          "ms": 280185,
+          "cpu": 84.16304710992316,
+          "compressed": 529711104,
+          "used": 14712651776
+        },
+        {
+          "ms": 285434,
+          "cpu": 94.75967957276369,
+          "compressed": 538050560,
+          "used": 14886043648
+        },
+        {
+          "ms": 290147,
+          "cpu": 77.94854660875376,
+          "compressed": 537788416,
+          "used": 14814068736
+        },
+        {
+          "ms": 295147,
+          "cpu": 63.47184986595173,
+          "compressed": 577732608,
+          "used": 14747516928
+        },
+        {
+          "ms": 300152,
+          "cpu": 90.35380507343123,
+          "compressed": 577716224,
+          "used": 14699806720
+        },
+        {
+          "ms": 305152,
+          "cpu": 74.33924389427902,
+          "compressed": 577536000,
+          "used": 14815199232
+        },
+        {
+          "ms": 310168,
+          "cpu": 59.24186514592419,
+          "compressed": 577536000,
+          "used": 14754267136
+        },
+        {
+          "ms": 315160,
+          "cpu": 81.73622704507513,
+          "compressed": 577536000,
+          "used": 14751514624
+        },
+        {
+          "ms": 320163,
+          "cpu": 89.01869158878505,
+          "compressed": 577536000,
+          "used": 14837678080
+        },
+        {
+          "ms": 325230,
+          "cpu": 55.45119087554512,
+          "compressed": 577536000,
+          "used": 14822424576
+        },
+        {
+          "ms": 330214,
+          "cpu": 70.52525928404148,
+          "compressed": 577536000,
+          "used": 14800044032
+        },
+        {
+          "ms": 335167,
+          "cpu": 95.12846179512846,
+          "compressed": 577536000,
+          "used": 14769111040
+        },
+        {
+          "ms": 340170,
+          "cpu": 74.02945113788488,
+          "compressed": 577536000,
+          "used": 14815346688
+        },
+        {
+          "ms": 345171,
+          "cpu": 61.44820650351994,
+          "compressed": 577536000,
+          "used": 14751219712
+        },
+        {
+          "ms": 350175,
+          "cpu": 79.12345265975243,
+          "compressed": 577536000,
+          "used": 14803861504
+        },
+        {
+          "ms": 355184,
+          "cpu": 89.31552587646077,
+          "compressed": 577241088,
+          "used": 14865743872
+        },
+        {
+          "ms": 360187,
+          "cpu": 59.885867740852625,
+          "compressed": 577208320,
+          "used": 14773354496
+        },
+        {
+          "ms": 365180,
+          "cpu": 40.44265593561368,
+          "compressed": 563855360,
+          "used": 14388461568
+        }
+      ],
+      "success": true,
+      "readyMs": 56146,
+      "tests": {
+        "spacingMs": 0,
+        "part": 0,
+        "total": 60,
+        "workers": 4,
+        "target": "macos",
+        "success": true,
+        "elapsedMs": 311110,
+        "shards": [
+          {
+            "framework": "e2e",
+            "cases": 15,
+            "target": "macos",
+            "host": "blacksmith",
+            "runner": "darwin",
+            "run": "49536885691",
+            "commit": "3d49f9b80b0ce753849cbfe088f60db209d0ac36",
+            "ms": {
+              "setup": 42872,
+              "checkout": 264307,
+              "cleanup": 776
+            },
+            "success": true,
+            "windows": [
+              [
+                1797336785350,
+                1797336807788
+              ],
+              [
+                1797336807790,
+                1797336824871
+              ],
+              [
+                1797336824872,
+                1797336841920
+              ],
+              [
+                1797336841922,
+                1797336859305
+              ],
+              [
+                1797336859306,
+                1797336876555
+              ],
+              [
+                1797336876556,
+                1797336893553
+              ],
+              [
+                1797336893554,
+                1797336911090
+              ],
+              [
+                1797336911092,
+                1797336928662
+              ],
+              [
+                1797336928664,
+                1797336945610
+              ],
+              [
+                1797336945614,
+                1797336962564
+              ],
+              [
+                1797336962566,
+                1797336980006
+              ],
+              [
+                1797336980011,
+                1797336997264
+              ],
+              [
+                1797336997266,
+                1797337014751
+              ],
+              [
+                1797337014752,
+                1797337031978
+              ],
+              [
+                1797337031980,
+                1797337049657
+              ]
+            ],
+            "caseProgress": [
+              {
+                "case": 1,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 22438
+              },
+              {
+                "case": 2,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 17081
+              },
+              {
+                "case": 3,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 17048
+              },
+              {
+                "case": 4,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 17383
+              },
+              {
+                "case": 5,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 17249
+              },
+              {
+                "case": 6,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 16997
+              },
+              {
+                "case": 7,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 17536
+              },
+              {
+                "case": 8,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 17570
+              },
+              {
+                "case": 9,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 16946
+              },
+              {
+                "case": 10,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 16950
+              },
+              {
+                "case": 11,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 17440
+              },
+              {
+                "case": 12,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 17253
+              },
+              {
+                "case": 13,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 17485
+              },
+              {
+                "case": 14,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 17226
+              },
+              {
+                "case": 15,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 17677
+              }
+            ],
+            "caseMs": [
+              22438,
+              17081,
+              17048,
+              17383,
+              17249,
+              16997,
+              17536,
+              17570,
+              16946,
+              16950,
+              17440,
+              17253,
+              17485,
+              17226,
+              17677
+            ],
+            "elapsedMs": 307955,
+            "index": 0,
+            "offset": 0,
+            "code": 0
+          },
+          {
+            "framework": "e2e",
+            "cases": 15,
+            "target": "macos",
+            "host": "blacksmith",
+            "runner": "darwin",
+            "run": "49536885691",
+            "commit": "3d49f9b80b0ce753849cbfe088f60db209d0ac36",
+            "ms": {
+              "setup": 42781,
+              "checkout": 266055,
+              "cleanup": 765
+            },
+            "success": true,
+            "windows": [
+              [
+                1797336785274,
+                1797336807460
+              ],
+              [
+                1797336807463,
+                1797336826333
+              ],
+              [
+                1797336826336,
+                1797336844543
+              ],
+              [
+                1797336844547,
+                1797336862255
+              ],
+              [
+                1797336862273,
+                1797336879149
+              ],
+              [
+                1797336879150,
+                1797336896344
+              ],
+              [
+                1797336896347,
+                1797336912841
+              ],
+              [
+                1797336912843,
+                1797336930294
+              ],
+              [
+                1797336930296,
+                1797336947088
+              ],
+              [
+                1797336947089,
+                1797336964020
+              ],
+              [
+                1797336964022,
+                1797336981484
+              ],
+              [
+                1797336981485,
+                1797336999012
+              ],
+              [
+                1797336999014,
+                1797337016338
+              ],
+              [
+                1797337016341,
+                1797337034363
+              ],
+              [
+                1797337034364,
+                1797337051329
+              ]
+            ],
+            "caseProgress": [
+              {
+                "case": 1,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 22186
+              },
+              {
+                "case": 2,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 18870
+              },
+              {
+                "case": 3,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 18207
+              },
+              {
+                "case": 4,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 17708
+              },
+              {
+                "case": 5,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 16876
+              },
+              {
+                "case": 6,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 17194
+              },
+              {
+                "case": 7,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 16494
+              },
+              {
+                "case": 8,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 17451
+              },
+              {
+                "case": 9,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 16792
+              },
+              {
+                "case": 10,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 16931
+              },
+              {
+                "case": 11,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 17462
+              },
+              {
+                "case": 12,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 17527
+              },
+              {
+                "case": 13,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 17324
+              },
+              {
+                "case": 14,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 18022
+              },
+              {
+                "case": 15,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 16965
+              }
+            ],
+            "caseMs": [
+              22186,
+              18870,
+              18207,
+              17708,
+              16876,
+              17194,
+              16494,
+              17451,
+              16792,
+              16931,
+              17462,
+              17527,
+              17324,
+              18022,
+              16965
+            ],
+            "elapsedMs": 309601,
+            "index": 1,
+            "offset": 15,
+            "code": 0
+          },
+          {
+            "framework": "e2e",
+            "cases": 15,
+            "target": "macos",
+            "host": "blacksmith",
+            "runner": "darwin",
+            "run": "49536885691",
+            "commit": "3d49f9b80b0ce753849cbfe088f60db209d0ac36",
+            "ms": {
+              "setup": 42722,
+              "checkout": 267451,
+              "cleanup": 734
+            },
+            "success": true,
+            "windows": [
+              [
+                1797336785249,
+                1797336807905
+              ],
+              [
+                1797336807907,
+                1797336825082
+              ],
+              [
+                1797336825083,
+                1797336842383
+              ],
+              [
+                1797336842387,
+                1797336859969
+              ],
+              [
+                1797336859972,
+                1797336877143
+              ],
+              [
+                1797336877146,
+                1797336894204
+              ],
+              [
+                1797336894206,
+                1797336913658
+              ],
+              [
+                1797336913660,
+                1797336931385
+              ],
+              [
+                1797336931394,
+                1797336948854
+              ],
+              [
+                1797336948856,
+                1797336966558
+              ],
+              [
+                1797336966560,
+                1797336983803
+              ],
+              [
+                1797336983805,
+                1797337001182
+              ],
+              [
+                1797337001184,
+                1797337018302
+              ],
+              [
+                1797337018303,
+                1797337035805
+              ],
+              [
+                1797337035807,
+                1797337052700
+              ]
+            ],
+            "caseProgress": [
+              {
+                "case": 1,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 22656
+              },
+              {
+                "case": 2,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 17175
+              },
+              {
+                "case": 3,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 17300
+              },
+              {
+                "case": 4,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 17582
+              },
+              {
+                "case": 5,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 17171
+              },
+              {
+                "case": 6,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 17058
+              },
+              {
+                "case": 7,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 19452
+              },
+              {
+                "case": 8,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 17725
+              },
+              {
+                "case": 9,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 17460
+              },
+              {
+                "case": 10,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 17702
+              },
+              {
+                "case": 11,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 17243
+              },
+              {
+                "case": 12,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 17377
+              },
+              {
+                "case": 13,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 17118
+              },
+              {
+                "case": 14,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 17502
+              },
+              {
+                "case": 15,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 16893
+              }
+            ],
+            "caseMs": [
+              22656,
+              17175,
+              17300,
+              17582,
+              17171,
+              17058,
+              19452,
+              17725,
+              17460,
+              17702,
+              17243,
+              17377,
+              17118,
+              17502,
+              16893
+            ],
+            "elapsedMs": 310907,
+            "index": 2,
+            "offset": 30,
+            "code": 0
+          },
+          {
+            "framework": "e2e",
+            "cases": 15,
+            "target": "macos",
+            "host": "blacksmith",
+            "runner": "darwin",
+            "run": "49536885691",
+            "commit": "3d49f9b80b0ce753849cbfe088f60db209d0ac36",
+            "ms": {
+              "setup": 42866,
+              "checkout": 260989,
+              "cleanup": 999
+            },
+            "success": true,
+            "windows": [
+              [
+                1797336785350,
+                1797336807611
+              ],
+              [
+                1797336807612,
+                1797336824680
+              ],
+              [
+                1797336824682,
+                1797336841536
+              ],
+              [
+                1797336841537,
+                1797336858526
+              ],
+              [
+                1797336858527,
+                1797336876205
+              ],
+              [
+                1797336876207,
+                1797336893171
+              ],
+              [
+                1797336893172,
+                1797336910117
+              ],
+              [
+                1797336910118,
+                1797336927116
+              ],
+              [
+                1797336927117,
+                1797336943551
+              ],
+              [
+                1797336943552,
+                1797336960616
+              ],
+              [
+                1797336960617,
+                1797336977900
+              ],
+              [
+                1797336977901,
+                1797336994640
+              ],
+              [
+                1797336994641,
+                1797337012114
+              ],
+              [
+                1797337012116,
+                1797337029354
+              ],
+              [
+                1797337029356,
+                1797337046339
+              ]
+            ],
+            "caseProgress": [
+              {
+                "case": 1,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 22261
+              },
+              {
+                "case": 2,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 17068
+              },
+              {
+                "case": 3,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 16854
+              },
+              {
+                "case": 4,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 16989
+              },
+              {
+                "case": 5,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 17678
+              },
+              {
+                "case": 6,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 16964
+              },
+              {
+                "case": 7,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 16945
+              },
+              {
+                "case": 8,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 16998
+              },
+              {
+                "case": 9,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 16434
+              },
+              {
+                "case": 10,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 17064
+              },
+              {
+                "case": 11,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 17283
+              },
+              {
+                "case": 12,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 16739
+              },
+              {
+                "case": 13,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 17473
+              },
+              {
+                "case": 14,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 17238
+              },
+              {
+                "case": 15,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 16983
+              }
+            ],
+            "caseMs": [
+              22261,
+              17068,
+              16854,
+              16989,
+              17678,
+              16964,
+              16945,
+              16998,
+              16434,
+              17064,
+              17283,
+              16739,
+              17473,
+              17238,
+              16983
+            ],
+            "elapsedMs": 304854,
+            "index": 3,
+            "offset": 45,
+            "code": 0
+          }
+        ]
+      },
+      "durationMs": 367290
+    }
+  },
+  {
+    "url": "https://github.com/callstackincubator/ios-ci-benchmark/actions/runs/49536885691",
+    "startedAt": "2026-12-15T12:11:19Z",
+    "completedAt": "2026-12-15T12:18:09Z",
+    "conclusion": "success",
+    "data": {
+      "workers": 5,
+      "total": 60,
+      "mode": "slim",
+      "run": "49536885691",
+      "commit": "3d49f9b80b0ce753849cbfe088f60db209d0ac36",
+      "ram": 25769803776,
+      "version": "0.11.0",
+      "leases": [
+        {
+          "index": 3,
+          "ms": 61895,
+          "mode": "slim",
+          "os": "26.5",
+          "model": "iPhone 16 Pro"
+        },
+        {
+          "index": 0,
+          "ms": 65166,
+          "mode": "slim",
+          "os": "26.5",
+          "model": "iPhone 16 Pro"
+        },
+        {
+          "index": 1,
+          "ms": 68047,
+          "mode": "slim",
+          "os": "26.5",
+          "model": "iPhone 16 Pro"
+        },
+        {
+          "index": 4,
+          "ms": 68982,
+          "mode": "slim",
+          "os": "26.5",
+          "model": "iPhone 16 Pro"
+        },
+        {
+          "index": 2,
+          "ms": 69222,
+          "mode": "slim",
+          "os": "26.5",
+          "model": "iPhone 16 Pro"
+        }
+      ],
+      "samples": [
+        {
+          "ms": 4,
+          "cpu": null,
+          "compressed": 0,
+          "used": 8155168768
+        },
+        {
+          "ms": 5008,
+          "cpu": 76.84597393919145,
+          "compressed": 0,
+          "used": 8764489728
+        },
+        {
+          "ms": 10026,
+          "cpu": 96.06666666666666,
+          "compressed": 0,
+          "used": 10385358848
+        },
+        {
+          "ms": 15026,
+          "cpu": 100,
+          "compressed": 0,
+          "used": 11324981248
+        },
+        {
+          "ms": 20013,
+          "cpu": 77.87433155080214,
+          "compressed": 0,
+          "used": 11724111872
+        },
+        {
+          "ms": 25032,
+          "cpu": 63.84048257372654,
+          "compressed": 0,
+          "used": 12173688832
+        },
+        {
+          "ms": 30042,
+          "cpu": 100,
+          "compressed": 0,
+          "used": 12847071232
+        },
+        {
+          "ms": 35017,
+          "cpu": 54.854854854854864,
+          "compressed": 0,
+          "used": 10108944384
+        },
+        {
+          "ms": 40018,
+          "cpu": 33.00840336134454,
+          "compressed": 0,
+          "used": 10213310464
+        },
+        {
+          "ms": 45036,
+          "cpu": 86.78237650200266,
+          "compressed": 0,
+          "used": 11555340288
+        },
+        {
+          "ms": 50092,
+          "cpu": 100,
+          "compressed": 0,
+          "used": 13056638976
+        },
+        {
+          "ms": 55124,
+          "cpu": 100,
+          "compressed": 0,
+          "used": 13844480000
+        },
+        {
+          "ms": 60108,
+          "cpu": 100,
+          "compressed": 0,
+          "used": 14417854464
+        },
+        {
+          "ms": 65126,
+          "cpu": 100,
+          "compressed": 0,
+          "used": 14519615488
+        },
+        {
+          "ms": 70091,
+          "cpu": 100,
+          "compressed": 0,
+          "used": 14538915840
+        },
+        {
+          "ms": 75072,
+          "cpu": 100,
+          "compressed": 0,
+          "used": 14495432704
+        },
+        {
+          "ms": 80056,
+          "cpu": 100,
+          "compressed": 0,
+          "used": 14583693312
+        },
+        {
+          "ms": 85065,
+          "cpu": 73.17073170731707,
+          "compressed": 0,
+          "used": 14471102464
+        },
+        {
+          "ms": 90055,
+          "cpu": 59.279038718291055,
+          "compressed": 0,
+          "used": 14235140096
+        },
+        {
+          "ms": 95056,
+          "cpu": 55.86160564326504,
+          "compressed": 99221504,
+          "used": 14530297856
+        },
+        {
+          "ms": 100308,
+          "cpu": 80.41303646337528,
+          "compressed": 152322048,
+          "used": 14671347712
+        },
+        {
+          "ms": 105253,
+          "cpu": 97.80073308897035,
+          "compressed": 224100352,
+          "used": 14678114304
+        },
+        {
+          "ms": 110239,
+          "cpu": 94.09606404269513,
+          "compressed": 389152768,
+          "used": 14819115008
+        },
+        {
+          "ms": 115291,
+          "cpu": 73.27327327327326,
+          "compressed": 647921664,
+          "used": 14887043072
+        },
+        {
+          "ms": 120268,
+          "cpu": 99.96664442961975,
+          "compressed": 1260748800,
+          "used": 15185723392
+        },
+        {
+          "ms": 125289,
+          "cpu": 100,
+          "compressed": 1207271424,
+          "used": 15178317824
+        },
+        {
+          "ms": 130677,
+          "cpu": 100,
+          "compressed": 1386528768,
+          "used": 15415672832
+        },
+        {
+          "ms": 135257,
+          "cpu": 94.36290860573716,
+          "compressed": 1569947648,
+          "used": 15371567104
+        },
+        {
+          "ms": 140289,
+          "cpu": 87.82115448782115,
+          "compressed": 1799913472,
+          "used": 15667232768
+        },
+        {
+          "ms": 145261,
+          "cpu": 99.96668887408394,
+          "compressed": 1794703360,
+          "used": 15615344640
+        },
+        {
+          "ms": 150271,
+          "cpu": 76.08841259209645,
+          "compressed": 1785708544,
+          "used": 15550398464
+        },
+        {
+          "ms": 155284,
+          "cpu": 76.16978609625669,
+          "compressed": 1775222784,
+          "used": 15373582336
+        },
+        {
+          "ms": 160337,
+          "cpu": 91.06015287470922,
+          "compressed": 1774649344,
+          "used": 15736356864
+        },
+        {
+          "ms": 165376,
+          "cpu": 92.32047872340425,
+          "compressed": 1772650496,
+          "used": 15620538368
+        },
+        {
+          "ms": 170313,
+          "cpu": 77.23468362905925,
+          "compressed": 1770864640,
+          "used": 15564013568
+        },
+        {
+          "ms": 175335,
+          "cpu": 82.08905256109809,
+          "compressed": 1770078208,
+          "used": 15512059904
+        },
+        {
+          "ms": 180463,
+          "cpu": 100,
+          "compressed": 1744420864,
+          "used": 15538585600
+        },
+        {
+          "ms": 185321,
+          "cpu": 99.43371085942705,
+          "compressed": 1744093184,
+          "used": 15595454464
+        },
+        {
+          "ms": 190318,
+          "cpu": 69.5914266577361,
+          "compressed": 1743077376,
+          "used": 15549562880
+        },
+        {
+          "ms": 195400,
+          "cpu": 76.69902912621359,
+          "compressed": 1742979072,
+          "used": 15498706944
+        },
+        {
+          "ms": 200414,
+          "cpu": 99.60146130853536,
+          "compressed": 1742946304,
+          "used": 15500591104
+        },
+        {
+          "ms": 205451,
+          "cpu": 94.90362626592616,
+          "compressed": 1741996032,
+          "used": 15613673472
+        },
+        {
+          "ms": 210442,
+          "cpu": 83.46720214190093,
+          "compressed": 1741701120,
+          "used": 15581265920
+        },
+        {
+          "ms": 215584,
+          "cpu": 75.32554257095158,
+          "compressed": 1741684736,
+          "used": 15504932864
+        },
+        {
+          "ms": 220637,
+          "cpu": 98.36992681304059,
+          "compressed": 1741619200,
+          "used": 15460302848
+        },
+        {
+          "ms": 225685,
+          "cpu": 97.24344071736965,
+          "compressed": 1741602816,
+          "used": 15585705984
+        },
+        {
+          "ms": 230483,
+          "cpu": 84.98327759197323,
+          "compressed": 1741602816,
+          "used": 15546400768
+        },
+        {
+          "ms": 235572,
+          "cpu": 70.81803005008346,
+          "compressed": 1741586432,
+          "used": 15546105856
+        },
+        {
+          "ms": 240844,
+          "cpu": 95.2771400459167,
+          "compressed": 1741488128,
+          "used": 15484420096
+        },
+        {
+          "ms": 245589,
+          "cpu": 95.29529529529529,
+          "compressed": 1741471744,
+          "used": 15603499008
+        },
+        {
+          "ms": 250593,
+          "cpu": 90.72405739072406,
+          "compressed": 1741422592,
+          "used": 15558688768
+        },
+        {
+          "ms": 255658,
+          "cpu": 86.03407951887738,
+          "compressed": 1741307904,
+          "used": 15567159296
+        },
+        {
+          "ms": 260683,
+          "cpu": 98.26839826839827,
+          "compressed": 1741291520,
+          "used": 15486910464
+        },
+        {
+          "ms": 265628,
+          "cpu": 96.26168224299066,
+          "compressed": 1741258752,
+          "used": 15612411904
+        },
+        {
+          "ms": 270604,
+          "cpu": 84.5691382765531,
+          "compressed": 1741193216,
+          "used": 15606267904
+        },
+        {
+          "ms": 275617,
+          "cpu": 76.64770826363332,
+          "compressed": 1741094912,
+          "used": 15504900096
+        },
+        {
+          "ms": 280709,
+          "cpu": 88.69246164109407,
+          "compressed": 1740931072,
+          "used": 15509438464
+        },
+        {
+          "ms": 285877,
+          "cpu": 96.78559948569591,
+          "compressed": 1740505088,
+          "used": 15532539904
+        },
+        {
+          "ms": 290804,
+          "cpu": 81.35026737967914,
+          "compressed": 1739522048,
+          "used": 15568617472
+        },
+        {
+          "ms": 295810,
+          "cpu": 73.61901573485102,
+          "compressed": 1739505664,
+          "used": 15464824832
+        },
+        {
+          "ms": 301005,
+          "cpu": 96.76343009676343,
+          "compressed": 1739472896,
+          "used": 15550103552
+        },
+        {
+          "ms": 305876,
+          "cpu": 97.64510779436154,
+          "compressed": 1739456512,
+          "used": 15550775296
+        },
+        {
+          "ms": 310876,
+          "cpu": 93.62483311081442,
+          "compressed": 1739341824,
+          "used": 15542140928
+        },
+        {
+          "ms": 315838,
+          "cpu": 89.15220293724967,
+          "compressed": 1738817536,
+          "used": 15488188416
+        },
+        {
+          "ms": 320885,
+          "cpu": 89.44203140661544,
+          "compressed": 1739177984,
+          "used": 15531376640
+        },
+        {
+          "ms": 325893,
+          "cpu": 99.83349983349983,
+          "compressed": 1739161600,
+          "used": 15522873344
+        },
+        {
+          "ms": 330959,
+          "cpu": 97.69923307769255,
+          "compressed": 1739161600,
+          "used": 15523872768
+        },
+        {
+          "ms": 335905,
+          "cpu": 87.53738783649054,
+          "compressed": 1739161600,
+          "used": 15577350144
+        },
+        {
+          "ms": 341046,
+          "cpu": 88.59591298615689,
+          "compressed": 1739259904,
+          "used": 15571058688
+        },
+        {
+          "ms": 346022,
+          "cpu": 94.2057942057942,
+          "compressed": 1738964992,
+          "used": 15499739136
+        },
+        {
+          "ms": 350966,
+          "cpu": 96.49649649649649,
+          "compressed": 1738850304,
+          "used": 15581577216
+        },
+        {
+          "ms": 356053,
+          "cpu": 91.5618795499669,
+          "compressed": 1738506240,
+          "used": 15546613760
+        },
+        {
+          "ms": 361001,
+          "cpu": 92.12545879212546,
+          "compressed": 1738293248,
+          "used": 15573647360
+        },
+        {
+          "ms": 366003,
+          "cpu": 93.39559706470982,
+          "compressed": 1738014720,
+          "used": 15546073088
+        },
+        {
+          "ms": 371200,
+          "cpu": 96.07582307948121,
+          "compressed": 1737900032,
+          "used": 15511601152
+        },
+        {
+          "ms": 376025,
+          "cpu": 93.76042709376043,
+          "compressed": 1737900032,
+          "used": 15555100672
+        },
+        {
+          "ms": 381023,
+          "cpu": 82.21554888221554,
+          "compressed": 1732329472,
+          "used": 15377104896
+        },
+        {
+          "ms": 386027,
+          "cpu": 46.666666666666664,
+          "compressed": 1714765824,
+          "used": 14961770496
+        },
+        {
+          "ms": 391031,
+          "cpu": 24.547890154052244,
+          "compressed": 1708851200,
+          "used": 14786969600
+        }
+      ],
+      "success": true,
+      "readyMs": 69223,
+      "tests": {
+        "spacingMs": 0,
+        "part": 0,
+        "total": 60,
+        "workers": 5,
+        "target": "macos",
+        "success": true,
+        "elapsedMs": 321831,
+        "shards": [
+          {
+            "framework": "e2e",
+            "cases": 12,
+            "target": "macos",
+            "host": "blacksmith",
+            "runner": "darwin",
+            "run": "49536885691",
+            "commit": "3d49f9b80b0ce753849cbfe088f60db209d0ac36",
+            "ms": {
+              "setup": 54140,
+              "checkout": 264237,
+              "cleanup": 780
+            },
+            "success": true,
+            "windows": [
+              [
+                1797336813680,
+                1797336843511
+              ],
+              [
+                1797336843513,
+                1797336864135
+              ],
+              [
+                1797336864138,
+                1797336885281
+              ],
+              [
+                1797336885283,
+                1797336907177
+              ],
+              [
+                1797336907178,
+                1797336927640
+              ],
+              [
+                1797336927642,
+                1797336949161
+              ],
+              [
+                1797336949171,
+                1797336967964
+              ],
+              [
+                1797336967966,
+                1797336987419
+              ],
+              [
+                1797336987432,
+                1797337010331
+              ],
+              [
+                1797337010333,
+                1797337035268
+              ],
+              [
+                1797337035270,
+                1797337058044
+              ],
+              [
+                1797337058046,
+                1797337077917
+              ]
+            ],
+            "caseProgress": [
+              {
+                "case": 1,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 29831
+              },
+              {
+                "case": 2,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 20622
+              },
+              {
+                "case": 3,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 21143
+              },
+              {
+                "case": 4,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 21894
+              },
+              {
+                "case": 5,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 20462
+              },
+              {
+                "case": 6,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 21519
+              },
+              {
+                "case": 7,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 18793
+              },
+              {
+                "case": 8,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 19453
+              },
+              {
+                "case": 9,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 22899
+              },
+              {
+                "case": 10,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 24935
+              },
+              {
+                "case": 11,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 22774
+              },
+              {
+                "case": 12,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 19871
+              }
+            ],
+            "caseMs": [
+              29831,
+              20622,
+              21143,
+              21894,
+              20462,
+              21519,
+              18793,
+              19453,
+              22899,
+              24935,
+              22774,
+              19871
+            ],
+            "elapsedMs": 319157,
+            "index": 0,
+            "offset": 0,
+            "code": 0
+          },
+          {
+            "framework": "e2e",
+            "cases": 12,
+            "target": "macos",
+            "host": "blacksmith",
+            "runner": "darwin",
+            "run": "49536885691",
+            "commit": "3d49f9b80b0ce753849cbfe088f60db209d0ac36",
+            "ms": {
+              "setup": 54142,
+              "checkout": 260751,
+              "cleanup": 834
+            },
+            "success": true,
+            "windows": [
+              [
+                1797336813706,
+                1797336843394
+              ],
+              [
+                1797336843399,
+                1797336863602
+              ],
+              [
+                1797336863604,
+                1797336883263
+              ],
+              [
+                1797336883266,
+                1797336903902
+              ],
+              [
+                1797336903904,
+                1797336924715
+              ],
+              [
+                1797336924716,
+                1797336945796
+              ],
+              [
+                1797336945799,
+                1797336966923
+              ],
+              [
+                1797336966925,
+                1797336985251
+              ],
+              [
+                1797336985252,
+                1797337008234
+              ],
+              [
+                1797337008237,
+                1797337032754
+              ],
+              [
+                1797337032756,
+                1797337053597
+              ],
+              [
+                1797337053599,
+                1797337074457
+              ]
+            ],
+            "caseProgress": [
+              {
+                "case": 1,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 29688
+              },
+              {
+                "case": 2,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 20203
+              },
+              {
+                "case": 3,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 19659
+              },
+              {
+                "case": 4,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 20636
+              },
+              {
+                "case": 5,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 20811
+              },
+              {
+                "case": 6,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 21080
+              },
+              {
+                "case": 7,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 21124
+              },
+              {
+                "case": 8,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 18326
+              },
+              {
+                "case": 9,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 22982
+              },
+              {
+                "case": 10,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 24517
+              },
+              {
+                "case": 11,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 20841
+              },
+              {
+                "case": 12,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 20858
+              }
+            ],
+            "caseMs": [
+              29688,
+              20203,
+              19659,
+              20636,
+              20811,
+              21080,
+              21124,
+              18326,
+              22982,
+              24517,
+              20841,
+              20858
+            ],
+            "elapsedMs": 315727,
+            "index": 1,
+            "offset": 12,
+            "code": 0
+          },
+          {
+            "framework": "e2e",
+            "cases": 12,
+            "target": "macos",
+            "host": "blacksmith",
+            "runner": "darwin",
+            "run": "49536885691",
+            "commit": "3d49f9b80b0ce753849cbfe088f60db209d0ac36",
+            "ms": {
+              "setup": 54132,
+              "checkout": 254971,
+              "cleanup": 1735
+            },
+            "success": true,
+            "windows": [
+              [
+                1797336813712,
+                1797336843547
+              ],
+              [
+                1797336843551,
+                1797336863647
+              ],
+              [
+                1797336863649,
+                1797336883509
+              ],
+              [
+                1797336883511,
+                1797336903397
+              ],
+              [
+                1797336903400,
+                1797336923989
+              ],
+              [
+                1797336924001,
+                1797336944171
+              ],
+              [
+                1797336944175,
+                1797336964133
+              ],
+              [
+                1797336964135,
+                1797336982522
+              ],
+              [
+                1797336982524,
+                1797337002345
+              ],
+              [
+                1797337002348,
+                1797337023888
+              ],
+              [
+                1797337023890,
+                1797337046298
+              ],
+              [
+                1797337046301,
+                1797337068683
+              ]
+            ],
+            "caseProgress": [
+              {
+                "case": 1,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 29835
+              },
+              {
+                "case": 2,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 20096
+              },
+              {
+                "case": 3,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 19860
+              },
+              {
+                "case": 4,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 19886
+              },
+              {
+                "case": 5,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 20589
+              },
+              {
+                "case": 6,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 20170
+              },
+              {
+                "case": 7,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 19958
+              },
+              {
+                "case": 8,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 18387
+              },
+              {
+                "case": 9,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 19821
+              },
+              {
+                "case": 10,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 21540
+              },
+              {
+                "case": 11,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 22408
+              },
+              {
+                "case": 12,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 22382
+              }
+            ],
+            "caseMs": [
+              29835,
+              20096,
+              19860,
+              19886,
+              20589,
+              20170,
+              19958,
+              18387,
+              19821,
+              21540,
+              22408,
+              22382
+            ],
+            "elapsedMs": 310838,
+            "index": 2,
+            "offset": 24,
+            "code": 0
+          },
+          {
+            "framework": "e2e",
+            "cases": 12,
+            "target": "macos",
+            "host": "blacksmith",
+            "runner": "darwin",
+            "run": "49536885691",
+            "commit": "3d49f9b80b0ce753849cbfe088f60db209d0ac36",
+            "ms": {
+              "setup": 54041,
+              "checkout": 266781,
+              "cleanup": 806
+            },
+            "success": true,
+            "windows": [
+              [
+                1797336813605,
+                1797336843096
+              ],
+              [
+                1797336843101,
+                1797336864464
+              ],
+              [
+                1797336864466,
+                1797336886689
+              ],
+              [
+                1797336886691,
+                1797336908817
+              ],
+              [
+                1797336908824,
+                1797336934628
+              ],
+              [
+                1797336934632,
+                1797336957025
+              ],
+              [
+                1797336957026,
+                1797336974327
+              ],
+              [
+                1797336974331,
+                1797336992930
+              ],
+              [
+                1797336992932,
+                1797337016646
+              ],
+              [
+                1797337016649,
+                1797337038448
+              ],
+              [
+                1797337038452,
+                1797337061370
+              ],
+              [
+                1797337061372,
+                1797337080386
+              ]
+            ],
+            "caseProgress": [
+              {
+                "case": 1,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 29491
+              },
+              {
+                "case": 2,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 21363
+              },
+              {
+                "case": 3,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 22223
+              },
+              {
+                "case": 4,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 22126
+              },
+              {
+                "case": 5,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 25804
+              },
+              {
+                "case": 6,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 22393
+              },
+              {
+                "case": 7,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 17301
+              },
+              {
+                "case": 8,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 18599
+              },
+              {
+                "case": 9,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 23714
+              },
+              {
+                "case": 10,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 21799
+              },
+              {
+                "case": 11,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 22918
+              },
+              {
+                "case": 12,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 19014
+              }
+            ],
+            "caseMs": [
+              29491,
+              21363,
+              22223,
+              22126,
+              25804,
+              22393,
+              17301,
+              18599,
+              23714,
+              21799,
+              22918,
+              19014
+            ],
+            "elapsedMs": 321628,
+            "index": 3,
+            "offset": 36,
+            "code": 0
+          },
+          {
+            "framework": "e2e",
+            "cases": 12,
+            "target": "macos",
+            "host": "blacksmith",
+            "runner": "darwin",
+            "run": "49536885691",
+            "commit": "3d49f9b80b0ce753849cbfe088f60db209d0ac36",
+            "ms": {
+              "setup": 54126,
+              "checkout": 257942,
+              "cleanup": 1100
+            },
+            "success": true,
+            "windows": [
+              [
+                1797336813716,
+                1797336843894
+              ],
+              [
+                1797336843897,
+                1797336863977
+              ],
+              [
+                1797336863980,
+                1797336885381
+              ],
+              [
+                1797336885383,
+                1797336907158
+              ],
+              [
+                1797336907160,
+                1797336927978
+              ],
+              [
+                1797336927980,
+                1797336949130
+              ],
+              [
+                1797336949132,
+                1797336967692
+              ],
+              [
+                1797336967698,
+                1797336985651
+              ],
+              [
+                1797336985652,
+                1797337007591
+              ],
+              [
+                1797337007594,
+                1797337029569
+              ],
+              [
+                1797337029571,
+                1797337050348
+              ],
+              [
+                1797337050349,
+                1797337071658
+              ]
+            ],
+            "caseProgress": [
+              {
+                "case": 1,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 30178
+              },
+              {
+                "case": 2,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 20080
+              },
+              {
+                "case": 3,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 21401
+              },
+              {
+                "case": 4,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 21775
+              },
+              {
+                "case": 5,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 20818
+              },
+              {
+                "case": 6,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 21150
+              },
+              {
+                "case": 7,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 18560
+              },
+              {
+                "case": 8,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 17953
+              },
+              {
+                "case": 9,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 21939
+              },
+              {
+                "case": 10,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 21975
+              },
+              {
+                "case": 11,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 20777
+              },
+              {
+                "case": 12,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 21309
+              }
+            ],
+            "caseMs": [
+              30178,
+              20080,
+              21401,
+              21775,
+              20818,
+              21150,
+              18560,
+              17953,
+              21939,
+              21975,
+              20777,
+              21309
+            ],
+            "elapsedMs": 313168,
+            "index": 4,
+            "offset": 48,
+            "code": 0
+          }
+        ]
+      },
+      "durationMs": 391117
+    }
+  },
+  {
+    "url": "https://github.com/callstackincubator/ios-ci-benchmark/actions/runs/49536885691",
+    "startedAt": "2026-12-15T12:11:15Z",
+    "completedAt": "2026-12-15T12:17:37Z",
+    "conclusion": "success",
+    "data": {
+      "workers": 6,
+      "total": 60,
+      "mode": "slim",
+      "run": "49536885691",
+      "commit": "3d49f9b80b0ce753849cbfe088f60db209d0ac36",
+      "ram": 25769803776,
+      "version": "0.11.0",
+      "leases": [
+        {
+          "index": 3,
+          "ms": 68543,
+          "mode": "slim",
+          "os": "26.5",
+          "model": "iPhone 16 Pro"
+        },
+        {
+          "index": 5,
+          "ms": 69578,
+          "mode": "slim",
+          "os": "26.5",
+          "model": "iPhone 16 Pro"
+        },
+        {
+          "index": 1,
+          "ms": 73922,
+          "mode": "slim",
+          "os": "26.5",
+          "model": "iPhone 16 Pro"
+        },
+        {
+          "index": 4,
+          "ms": 74565,
+          "mode": "slim",
+          "os": "26.5",
+          "model": "iPhone 16 Pro"
+        },
+        {
+          "index": 2,
+          "ms": 74627,
+          "mode": "slim",
+          "os": "26.5",
+          "model": "iPhone 16 Pro"
+        },
+        {
+          "index": 0,
+          "ms": 74835,
+          "mode": "slim",
+          "os": "26.5",
+          "model": "iPhone 16 Pro"
+        }
+      ],
+      "samples": [
+        {
+          "ms": 4,
+          "cpu": null,
+          "compressed": 0,
+          "used": 8076378112
+        },
+        {
+          "ms": 5007,
+          "cpu": 66.02136181575433,
+          "compressed": 0,
+          "used": 8439988224
+        },
+        {
+          "ms": 10029,
+          "cpu": 88.01335559265442,
+          "compressed": 0,
+          "used": 10139467776
+        },
+        {
+          "ms": 15010,
+          "cpu": 100,
+          "compressed": 0,
+          "used": 11058102272
+        },
+        {
+          "ms": 20009,
+          "cpu": 100,
+          "compressed": 0,
+          "used": 11711873024
+        },
+        {
+          "ms": 25028,
+          "cpu": 68.21679491468718,
+          "compressed": 0,
+          "used": 12132073472
+        },
+        {
+          "ms": 30032,
+          "cpu": 100,
+          "compressed": 0,
+          "used": 12752764928
+        },
+        {
+          "ms": 35012,
+          "cpu": 50.45135406218656,
+          "compressed": 0,
+          "used": 9937256448
+        },
+        {
+          "ms": 40015,
+          "cpu": 29.86227746053074,
+          "compressed": 0,
+          "used": 9987866624
+        },
+        {
+          "ms": 45049,
+          "cpu": 86.14357262103506,
+          "compressed": 0,
+          "used": 11146870784
+        },
+        {
+          "ms": 51060,
+          "cpu": 100,
+          "compressed": 0,
+          "used": 13058048000
+        },
+        {
+          "ms": 55803,
+          "cpu": 100,
+          "compressed": 0,
+          "used": 13878493184
+        },
+        {
+          "ms": 60183,
+          "cpu": 100,
+          "compressed": 0,
+          "used": 14489944064
+        },
+        {
+          "ms": 65305,
+          "cpu": 100,
+          "compressed": 0,
+          "used": 14531117056
+        },
+        {
+          "ms": 70216,
+          "cpu": 100,
+          "compressed": 0,
+          "used": 14596046848
+        },
+        {
+          "ms": 75141,
+          "cpu": 100,
+          "compressed": 0,
+          "used": 14489436160
+        },
+        {
+          "ms": 80136,
+          "cpu": 100,
+          "compressed": 0,
+          "used": 14540062720
+        },
+        {
+          "ms": 85143,
+          "cpu": 100,
+          "compressed": 0,
+          "used": 14558068736
+        },
+        {
+          "ms": 90156,
+          "cpu": 100,
+          "compressed": 219987968,
+          "used": 14699446272
+        },
+        {
+          "ms": 95137,
+          "cpu": 100,
+          "compressed": 336855040,
+          "used": 14564474880
+        },
+        {
+          "ms": 100151,
+          "cpu": 100,
+          "compressed": 531234816,
+          "used": 14850916352
+        },
+        {
+          "ms": 105834,
+          "cpu": 99.96770025839793,
+          "compressed": 724205568,
+          "used": 15080947712
+        },
+        {
+          "ms": 110361,
+          "cpu": 100,
+          "compressed": 1125597184,
+          "used": 15246311424
+        },
+        {
+          "ms": 115330,
+          "cpu": 100,
+          "compressed": 1170522112,
+          "used": 15231238144
+        },
+        {
+          "ms": 121069,
+          "cpu": 100,
+          "compressed": 1424048128,
+          "used": 15335718912
+        },
+        {
+          "ms": 125389,
+          "cpu": 100,
+          "compressed": 2289434624,
+          "used": 15801139200
+        },
+        {
+          "ms": 130380,
+          "cpu": 100,
+          "compressed": 2219016192,
+          "used": 15896625152
+        },
+        {
+          "ms": 135389,
+          "cpu": 100,
+          "compressed": 2298314752,
+          "used": 15994617856
+        },
+        {
+          "ms": 140369,
+          "cpu": 100,
+          "compressed": 2265399296,
+          "used": 15804399616
+        },
+        {
+          "ms": 145391,
+          "cpu": 100,
+          "compressed": 2249441280,
+          "used": 15968927744
+        },
+        {
+          "ms": 150375,
+          "cpu": 100,
+          "compressed": 2235891712,
+          "used": 15948677120
+        },
+        {
+          "ms": 155372,
+          "cpu": 91.78631051752922,
+          "compressed": 2232483840,
+          "used": 15918546944
+        },
+        {
+          "ms": 162035,
+          "cpu": 89.0127910790423,
+          "compressed": 2226159616,
+          "used": 15859941376
+        },
+        {
+          "ms": 166909,
+          "cpu": 97.03826955074875,
+          "compressed": 2224406528,
+          "used": 15893299200
+        },
+        {
+          "ms": 170501,
+          "cpu": 98.33166499833168,
+          "compressed": 2222637056,
+          "used": 15910305792
+        },
+        {
+          "ms": 175477,
+          "cpu": 82.8428093645485,
+          "compressed": 2167422976,
+          "used": 15822618624
+        },
+        {
+          "ms": 180555,
+          "cpu": 83.10653833388649,
+          "compressed": 2167193600,
+          "used": 15779823616
+        },
+        {
+          "ms": 185702,
+          "cpu": 100,
+          "compressed": 2149236736,
+          "used": 15797354496
+        },
+        {
+          "ms": 190703,
+          "cpu": 99.86781229345671,
+          "compressed": 2148728832,
+          "used": 15879471104
+        },
+        {
+          "ms": 195612,
+          "cpu": 85.79545454545455,
+          "compressed": 2148597760,
+          "used": 15860744192
+        },
+        {
+          "ms": 200733,
+          "cpu": 84.73736372646185,
+          "compressed": 2148548608,
+          "used": 15826501632
+        },
+        {
+          "ms": 205750,
+          "cpu": 100,
+          "compressed": 2148302848,
+          "used": 15821111296
+        },
+        {
+          "ms": 210687,
+          "cpu": 99.7001998667555,
+          "compressed": 2148139008,
+          "used": 15885959168
+        },
+        {
+          "ms": 215693,
+          "cpu": 89.14495657982631,
+          "compressed": 2145288192,
+          "used": 15812493312
+        },
+        {
+          "ms": 221149,
+          "cpu": 81.11444778111445,
+          "compressed": 2145255424,
+          "used": 15917629440
+        },
+        {
+          "ms": 226098,
+          "cpu": 97.53370601775731,
+          "compressed": 2144731136,
+          "used": 15773188096
+        },
+        {
+          "ms": 230777,
+          "cpu": 98.33277759253085,
+          "compressed": 2144681984,
+          "used": 15893889024
+        },
+        {
+          "ms": 235778,
+          "cpu": 99.63357761492338,
+          "compressed": 2144665600,
+          "used": 15878127616
+        },
+        {
+          "ms": 240787,
+          "cpu": 93.35781041388518,
+          "compressed": 2144239616,
+          "used": 15808249856
+        },
+        {
+          "ms": 245817,
+          "cpu": 98.66622207402467,
+          "compressed": 2144141312,
+          "used": 15795388416
+        },
+        {
+          "ms": 250903,
+          "cpu": 99.56767542401064,
+          "compressed": 2144092160,
+          "used": 15858122752
+        },
+        {
+          "ms": 255872,
+          "cpu": 95.9414504324684,
+          "compressed": 2144059392,
+          "used": 15907717120
+        },
+        {
+          "ms": 260920,
+          "cpu": 93.1757656458056,
+          "compressed": 2143731712,
+          "used": 15911829504
+        },
+        {
+          "ms": 265943,
+          "cpu": 96.47137150466045,
+          "compressed": 2142928896,
+          "used": 15845523456
+        },
+        {
+          "ms": 271577,
+          "cpu": 95.5781198820832,
+          "compressed": 2142830592,
+          "used": 15861415936
+        },
+        {
+          "ms": 275976,
+          "cpu": 99.6001332889037,
+          "compressed": 2142552064,
+          "used": 15833645056
+        },
+        {
+          "ms": 280942,
+          "cpu": 99.4,
+          "compressed": 2142453760,
+          "used": 15884222464
+        },
+        {
+          "ms": 285992,
+          "cpu": 96.20758483033931,
+          "compressed": 2142142464,
+          "used": 15891726336
+        },
+        {
+          "ms": 291109,
+          "cpu": 97.74535809018568,
+          "compressed": 2137915392,
+          "used": 15851880448
+        },
+        {
+          "ms": 296063,
+          "cpu": 99.24242424242425,
+          "compressed": 2135998464,
+          "used": 15861202944
+        },
+        {
+          "ms": 301253,
+          "cpu": 95.54076539101497,
+          "compressed": 2135638016,
+          "used": 15856467968
+        },
+        {
+          "ms": 306043,
+          "cpu": 93.96062729396063,
+          "compressed": 2134687744,
+          "used": 15900164096
+        },
+        {
+          "ms": 311321,
+          "cpu": 95.72538860103627,
+          "compressed": 2134605824,
+          "used": 15854649344
+        },
+        {
+          "ms": 316218,
+          "cpu": 97.16949716949716,
+          "compressed": 2134409216,
+          "used": 15867019264
+        },
+        {
+          "ms": 321224,
+          "cpu": 93.9879759519038,
+          "compressed": 2134360064,
+          "used": 15830433792
+        },
+        {
+          "ms": 326263,
+          "cpu": 98.73333333333333,
+          "compressed": 2133377024,
+          "used": 15902867456
+        },
+        {
+          "ms": 331301,
+          "cpu": 99.63732278272339,
+          "compressed": 2133245952,
+          "used": 15836839936
+        },
+        {
+          "ms": 336257,
+          "cpu": 97.93264421473825,
+          "compressed": 2133164032,
+          "used": 15870820352
+        },
+        {
+          "ms": 341995,
+          "cpu": 96.63032705649157,
+          "compressed": 2132803584,
+          "used": 15854174208
+        },
+        {
+          "ms": 346365,
+          "cpu": 97.5975975975976,
+          "compressed": 2132639744,
+          "used": 15847030784
+        },
+        {
+          "ms": 351306,
+          "cpu": 88.05073431241655,
+          "compressed": 2121220096,
+          "used": 15649619968
+        },
+        {
+          "ms": 356307,
+          "cpu": 53.68879946344735,
+          "compressed": 2099740672,
+          "used": 15298035712
+        },
+        {
+          "ms": 361309,
+          "cpu": 32.060301507537694,
+          "compressed": 2077999104,
+          "used": 14896922624
+        }
+      ],
+      "success": true,
+      "readyMs": 74835,
+      "tests": {
+        "spacingMs": 0,
+        "part": 0,
+        "total": 60,
+        "workers": 6,
+        "target": "macos",
+        "success": true,
+        "elapsedMs": 287569,
+        "shards": [
+          {
+            "framework": "e2e",
+            "cases": 10,
+            "target": "macos",
+            "host": "blacksmith",
+            "runner": "darwin",
+            "run": "49536885691",
+            "commit": "3d49f9b80b0ce753849cbfe088f60db209d0ac36",
+            "ms": {
+              "setup": 54574,
+              "checkout": 220301,
+              "cleanup": 1611
+            },
+            "success": true,
+            "windows": [
+              [
+                1797336815730,
+                1797336843405
+              ],
+              [
+                1797336843411,
+                1797336864890
+              ],
+              [
+                1797336864893,
+                1797336885310
+              ],
+              [
+                1797336885311,
+                1797336905972
+              ],
+              [
+                1797336905975,
+                1797336926894
+              ],
+              [
+                1797336926895,
+                1797336948356
+              ],
+              [
+                1797336948359,
+                1797336970271
+              ],
+              [
+                1797336970277,
+                1797336991192
+              ],
+              [
+                1797336991194,
+                1797337012055
+              ],
+              [
+                1797337012060,
+                1797337036031
+              ]
+            ],
+            "caseProgress": [
+              {
+                "case": 1,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 27675
+              },
+              {
+                "case": 2,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 21479
+              },
+              {
+                "case": 3,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 20417
+              },
+              {
+                "case": 4,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 20661
+              },
+              {
+                "case": 5,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 20919
+              },
+              {
+                "case": 6,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 21461
+              },
+              {
+                "case": 7,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 21912
+              },
+              {
+                "case": 8,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 20915
+              },
+              {
+                "case": 9,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 20861
+              },
+              {
+                "case": 10,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 23971
+              }
+            ],
+            "caseMs": [
+              27675,
+              21479,
+              20417,
+              20661,
+              20919,
+              21461,
+              21912,
+              20915,
+              20861,
+              23971
+            ],
+            "elapsedMs": 276486,
+            "index": 0,
+            "offset": 0,
+            "code": 0
+          },
+          {
+            "framework": "e2e",
+            "cases": 10,
+            "target": "macos",
+            "host": "blacksmith",
+            "runner": "darwin",
+            "run": "49536885691",
+            "commit": "3d49f9b80b0ce753849cbfe088f60db209d0ac36",
+            "ms": {
+              "setup": 54575,
+              "checkout": 229346,
+              "cleanup": 890
+            },
+            "success": true,
+            "windows": [
+              [
+                1797336815729,
+                1797336843847
+              ],
+              [
+                1797336843848,
+                1797336866125
+              ],
+              [
+                1797336866126,
+                1797336891451
+              ],
+              [
+                1797336891452,
+                1797336914350
+              ],
+              [
+                1797336914352,
+                1797336935996
+              ],
+              [
+                1797336935998,
+                1797336958367
+              ],
+              [
+                1797336958370,
+                1797336980582
+              ],
+              [
+                1797336980603,
+                1797337003977
+              ],
+              [
+                1797337003981,
+                1797337025729
+              ],
+              [
+                1797337025731,
+                1797337045075
+              ]
+            ],
+            "caseProgress": [
+              {
+                "case": 1,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 28118
+              },
+              {
+                "case": 2,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 22277
+              },
+              {
+                "case": 3,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 25325
+              },
+              {
+                "case": 4,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 22898
+              },
+              {
+                "case": 5,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 21644
+              },
+              {
+                "case": 6,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 22369
+              },
+              {
+                "case": 7,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 22212
+              },
+              {
+                "case": 8,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 23374
+              },
+              {
+                "case": 9,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 21748
+              },
+              {
+                "case": 10,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 19344
+              }
+            ],
+            "caseMs": [
+              28118,
+              22277,
+              25325,
+              22898,
+              21644,
+              22369,
+              22212,
+              23374,
+              21748,
+              19344
+            ],
+            "elapsedMs": 284811,
+            "index": 1,
+            "offset": 10,
+            "code": 0
+          },
+          {
+            "framework": "e2e",
+            "cases": 10,
+            "target": "macos",
+            "host": "blacksmith",
+            "runner": "darwin",
+            "run": "49536885691",
+            "commit": "3d49f9b80b0ce753849cbfe088f60db209d0ac36",
+            "ms": {
+              "setup": 54476,
+              "checkout": 232156,
+              "cleanup": 820
+            },
+            "success": true,
+            "windows": [
+              [
+                1797336815630,
+                1797336842846
+              ],
+              [
+                1797336842860,
+                1797336866681
+              ],
+              [
+                1797336866683,
+                1797336891070
+              ],
+              [
+                1797336891074,
+                1797336916595
+              ],
+              [
+                1797336916598,
+                1797336939554
+              ],
+              [
+                1797336939557,
+                1797336962368
+              ],
+              [
+                1797336962371,
+                1797336984417
+              ],
+              [
+                1797336984420,
+                1797337006375
+              ],
+              [
+                1797337006378,
+                1797337029809
+              ],
+              [
+                1797337029811,
+                1797337047786
+              ]
+            ],
+            "caseProgress": [
+              {
+                "case": 1,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 27216
+              },
+              {
+                "case": 2,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 23821
+              },
+              {
+                "case": 3,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 24387
+              },
+              {
+                "case": 4,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 25521
+              },
+              {
+                "case": 5,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 22956
+              },
+              {
+                "case": 6,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 22811
+              },
+              {
+                "case": 7,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 22046
+              },
+              {
+                "case": 8,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 21955
+              },
+              {
+                "case": 9,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 23431
+              },
+              {
+                "case": 10,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 17975
+              }
+            ],
+            "caseMs": [
+              27216,
+              23821,
+              24387,
+              25521,
+              22956,
+              22811,
+              22046,
+              21955,
+              23431,
+              17975
+            ],
+            "elapsedMs": 287452,
+            "index": 2,
+            "offset": 20,
+            "code": 0
+          },
+          {
+            "framework": "e2e",
+            "cases": 10,
+            "target": "macos",
+            "host": "blacksmith",
+            "runner": "darwin",
+            "run": "49536885691",
+            "commit": "3d49f9b80b0ce753849cbfe088f60db209d0ac36",
+            "ms": {
+              "setup": 54566,
+              "checkout": 222680,
+              "cleanup": 1189
+            },
+            "success": true,
+            "windows": [
+              [
+                1797336815722,
+                1797336843831
+              ],
+              [
+                1797336843837,
+                1797336864612
+              ],
+              [
+                1797336864614,
+                1797336885886
+              ],
+              [
+                1797336885889,
+                1797336908193
+              ],
+              [
+                1797336908195,
+                1797336928457
+              ],
+              [
+                1797336928459,
+                1797336952625
+              ],
+              [
+                1797336952627,
+                1797336974408
+              ],
+              [
+                1797336974411,
+                1797336995123
+              ],
+              [
+                1797336995125,
+                1797337017415
+              ],
+              [
+                1797337017427,
+                1797337038402
+              ]
+            ],
+            "caseProgress": [
+              {
+                "case": 1,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 28109
+              },
+              {
+                "case": 2,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 20775
+              },
+              {
+                "case": 3,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 21272
+              },
+              {
+                "case": 4,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 22304
+              },
+              {
+                "case": 5,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 20262
+              },
+              {
+                "case": 6,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 24166
+              },
+              {
+                "case": 7,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 21781
+              },
+              {
+                "case": 8,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 20712
+              },
+              {
+                "case": 9,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 22290
+              },
+              {
+                "case": 10,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 20975
+              }
+            ],
+            "caseMs": [
+              28109,
+              20775,
+              21272,
+              22304,
+              20262,
+              24166,
+              21781,
+              20712,
+              22290,
+              20975
+            ],
+            "elapsedMs": 278435,
+            "index": 3,
+            "offset": 30,
+            "code": 0
+          },
+          {
+            "framework": "e2e",
+            "cases": 10,
+            "target": "macos",
+            "host": "blacksmith",
+            "runner": "darwin",
+            "run": "49536885691",
+            "commit": "3d49f9b80b0ce753849cbfe088f60db209d0ac36",
+            "ms": {
+              "setup": 54510,
+              "checkout": 227737,
+              "cleanup": 923
+            },
+            "success": true,
+            "windows": [
+              [
+                1797336815663,
+                1797336844192
+              ],
+              [
+                1797336844200,
+                1797336865099
+              ],
+              [
+                1797336865102,
+                1797336887470
+              ],
+              [
+                1797336887473,
+                1797336909395
+              ],
+              [
+                1797336909396,
+                1797336931580
+              ],
+              [
+                1797336931587,
+                1797336955037
+              ],
+              [
+                1797336955039,
+                1797336976709
+              ],
+              [
+                1797336976712,
+                1797336999030
+              ],
+              [
+                1797336999044,
+                1797337020071
+              ],
+              [
+                1797337020106,
+                1797337043400
+              ]
+            ],
+            "caseProgress": [
+              {
+                "case": 1,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 28529
+              },
+              {
+                "case": 2,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 20899
+              },
+              {
+                "case": 3,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 22368
+              },
+              {
+                "case": 4,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 21922
+              },
+              {
+                "case": 5,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 22184
+              },
+              {
+                "case": 6,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 23450
+              },
+              {
+                "case": 7,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 21670
+              },
+              {
+                "case": 8,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 22318
+              },
+              {
+                "case": 9,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 21027
+              },
+              {
+                "case": 10,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 23294
+              }
+            ],
+            "caseMs": [
+              28529,
+              20899,
+              22368,
+              21922,
+              22184,
+              23450,
+              21670,
+              22318,
+              21027,
+              23294
+            ],
+            "elapsedMs": 283170,
+            "index": 4,
+            "offset": 40,
+            "code": 0
+          },
+          {
+            "framework": "e2e",
+            "cases": 10,
+            "target": "macos",
+            "host": "blacksmith",
+            "runner": "darwin",
+            "run": "49536885691",
+            "commit": "3d49f9b80b0ce753849cbfe088f60db209d0ac36",
+            "ms": {
+              "setup": 54568,
+              "checkout": 217252,
+              "cleanup": 1750
+            },
+            "success": true,
+            "windows": [
+              [
+                1797336815725,
+                1797336842698
+              ],
+              [
+                1797336842704,
+                1797336863863
+              ],
+              [
+                1797336863865,
+                1797336884515
+              ],
+              [
+                1797336884517,
+                1797336905843
+              ],
+              [
+                1797336905844,
+                1797336925555
+              ],
+              [
+                1797336925560,
+                1797336947480
+              ],
+              [
+                1797336947483,
+                1797336967737
+              ],
+              [
+                1797336967738,
+                1797336990573
+              ],
+              [
+                1797336990589,
+                1797337009909
+              ],
+              [
+                1797337009912,
+                1797337032977
+              ]
+            ],
+            "caseProgress": [
+              {
+                "case": 1,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 26973
+              },
+              {
+                "case": 2,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 21159
+              },
+              {
+                "case": 3,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 20650
+              },
+              {
+                "case": 4,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 21326
+              },
+              {
+                "case": 5,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 19711
+              },
+              {
+                "case": 6,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 21920
+              },
+              {
+                "case": 7,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 20254
+              },
+              {
+                "case": 8,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 22835
+              },
+              {
+                "case": 9,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 19320
+              },
+              {
+                "case": 10,
+                "stages": [
+                  "started",
+                  "summary-visible",
+                  "verified"
+                ],
+                "stage": "verified",
+                "elapsedMs": 23065
+              }
+            ],
+            "caseMs": [
+              26973,
+              21159,
+              20650,
+              21326,
+              19711,
+              21920,
+              20254,
+              22835,
+              19320,
+              23065
+            ],
+            "elapsedMs": 273570,
+            "index": 5,
+            "offset": 50,
+            "code": 0
+          }
+        ]
+      },
+      "durationMs": 362456
+    }
+  }
+]
