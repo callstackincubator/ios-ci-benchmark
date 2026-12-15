@@ -1,0 +1,758 @@
+{
+  "workers": 6,
+  "mode": "slim",
+  "run": "49524288581",
+  "commit": "e35a8293a97293d3a238ad611926056e5f3625f4",
+  "ram": 25769803776,
+  "version": "0.11.0",
+  "leases": [
+    {
+      "index": 0,
+      "ms": 73448,
+      "mode": "slim",
+      "os": "26.5",
+      "model": "iPhone 16 Pro"
+    },
+    {
+      "index": 2,
+      "ms": 75435,
+      "mode": "slim",
+      "os": "26.5",
+      "model": "iPhone 16 Pro"
+    },
+    {
+      "index": 5,
+      "ms": 75435,
+      "mode": "slim",
+      "os": "26.5",
+      "model": "iPhone 16 Pro"
+    },
+    {
+      "index": 1,
+      "ms": 78372,
+      "mode": "slim",
+      "os": "26.5",
+      "model": "iPhone 16 Pro"
+    },
+    {
+      "index": 3,
+      "ms": 78373,
+      "mode": "slim",
+      "os": "26.5",
+      "model": "iPhone 16 Pro"
+    },
+    {
+      "index": 4,
+      "ms": 80040,
+      "mode": "slim",
+      "os": "26.5",
+      "model": "iPhone 16 Pro"
+    }
+  ],
+  "samples": [
+    {
+      "ms": 4,
+      "cpu": null,
+      "compressed": 0,
+      "used": 7851884544
+    },
+    {
+      "ms": 5008,
+      "cpu": 76.13484646194927,
+      "compressed": 0,
+      "used": 8589492224
+    },
+    {
+      "ms": 10027,
+      "cpu": 84.63333333333334,
+      "compressed": 0,
+      "used": 10070720512
+    },
+    {
+      "ms": 15028,
+      "cpu": 100,
+      "compressed": 0,
+      "used": 11029626880
+    },
+    {
+      "ms": 20010,
+      "cpu": 95.55926544240401,
+      "compressed": 0,
+      "used": 11695128576
+    },
+    {
+      "ms": 25011,
+      "cpu": 54.02144772117963,
+      "compressed": 0,
+      "used": 11859083264
+    },
+    {
+      "ms": 30033,
+      "cpu": 83.39458737053124,
+      "compressed": 0,
+      "used": 12561645568
+    },
+    {
+      "ms": 35013,
+      "cpu": 98.16849816849816,
+      "compressed": 0,
+      "used": 10655760384
+    },
+    {
+      "ms": 40014,
+      "cpu": 23.182579564489114,
+      "compressed": 0,
+      "used": 10328178688
+    },
+    {
+      "ms": 45015,
+      "cpu": 22.80643000669792,
+      "compressed": 0,
+      "used": 10476519424
+    },
+    {
+      "ms": 50230,
+      "cpu": 74.98334443704198,
+      "compressed": 0,
+      "used": 11589058560
+    },
+    {
+      "ms": 55266,
+      "cpu": 100,
+      "compressed": 0,
+      "used": 13098647552
+    },
+    {
+      "ms": 60265,
+      "cpu": 100,
+      "compressed": 0,
+      "used": 13993639936
+    },
+    {
+      "ms": 65104,
+      "cpu": 100,
+      "compressed": 0,
+      "used": 14449016832
+    },
+    {
+      "ms": 70240,
+      "cpu": 100,
+      "compressed": 0,
+      "used": 14622081024
+    },
+    {
+      "ms": 75322,
+      "cpu": 100,
+      "compressed": 0,
+      "used": 14523400192
+    },
+    {
+      "ms": 80094,
+      "cpu": 100,
+      "compressed": 0,
+      "used": 14488059904
+    },
+    {
+      "ms": 85082,
+      "cpu": 100,
+      "compressed": 0,
+      "used": 14551859200
+    },
+    {
+      "ms": 90083,
+      "cpu": 100,
+      "compressed": 19152896,
+      "used": 14681849856
+    },
+    {
+      "ms": 95086,
+      "cpu": 69.44908180300501,
+      "compressed": 111411200,
+      "used": 14746861568
+    },
+    {
+      "ms": 100103,
+      "cpu": 30.244228839076616,
+      "compressed": 160546816,
+      "used": 14700609536
+    },
+    {
+      "ms": 105080,
+      "cpu": 74.90811894420314,
+      "compressed": 376487936,
+      "used": 14657798144
+    },
+    {
+      "ms": 110086,
+      "cpu": 49.09578030810449,
+      "compressed": 368017408,
+      "used": 14773747712
+    },
+    {
+      "ms": 115084,
+      "cpu": 55.030181086519114,
+      "compressed": 587268096,
+      "used": 14774943744
+    },
+    {
+      "ms": 120090,
+      "cpu": 82.22519211493484,
+      "compressed": 723812352,
+      "used": 15125512192
+    },
+    {
+      "ms": 125104,
+      "cpu": 98.96666666666667,
+      "compressed": 1031929856,
+      "used": 15192489984
+    },
+    {
+      "ms": 130130,
+      "cpu": 100,
+      "compressed": 1369079808,
+      "used": 15368978432
+    },
+    {
+      "ms": 135144,
+      "cpu": 100,
+      "compressed": 1653473280,
+      "used": 15513976832
+    },
+    {
+      "ms": 140122,
+      "cpu": 100,
+      "compressed": 2105851904,
+      "used": 15847342080
+    },
+    {
+      "ms": 146358,
+      "cpu": 100,
+      "compressed": 2375680000,
+      "used": 16001679360
+    },
+    {
+      "ms": 150632,
+      "cpu": 100,
+      "compressed": 2441461760,
+      "used": 15923658752
+    },
+    {
+      "ms": 155867,
+      "cpu": 93.02775984506133,
+      "compressed": 2360459264,
+      "used": 16090267648
+    },
+    {
+      "ms": 160854,
+      "cpu": 100,
+      "compressed": 2345844736,
+      "used": 16049258496
+    },
+    {
+      "ms": 165835,
+      "cpu": 100,
+      "compressed": 2335096832,
+      "used": 16028598272
+    },
+    {
+      "ms": 170833,
+      "cpu": 100,
+      "compressed": 2327576576,
+      "used": 16004628480
+    },
+    {
+      "ms": 177926,
+      "cpu": 100,
+      "compressed": 2301050880,
+      "used": 15982002176
+    },
+    {
+      "ms": 181295,
+      "cpu": 100,
+      "compressed": 2299740160,
+      "used": 15960965120
+    },
+    {
+      "ms": 186172,
+      "cpu": 99.63357761492338,
+      "compressed": 2329477120,
+      "used": 15983640576
+    },
+    {
+      "ms": 191174,
+      "cpu": 90,
+      "compressed": 2345254912,
+      "used": 15908618240
+    },
+    {
+      "ms": 196304,
+      "cpu": 87.66255418472825,
+      "compressed": 2342666240,
+      "used": 15911616512
+    },
+    {
+      "ms": 201218,
+      "cpu": 100,
+      "compressed": 2342027264,
+      "used": 16038166528
+    },
+    {
+      "ms": 206461,
+      "cpu": 97.67750497677505,
+      "compressed": 2342912000,
+      "used": 16010854400
+    },
+    {
+      "ms": 211217,
+      "cpu": 94.96162829496163,
+      "compressed": 2366996480,
+      "used": 15992324096
+    },
+    {
+      "ms": 216218,
+      "cpu": 86.38795986622074,
+      "compressed": 2371911680,
+      "used": 15952691200
+    },
+    {
+      "ms": 221219,
+      "cpu": 78.50467289719626,
+      "compressed": 2332491776,
+      "used": 15184379904
+    }
+  ],
+  "success": true,
+  "readyMs": 80040,
+  "tests": {
+    "spacingMs": 0,
+    "part": 0,
+    "total": 18,
+    "workers": 6,
+    "target": "macos",
+    "success": true,
+    "elapsedMs": 141486,
+    "shards": [
+      {
+        "framework": "e2e",
+        "cases": 3,
+        "target": "macos",
+        "host": "blacksmith",
+        "runner": "darwin",
+        "run": "49524288581",
+        "commit": "e35a8293a97293d3a238ad611926056e5f3625f4",
+        "ms": {
+          "setup": 60521,
+          "checkout": 79889,
+          "cleanup": 903
+        },
+        "success": true,
+        "windows": [
+          [
+            1797332498990,
+            1797332530145
+          ],
+          [
+            1797332530154,
+            1797332552836
+          ],
+          [
+            1797332552838,
+            1797332578879
+          ]
+        ],
+        "caseProgress": [
+          {
+            "case": 1,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 31155
+          },
+          {
+            "case": 2,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 22682
+          },
+          {
+            "case": 3,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 26041
+          }
+        ],
+        "caseMs": [
+          31155,
+          22682,
+          26041
+        ],
+        "elapsedMs": 141313,
+        "index": 0,
+        "offset": 0,
+        "code": 0
+      },
+      {
+        "framework": "e2e",
+        "cases": 3,
+        "target": "macos",
+        "host": "blacksmith",
+        "runner": "darwin",
+        "run": "49524288581",
+        "commit": "e35a8293a97293d3a238ad611926056e5f3625f4",
+        "ms": {
+          "setup": 60478,
+          "checkout": 79112,
+          "cleanup": 919
+        },
+        "success": true,
+        "windows": [
+          [
+            1797332498949,
+            1797332531430
+          ],
+          [
+            1797332531432,
+            1797332553302
+          ],
+          [
+            1797332553304,
+            1797332578061
+          ]
+        ],
+        "caseProgress": [
+          {
+            "case": 1,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 32481
+          },
+          {
+            "case": 2,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 21870
+          },
+          {
+            "case": 3,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 24757
+          }
+        ],
+        "caseMs": [
+          32481,
+          21870,
+          24757
+        ],
+        "elapsedMs": 140509,
+        "index": 1,
+        "offset": 3,
+        "code": 0
+      },
+      {
+        "framework": "e2e",
+        "cases": 3,
+        "target": "macos",
+        "host": "blacksmith",
+        "runner": "darwin",
+        "run": "49524288581",
+        "commit": "e35a8293a97293d3a238ad611926056e5f3625f4",
+        "ms": {
+          "setup": 60482,
+          "checkout": 76501,
+          "cleanup": 1108
+        },
+        "success": true,
+        "windows": [
+          [
+            1797332498950,
+            1797332529928
+          ],
+          [
+            1797332529933,
+            1797332551777
+          ],
+          [
+            1797332551779,
+            1797332575451
+          ]
+        ],
+        "caseProgress": [
+          {
+            "case": 1,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 30978
+          },
+          {
+            "case": 2,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 21844
+          },
+          {
+            "case": 3,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 23672
+          }
+        ],
+        "caseMs": [
+          30978,
+          21844,
+          23672
+        ],
+        "elapsedMs": 138091,
+        "index": 2,
+        "offset": 6,
+        "code": 0
+      },
+      {
+        "framework": "e2e",
+        "cases": 3,
+        "target": "macos",
+        "host": "blacksmith",
+        "runner": "darwin",
+        "run": "49524288581",
+        "commit": "e35a8293a97293d3a238ad611926056e5f3625f4",
+        "ms": {
+          "setup": 60428,
+          "checkout": 77968,
+          "cleanup": 1055
+        },
+        "success": true,
+        "windows": [
+          [
+            1797332498891,
+            1797332531028
+          ],
+          [
+            1797332531032,
+            1797332552263
+          ],
+          [
+            1797332552265,
+            1797332576859
+          ]
+        ],
+        "caseProgress": [
+          {
+            "case": 1,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 32137
+          },
+          {
+            "case": 2,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 21231
+          },
+          {
+            "case": 3,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 24594
+          }
+        ],
+        "caseMs": [
+          32137,
+          21231,
+          24594
+        ],
+        "elapsedMs": 139451,
+        "index": 3,
+        "offset": 9,
+        "code": 0
+      },
+      {
+        "framework": "e2e",
+        "cases": 3,
+        "target": "macos",
+        "host": "blacksmith",
+        "runner": "darwin",
+        "run": "49524288581",
+        "commit": "e35a8293a97293d3a238ad611926056e5f3625f4",
+        "ms": {
+          "setup": 60431,
+          "checkout": 74811,
+          "cleanup": 1521
+        },
+        "success": true,
+        "windows": [
+          [
+            1797332498900,
+            1797332529775
+          ],
+          [
+            1797332529779,
+            1797332551185
+          ],
+          [
+            1797332551187,
+            1797332573711
+          ]
+        ],
+        "caseProgress": [
+          {
+            "case": 1,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 30875
+          },
+          {
+            "case": 2,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 21406
+          },
+          {
+            "case": 3,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 22524
+          }
+        ],
+        "caseMs": [
+          30875,
+          21406,
+          22524
+        ],
+        "elapsedMs": 136763,
+        "index": 4,
+        "offset": 12,
+        "code": 0
+      },
+      {
+        "framework": "e2e",
+        "cases": 3,
+        "target": "macos",
+        "host": "blacksmith",
+        "runner": "darwin",
+        "run": "49524288581",
+        "commit": "e35a8293a97293d3a238ad611926056e5f3625f4",
+        "ms": {
+          "setup": 60433,
+          "checkout": 75238,
+          "cleanup": 1408
+        },
+        "success": true,
+        "windows": [
+          [
+            1797332498900,
+            1797332530169
+          ],
+          [
+            1797332530171,
+            1797332551484
+          ],
+          [
+            1797332551486,
+            1797332574138
+          ]
+        ],
+        "caseProgress": [
+          {
+            "case": 1,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 31269
+          },
+          {
+            "case": 2,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 21313
+          },
+          {
+            "case": 3,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 22652
+          }
+        ],
+        "caseMs": [
+          31269,
+          21313,
+          22652
+        ],
+        "elapsedMs": 137079,
+        "index": 5,
+        "offset": 15,
+        "code": 0
+      }
+    ]
+  },
+  "durationMs": 221586
+}
