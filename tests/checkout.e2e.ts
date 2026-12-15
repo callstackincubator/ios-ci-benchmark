@@ -7,10 +7,10 @@ beforeAll(async ({ device }) => {
 });
 
 const names = ['Ada', 'Ben', 'Cam', 'Dan', 'Eve', 'Fay', 'Gus', 'Hal', 'Ivy', 'Jay'];
-const count = process.env.BENCH_CASES === '10' ? 10 : 1;
+const count = Number(process.env.BENCH_CASES ?? 1);
 
 for (let i = 0; i < count; i++) {
-  const name = names[i]!;
+  const name = names[(i + Number(process.env.BENCH_OFFSET ?? 0)) % names.length]!;
   test(`Case ${i + 1} - ${name} checks out with pickup and cash`, async ({ app, screen }) => {
     const start = Date.now();
     const record = (stage: string) =>

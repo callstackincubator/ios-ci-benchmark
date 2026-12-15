@@ -2,7 +2,7 @@ import { defineConfig } from 'e2e';
 import { mobile } from '@e2e-dev/mobile';
 import { deviceRouter } from './devicerouter.ts';
 
-const session = 'benchmark';
+const session = process.env.BENCH_SESSION ?? 'benchmark';
 export default defineConfig({
   workers: 1,
   trace: 'off',

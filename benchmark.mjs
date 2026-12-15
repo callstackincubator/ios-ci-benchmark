@@ -5,7 +5,7 @@ import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 const remote = process.platform === 'linux';
 const result = {
   framework: 'e2e',
-  cases: process.env.BENCH_CASES === '10' ? 10 : 1,
+  cases: Number(process.env.BENCH_CASES ?? 1),
   target: process.env.BENCH_TARGET,
   host: process.env.BENCH_HOST,
   runner: process.platform,
@@ -31,13 +31,13 @@ try {
     result.model = 'iPhone 16 Pro';
     process.env.BENCH_UDID = simctl(
       'create',
-      'Benchmark',
+      process.env.BENCH_SESSION ?? 'Benchmark',
       'com.apple.CoreSimulator.SimDeviceType.iPhone-16-Pro',
       ios.identifier,
     );
     await ensureDaemon();
   }
-  const run = spawnSync('./node_modules/.bin/e2e', ['run'], { encoding: 'utf8', timeout: 1080000 });
+  const run = spawnSync('./node_modules/.bin/e2e', ['run'], { encoding: 'utf8', timeout: Number(result.cases) > 30 ? 1800000 : 1080000 });
   const log = run.stdout + '\n' + run.stderr;
   if (!remote) console.log(log);
   const events = existsSync('checkout-time.json')

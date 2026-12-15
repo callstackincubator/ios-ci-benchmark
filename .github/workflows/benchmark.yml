@@ -9,10 +9,15 @@ on:
         default: blacksmith
         required: true
       cases:
-        description: Checkout cases sharing one simulator
+        description: Total checkouts per job
         type: choice
-        options: ['1', '10']
+        options: ['1', '10', '30', '60']
         default: '1'
+      parallelism:
+        description: Simulators per runner for 30 or 60 cases
+        type: choice
+        options: ['basic', '1', '2', '3', '4', '6', '10']
+        default: basic
       target:
         type: choice
         options: [macos, limrun, expo, runcloud, all]
@@ -25,13 +30,16 @@ concurrency:
   cancel-in-progress: false
 jobs:
   checkout:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && (inputs.cases == '1' || inputs.cases == '10' || (inputs.host == 'blacksmith' && (inputs.target == 'macos' || inputs.target == 'limrun')))
     strategy:
       fail-fast: false
+      max-parallel: ${{ inputs.target == 'limrun' && 1 || 4 }}
       matrix:
+        workers: ${{ fromJSON((inputs.cases == '1' || inputs.cases == '10') && '[1]' || inputs.parallelism == 'basic' && '[1,2,3]' || format('[{0}]', inputs.parallelism)) }}
         target: ${{ fromJSON(inputs.target == 'all' && '["macos","limrun","expo","runcloud"]' || format('["{0}"]', inputs.target)) }}
+    name: ${{ format('checkout ({0})', matrix.target) }}${{ (inputs.cases == '30' || inputs.cases == '60') && format(' {0}x{1}', inputs.cases, matrix.workers) || '' }}
     runs-on: ${{ inputs.host == 'github-smoke' && (matrix.target == 'macos' && 'macos-26' || 'ubuntu-24.04') || (matrix.target == 'macos' && 'blacksmith-6vcpu-macos-26' || 'blacksmith-2vcpu-ubuntu-2404') }}
-    timeout-minutes: 21
+    timeout-minutes: ${{ inputs.cases == '60' && 34 || 21 }}
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
@@ -54,13 +62,19 @@ jobs:
       - name: Measure checkout
         env:
           AGENT_DEVICE_CLOUD_API_KEY: ${{ matrix.target != 'macos' && secrets.AGENT_DEVICE_CLOUD_API_KEY || '' }}
+          BENCH_WORKERS: ${{ matrix.workers }}
           BENCH_CASES: ${{ inputs.cases }}
           BENCH_TARGET: ${{ matrix.target }}
           BENCH_HOST: ${{ inputs.host }}
           E2E_TELEMETRY_DISABLED: "1"
-        run: node benchmark.mjs
+        run: |
+          if [ "$BENCH_CASES" -ge 30 ]; then
+            node shards.mjs
+          else
+            node benchmark.mjs
+          fi
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         if: always()
         with:
-          name: timing-${{ matrix.target }}
+          name: timing-${{ matrix.target }}${{ (inputs.cases == '30' || inputs.cases == '60') && format('-{0}', matrix.workers) || '' }}
           path: result.json
