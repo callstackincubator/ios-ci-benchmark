@@ -1,0 +1,537 @@
+[
+  {
+    "startedAt": "2026-12-15T08:27:58Z",
+    "completedAt": "2026-12-15T08:34:47Z",
+    "run": "https://github.com/callstackincubator/ios-ci-benchmark/actions/runs/49497528975",
+    "commit": "54cac5690ff0f29aab9f4899770c8721a08e120d",
+    "conclusion": "failure",
+    "seconds": 409,
+    "usd": 0.545333,
+    "roundedUsd": 0.56,
+    "part": 0,
+    "total": 60,
+    "workers": 4,
+    "target": "macos",
+    "success": false,
+    "elapsedMs": 388491,
+    "shards": [
+      {
+        "framework": "e2e",
+        "cases": 15,
+        "target": "macos",
+        "host": "blacksmith",
+        "runner": "darwin",
+        "run": "49497528975",
+        "commit": "54cac5690ff0f29aab9f4899770c8721a08e120d",
+        "ms": {},
+        "success": false,
+        "runtime": "iOS 26.5",
+        "model": "iPhone 16 Pro",
+        "caseProgress": [
+          {
+            "case": 1,
+            "stages": [],
+            "stage": "not-started",
+            "elapsedMs": null
+          },
+          {
+            "case": 2,
+            "stages": [],
+            "stage": "not-started",
+            "elapsedMs": null
+          },
+          {
+            "case": 3,
+            "stages": [],
+            "stage": "not-started",
+            "elapsedMs": null
+          },
+          {
+            "case": 4,
+            "stages": [],
+            "stage": "not-started",
+            "elapsedMs": null
+          },
+          {
+            "case": 5,
+            "stages": [],
+            "stage": "not-started",
+            "elapsedMs": null
+          },
+          {
+            "case": 6,
+            "stages": [],
+            "stage": "not-started",
+            "elapsedMs": null
+          },
+          {
+            "case": 7,
+            "stages": [],
+            "stage": "not-started",
+            "elapsedMs": null
+          },
+          {
+            "case": 8,
+            "stages": [],
+            "stage": "not-started",
+            "elapsedMs": null
+          },
+          {
+            "case": 9,
+            "stages": [],
+            "stage": "not-started",
+            "elapsedMs": null
+          },
+          {
+            "case": 10,
+            "stages": [],
+            "stage": "not-started",
+            "elapsedMs": null
+          },
+          {
+            "case": 11,
+            "stages": [],
+            "stage": "not-started",
+            "elapsedMs": null
+          },
+          {
+            "case": 12,
+            "stages": [],
+            "stage": "not-started",
+            "elapsedMs": null
+          },
+          {
+            "case": 13,
+            "stages": [],
+            "stage": "not-started",
+            "elapsedMs": null
+          },
+          {
+            "case": 14,
+            "stages": [],
+            "stage": "not-started",
+            "elapsedMs": null
+          },
+          {
+            "case": 15,
+            "stages": [],
+            "stage": "not-started",
+            "elapsedMs": null
+          }
+        ],
+        "elapsedMs": 92882,
+        "index": 0,
+        "offset": 0,
+        "code": 1
+      },
+      {
+        "framework": "e2e",
+        "cases": 15,
+        "target": "macos",
+        "host": "blacksmith",
+        "runner": "darwin",
+        "run": "49497528975",
+        "commit": "54cac5690ff0f29aab9f4899770c8721a08e120d",
+        "ms": {},
+        "success": false,
+        "runtime": "iOS 26.5",
+        "model": "iPhone 16 Pro",
+        "caseProgress": [
+          {
+            "case": 1,
+            "stages": [],
+            "stage": "not-started",
+            "elapsedMs": null
+          },
+          {
+            "case": 2,
+            "stages": [],
+            "stage": "not-started",
+            "elapsedMs": null
+          },
+          {
+            "case": 3,
+            "stages": [],
+            "stage": "not-started",
+            "elapsedMs": null
+          },
+          {
+            "case": 4,
+            "stages": [],
+            "stage": "not-started",
+            "elapsedMs": null
+          },
+          {
+            "case": 5,
+            "stages": [],
+            "stage": "not-started",
+            "elapsedMs": null
+          },
+          {
+            "case": 6,
+            "stages": [],
+            "stage": "not-started",
+            "elapsedMs": null
+          },
+          {
+            "case": 7,
+            "stages": [],
+            "stage": "not-started",
+            "elapsedMs": null
+          },
+          {
+            "case": 8,
+            "stages": [],
+            "stage": "not-started",
+            "elapsedMs": null
+          },
+          {
+            "case": 9,
+            "stages": [],
+            "stage": "not-started",
+            "elapsedMs": null
+          },
+          {
+            "case": 10,
+            "stages": [],
+            "stage": "not-started",
+            "elapsedMs": null
+          },
+          {
+            "case": 11,
+            "stages": [],
+            "stage": "not-started",
+            "elapsedMs": null
+          },
+          {
+            "case": 12,
+            "stages": [],
+            "stage": "not-started",
+            "elapsedMs": null
+          },
+          {
+            "case": 13,
+            "stages": [],
+            "stage": "not-started",
+            "elapsedMs": null
+          },
+          {
+            "case": 14,
+            "stages": [],
+            "stage": "not-started",
+            "elapsedMs": null
+          },
+          {
+            "case": 15,
+            "stages": [],
+            "stage": "not-started",
+            "elapsedMs": null
+          }
+        ],
+        "elapsedMs": 92882,
+        "index": 1,
+        "offset": 15,
+        "code": 1
+      },
+      {
+        "framework": "e2e",
+        "cases": 15,
+        "target": "macos",
+        "host": "blacksmith",
+        "runner": "darwin",
+        "run": "49497528975",
+        "commit": "54cac5690ff0f29aab9f4899770c8721a08e120d",
+        "ms": {
+          "setup": 131229,
+          "checkout": 256359,
+          "cleanup": 827
+        },
+        "success": true,
+        "runtime": "iOS 26.5",
+        "model": "iPhone 16 Pro",
+        "caseProgress": [
+          {
+            "case": 1,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 26414
+          },
+          {
+            "case": 2,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 16909
+          },
+          {
+            "case": 3,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 15768
+          },
+          {
+            "case": 4,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 17029
+          },
+          {
+            "case": 5,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 16534
+          },
+          {
+            "case": 6,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 15927
+          },
+          {
+            "case": 7,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 16009
+          },
+          {
+            "case": 8,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 17798
+          },
+          {
+            "case": 9,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 15340
+          },
+          {
+            "case": 10,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 17180
+          },
+          {
+            "case": 11,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 16662
+          },
+          {
+            "case": 12,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 15979
+          },
+          {
+            "case": 13,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 16398
+          },
+          {
+            "case": 14,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 15789
+          },
+          {
+            "case": 15,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 16604
+          }
+        ],
+        "caseMs": [
+          26414,
+          16909,
+          15768,
+          17029,
+          16534,
+          15927,
+          16009,
+          17798,
+          15340,
+          17180,
+          16662,
+          15979,
+          16398,
+          15789,
+          16604
+        ],
+        "elapsedMs": 388415,
+        "index": 2,
+        "offset": 30,
+        "code": 0
+      },
+      {
+        "framework": "e2e",
+        "cases": 15,
+        "target": "macos",
+        "host": "blacksmith",
+        "runner": "darwin",
+        "run": "49497528975",
+        "commit": "54cac5690ff0f29aab9f4899770c8721a08e120d",
+        "ms": {},
+        "success": false,
+        "runtime": "iOS 26.5",
+        "model": "iPhone 16 Pro",
+        "caseProgress": [
+          {
+            "case": 1,
+            "stages": [],
+            "stage": "not-started",
+            "elapsedMs": null
+          },
+          {
+            "case": 2,
+            "stages": [],
+            "stage": "not-started",
+            "elapsedMs": null
+          },
+          {
+            "case": 3,
+            "stages": [],
+            "stage": "not-started",
+            "elapsedMs": null
+          },
+          {
+            "case": 4,
+            "stages": [],
+            "stage": "not-started",
+            "elapsedMs": null
+          },
+          {
+            "case": 5,
+            "stages": [],
+            "stage": "not-started",
+            "elapsedMs": null
+          },
+          {
+            "case": 6,
+            "stages": [],
+            "stage": "not-started",
+            "elapsedMs": null
+          },
+          {
+            "case": 7,
+            "stages": [],
+            "stage": "not-started",
+            "elapsedMs": null
+          },
+          {
+            "case": 8,
+            "stages": [],
+            "stage": "not-started",
+            "elapsedMs": null
+          },
+          {
+            "case": 9,
+            "stages": [],
+            "stage": "not-started",
+            "elapsedMs": null
+          },
+          {
+            "case": 10,
+            "stages": [],
+            "stage": "not-started",
+            "elapsedMs": null
+          },
+          {
+            "case": 11,
+            "stages": [],
+            "stage": "not-started",
+            "elapsedMs": null
+          },
+          {
+            "case": 12,
+            "stages": [],
+            "stage": "not-started",
+            "elapsedMs": null
+          },
+          {
+            "case": 13,
+            "stages": [],
+            "stage": "not-started",
+            "elapsedMs": null
+          },
+          {
+            "case": 14,
+            "stages": [],
+            "stage": "not-started",
+            "elapsedMs": null
+          },
+          {
+            "case": 15,
+            "stages": [],
+            "stage": "not-started",
+            "elapsedMs": null
+          }
+        ],
+        "elapsedMs": 92876,
+        "index": 3,
+        "offset": 45,
+        "code": 1
+      }
+    ]
+  }
+]

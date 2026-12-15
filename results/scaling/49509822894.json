@@ -1,0 +1,816 @@
+[
+  {
+    "startedAt": "2026-12-15T09:38:34Z",
+    "completedAt": "2026-12-15T09:43:02Z",
+    "run": "https://github.com/callstackincubator/ios-ci-benchmark/actions/runs/49509822894",
+    "commit": "24848573e64d99579ca71ad87fe2bd289fe04c8e",
+    "conclusion": "success",
+    "seconds": 268,
+    "usd": 2.017867,
+    "roundedUsd": 2.02,
+    "spacingMs": 0,
+    "part": 0,
+    "total": 60,
+    "workers": 5,
+    "target": "limrun",
+    "success": true,
+    "elapsedMs": 255382,
+    "shards": [
+      {
+        "framework": "e2e",
+        "cases": 12,
+        "target": "limrun",
+        "host": "blacksmith",
+        "runner": "linux",
+        "run": "49509822894",
+        "commit": "24848573e64d99579ca71ad87fe2bd289fe04c8e",
+        "ms": {
+          "setup": 22922,
+          "checkout": 229496,
+          "cleanup": 2245,
+          "connect": 3003,
+          "install": 4327,
+          "disconnect": 711,
+          "billed": 252000
+        },
+        "success": true,
+        "caseProgress": [
+          {
+            "case": 1,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 19199
+          },
+          {
+            "case": 2,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 18779
+          },
+          {
+            "case": 3,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 19999
+          },
+          {
+            "case": 4,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 18642
+          },
+          {
+            "case": 5,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 19143
+          },
+          {
+            "case": 6,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 18587
+          },
+          {
+            "case": 7,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 18759
+          },
+          {
+            "case": 8,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 19529
+          },
+          {
+            "case": 9,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 18994
+          },
+          {
+            "case": 10,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 19231
+          },
+          {
+            "case": 11,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 19031
+          },
+          {
+            "case": 12,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 19572
+          }
+        ],
+        "caseMs": [
+          19199,
+          18779,
+          19999,
+          18642,
+          19143,
+          18587,
+          18759,
+          19529,
+          18994,
+          19231,
+          19031,
+          19572
+        ],
+        "elapsedMs": 254663,
+        "index": 0,
+        "offset": 0,
+        "code": 0
+      },
+      {
+        "framework": "e2e",
+        "cases": 12,
+        "target": "limrun",
+        "host": "blacksmith",
+        "runner": "linux",
+        "run": "49509822894",
+        "commit": "24848573e64d99579ca71ad87fe2bd289fe04c8e",
+        "ms": {
+          "setup": 22513,
+          "checkout": 228289,
+          "cleanup": 2407,
+          "connect": 2740,
+          "install": 4082,
+          "disconnect": 841,
+          "billed": 251000
+        },
+        "success": true,
+        "caseProgress": [
+          {
+            "case": 1,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 18844
+          },
+          {
+            "case": 2,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 18478
+          },
+          {
+            "case": 3,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 19065
+          },
+          {
+            "case": 4,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 18860
+          },
+          {
+            "case": 5,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 18393
+          },
+          {
+            "case": 6,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 18984
+          },
+          {
+            "case": 7,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 18956
+          },
+          {
+            "case": 8,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 19222
+          },
+          {
+            "case": 9,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 19170
+          },
+          {
+            "case": 10,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 19193
+          },
+          {
+            "case": 11,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 19640
+          },
+          {
+            "case": 12,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 19440
+          }
+        ],
+        "caseMs": [
+          18844,
+          18478,
+          19065,
+          18860,
+          18393,
+          18984,
+          18956,
+          19222,
+          19170,
+          19193,
+          19640,
+          19440
+        ],
+        "elapsedMs": 253209,
+        "index": 1,
+        "offset": 12,
+        "code": 0
+      },
+      {
+        "framework": "e2e",
+        "cases": 12,
+        "target": "limrun",
+        "host": "blacksmith",
+        "runner": "linux",
+        "run": "49509822894",
+        "commit": "24848573e64d99579ca71ad87fe2bd289fe04c8e",
+        "ms": {
+          "setup": 22972,
+          "checkout": 229669,
+          "cleanup": 2505,
+          "connect": 3066,
+          "install": 4656,
+          "disconnect": 883,
+          "billed": 252000
+        },
+        "success": true,
+        "caseProgress": [
+          {
+            "case": 1,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 18933
+          },
+          {
+            "case": 2,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 20180
+          },
+          {
+            "case": 3,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 18554
+          },
+          {
+            "case": 4,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 18859
+          },
+          {
+            "case": 5,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 18781
+          },
+          {
+            "case": 6,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 18966
+          },
+          {
+            "case": 7,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 19365
+          },
+          {
+            "case": 8,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 19336
+          },
+          {
+            "case": 9,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 19045
+          },
+          {
+            "case": 10,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 18719
+          },
+          {
+            "case": 11,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 19316
+          },
+          {
+            "case": 12,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 19571
+          }
+        ],
+        "caseMs": [
+          18933,
+          20180,
+          18554,
+          18859,
+          18781,
+          18966,
+          19365,
+          19336,
+          19045,
+          18719,
+          19316,
+          19571
+        ],
+        "elapsedMs": 255146,
+        "index": 2,
+        "offset": 24,
+        "code": 0
+      },
+      {
+        "framework": "e2e",
+        "cases": 12,
+        "target": "limrun",
+        "host": "blacksmith",
+        "runner": "linux",
+        "run": "49509822894",
+        "commit": "24848573e64d99579ca71ad87fe2bd289fe04c8e",
+        "ms": {
+          "setup": 22977,
+          "checkout": 229119,
+          "cleanup": 2453,
+          "connect": 2983,
+          "install": 4209,
+          "disconnect": 845,
+          "billed": 251000
+        },
+        "success": true,
+        "caseProgress": [
+          {
+            "case": 1,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 19149
+          },
+          {
+            "case": 2,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 18845
+          },
+          {
+            "case": 3,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 18646
+          },
+          {
+            "case": 4,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 19010
+          },
+          {
+            "case": 5,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 18748
+          },
+          {
+            "case": 6,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 19079
+          },
+          {
+            "case": 7,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 19439
+          },
+          {
+            "case": 8,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 19213
+          },
+          {
+            "case": 9,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 19619
+          },
+          {
+            "case": 10,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 19043
+          },
+          {
+            "case": 11,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 19331
+          },
+          {
+            "case": 12,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 18945
+          }
+        ],
+        "caseMs": [
+          19149,
+          18845,
+          18646,
+          19010,
+          18748,
+          19079,
+          19439,
+          19213,
+          19619,
+          19043,
+          19331,
+          18945
+        ],
+        "elapsedMs": 254549,
+        "index": 3,
+        "offset": 36,
+        "code": 0
+      },
+      {
+        "framework": "e2e",
+        "cases": 12,
+        "target": "limrun",
+        "host": "blacksmith",
+        "runner": "linux",
+        "run": "49509822894",
+        "commit": "24848573e64d99579ca71ad87fe2bd289fe04c8e",
+        "ms": {
+          "setup": 22630,
+          "checkout": 229999,
+          "cleanup": 2517,
+          "connect": 3036,
+          "install": 4102,
+          "disconnect": 914,
+          "billed": 252000
+        },
+        "success": true,
+        "caseProgress": [
+          {
+            "case": 1,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 19063
+          },
+          {
+            "case": 2,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 18691
+          },
+          {
+            "case": 3,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 19085
+          },
+          {
+            "case": 4,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 18679
+          },
+          {
+            "case": 5,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 19362
+          },
+          {
+            "case": 6,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 19307
+          },
+          {
+            "case": 7,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 18632
+          },
+          {
+            "case": 8,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 19391
+          },
+          {
+            "case": 9,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 19315
+          },
+          {
+            "case": 10,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 18685
+          },
+          {
+            "case": 11,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 19228
+          },
+          {
+            "case": 12,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 20523
+          }
+        ],
+        "caseMs": [
+          19063,
+          18691,
+          19085,
+          18679,
+          19362,
+          19307,
+          18632,
+          19391,
+          19315,
+          18685,
+          19228,
+          20523
+        ],
+        "elapsedMs": 255146,
+        "index": 4,
+        "offset": 48,
+        "code": 0
+      }
+    ]
+  }
+]
