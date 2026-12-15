@@ -35,6 +35,13 @@ try {
       'com.apple.CoreSimulator.SimDeviceType.iPhone-16-Pro',
       ios.identifier,
     );
+    if (process.env.BENCH_PREBOOT === 'true') {
+      const boot = Date.now();
+      execFileSync('xcrun', ['simctl', 'bootstatus', process.env.BENCH_UDID, '-b'], {
+        timeout: 300000, stdio: 'ignore',
+      });
+      result.ms.boot = Date.now() - boot;
+    }
     await ensureDaemon();
   }
   const run = spawnSync('./node_modules/.bin/e2e', ['run'], { encoding: 'utf8', timeout: Number(result.cases) > 30 ? 1800000 : 1080000 });

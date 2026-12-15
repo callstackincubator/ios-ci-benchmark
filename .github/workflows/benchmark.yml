@@ -13,6 +13,10 @@ on:
         type: choice
         options: ['1', '10', '30', '60']
         default: '1'
+      preboot:
+        description: Wait for CI simulator readiness before e2e (Mac only)
+        type: boolean
+        default: false
       stagger:
         description: Space Mac simulator starts by 55 seconds, counted in job duration
         type: boolean
@@ -30,7 +34,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: ${{ inputs.stagger && inputs.target == 'macos' && format('stagger-{0}-{1}',inputs.cases,inputs.parallelism) || inputs.target == 'macos' && inputs.cases == '60' && (inputs.parallelism == 'two-macs' || inputs.parallelism == '4') && inputs.parallelism || 'ios' }}-benchmark-${{ inputs.host }}-${{ inputs.target }}
+  group: ${{ inputs.preboot && inputs.target == 'macos' && format('preboot-{0}-{1}',inputs.cases,inputs.parallelism) || inputs.stagger && inputs.target == 'macos' && format('stagger-{0}-{1}',inputs.cases,inputs.parallelism) || inputs.target == 'macos' && inputs.cases == '60' && (inputs.parallelism == 'two-macs' || inputs.parallelism == '4') && inputs.parallelism || 'ios' }}-benchmark-${{ inputs.host }}-${{ inputs.target }}
   cancel-in-progress: false
 jobs:
   checkout:
@@ -70,6 +74,7 @@ jobs:
         env:
           AGENT_DEVICE_CLOUD_API_KEY: ${{ matrix.target != 'macos' && secrets.AGENT_DEVICE_CLOUD_API_KEY || '' }}
           BENCH_WORKERS: ${{ matrix.workers }}
+          BENCH_PREBOOT: ${{ inputs.preboot }}
           BENCH_STAGGER: ${{ inputs.stagger }}
           BENCH_PART: ${{ matrix.part }}
           BENCH_CASES: ${{ matrix.part && '30' || inputs.cases }}
