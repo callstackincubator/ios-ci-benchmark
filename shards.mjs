@@ -10,6 +10,8 @@ if (![30,60].includes(total) || !['limrun','macos'].includes(target) ||
     (target === 'macos' && workers > 4) || (total === 30 && workers > 3))
   throw Error('Unsupported suite');
 const cases = total / workers;
+const part = Number(process.env.BENCH_PART ?? 0);
+const base = part === 2 ? total : 0;
 const start = Date.now();
 async function shard(index) {
   const cwd = resolve('shard-' + index);
@@ -19,7 +21,7 @@ async function shard(index) {
   mkdirSync(resolve(cwd,'tests'));
   for (const file of ['benchmark.mjs','package.json','devicerouter.ts','e2e.config.ts','tests/checkout.e2e.ts'])
     copyFileSync(file,resolve(cwd,file));
-  const env = {...process.env, BENCH_CASES:String(cases), BENCH_OFFSET:String(index*cases),
+  const env = {...process.env, BENCH_CASES:String(cases), BENCH_OFFSET:String(base + index*cases),
     BENCH_SESSION:'benchmark-' + index};
   if (target === 'macos') env.AGENT_DEVICE_STATE_DIR = resolve(cwd,'state');
   const child = spawn(process.execPath,['benchmark.mjs'],{cwd,env,stdio:'inherit'});
@@ -29,9 +31,9 @@ async function shard(index) {
   });
   const file = resolve(cwd,'result.json');
   const data = existsSync(file) ? JSON.parse(readFileSync(file,'utf8')) : {};
-  return {...data,index,offset:index*cases,code,success:code===0 && data.success && data.caseMs?.length===cases};
+  return {...data,index,offset:base + index*cases,code,success:code===0 && data.success && data.caseMs?.length===cases};
 }
 const shards = await Promise.all(Array.from({length:workers},(_,i)=>shard(i)));
 const success = shards.every(s=>s.success);
-writeFileSync('result.json',JSON.stringify({total,workers,target,success,elapsedMs:Date.now()-start,shards},null,2));
+writeFileSync('result.json',JSON.stringify({part,total,workers,target,success,elapsedMs:Date.now()-start,shards},null,2));
 if (!success) process.exitCode = 1;

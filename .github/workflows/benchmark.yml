@@ -16,7 +16,7 @@ on:
       parallelism:
         description: Simulators per runner for 30 or 60 cases
         type: choice
-        options: ['basic', '1', '2', '3', '4', '6', '10']
+        options: ['basic', '1', '2', '3', '4', '6', '10', 'two-macs']
         default: basic
       target:
         type: choice
@@ -26,18 +26,21 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: ios-benchmark-${{ inputs.host }}-${{ inputs.target }}
+  group: ${{ inputs.target == 'macos' && inputs.cases == '60' && (inputs.parallelism == 'two-macs' || inputs.parallelism == '4') && inputs.parallelism || 'ios' }}-benchmark-${{ inputs.host }}-${{ inputs.target }}
   cancel-in-progress: false
 jobs:
   checkout:
-    if: github.ref == 'refs/heads/main' && (inputs.cases == '1' || inputs.cases == '10' || (inputs.host == 'blacksmith' && (inputs.target == 'macos' || inputs.target == 'limrun')))
+    if: >-
+      (inputs.parallelism != 'two-macs' || (inputs.cases == '60' && inputs.target == 'macos')) &&
+      github.ref == 'refs/heads/main' && (inputs.cases == '1' || inputs.cases == '10' || (inputs.host == 'blacksmith' && (inputs.target == 'macos' || inputs.target == 'limrun')))
     strategy:
       fail-fast: false
       max-parallel: ${{ inputs.target == 'limrun' && 1 || 4 }}
       matrix:
-        workers: ${{ fromJSON((inputs.cases == '1' || inputs.cases == '10') && '[1]' || inputs.parallelism == 'basic' && '[1,2,3]' || format('[{0}]', inputs.parallelism)) }}
+        part: ${{ fromJSON(inputs.parallelism == 'two-macs' && '[1,2]' || '[0]') }}
+        workers: ${{ fromJSON(inputs.parallelism == 'two-macs' && '[2]' || (inputs.cases == '1' || inputs.cases == '10') && '[1]' || inputs.parallelism == 'basic' && '[1,2,3]' || format('[{0}]', inputs.parallelism)) }}
         target: ${{ fromJSON(inputs.target == 'all' && '["macos","limrun","expo","runcloud"]' || format('["{0}"]', inputs.target)) }}
-    name: ${{ format('checkout ({0})', matrix.target) }}${{ (inputs.cases == '30' || inputs.cases == '60') && format(' {0}x{1}', inputs.cases, matrix.workers) || '' }}
+    name: ${{ matrix.part && format('part {0} ',matrix.part) || '' }}${{ format('checkout ({0})', matrix.target) }}${{ (inputs.cases == '30' || inputs.cases == '60') && format(' {0}x{1}', inputs.cases, matrix.workers) || '' }}
     runs-on: ${{ inputs.host == 'github-smoke' && (matrix.target == 'macos' && 'macos-26' || 'ubuntu-24.04') || (matrix.target == 'macos' && 'blacksmith-6vcpu-macos-26' || 'blacksmith-2vcpu-ubuntu-2404') }}
     timeout-minutes: ${{ inputs.cases == '60' && 34 || 21 }}
     steps:
@@ -63,7 +66,8 @@ jobs:
         env:
           AGENT_DEVICE_CLOUD_API_KEY: ${{ matrix.target != 'macos' && secrets.AGENT_DEVICE_CLOUD_API_KEY || '' }}
           BENCH_WORKERS: ${{ matrix.workers }}
-          BENCH_CASES: ${{ inputs.cases }}
+          BENCH_PART: ${{ matrix.part }}
+          BENCH_CASES: ${{ matrix.part && '30' || inputs.cases }}
           BENCH_TARGET: ${{ matrix.target }}
           BENCH_HOST: ${{ inputs.host }}
           E2E_TELEMETRY_DISABLED: "1"
@@ -76,5 +80,5 @@ jobs:
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         if: always()
         with:
-          name: timing-${{ matrix.target }}${{ (inputs.cases == '30' || inputs.cases == '60') && format('-{0}', matrix.workers) || '' }}
+          name: timing-${{ matrix.part && format('part-{0}-',matrix.part) || '' }}${{ matrix.target }}${{ (inputs.cases == '30' || inputs.cases == '60') && format('-{0}', matrix.workers) || '' }}
           path: result.json
