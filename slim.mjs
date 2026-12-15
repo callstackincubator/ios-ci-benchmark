@@ -42,7 +42,7 @@ const timer=setInterval(sample,5000);
 try {
   await run('status','--json');
   const grants=await Promise.allSettled(Array.from({length:workers},async(_,i)=>{
-    const grant=JSON.parse(await run('lease','--platform','ios','--device','iPhone 16 Pro','--os','26',
+    const grant=JSON.parse(await run('lease','--platform','ios','--device','iPhone 16 Pro','--os','>=26 <27',
       '--mode',mode,'--agent-id','ci-'+i,'--detach','--ttl','30m','--timeout','9m'));
     leases.push(grant.lease.id);
     const d=grant.device;
