@@ -1,0 +1,417 @@
+[
+  {
+    "startedAt": "2026-12-17T16:10:51Z",
+    "completedAt": "2026-12-17T16:20:39Z",
+    "run": "https://github.com/callstackincubator/ios-ci-benchmark/actions/runs/50097362559",
+    "commit": "7c6031944176feafe9841baee195069a1d08ad50",
+    "conclusion": "failure",
+    "seconds": 588,
+    "usd": 0.499533,
+    "roundedUsd": 0.500333,
+    "spacingMs": 0,
+    "part": 0,
+    "total": 30,
+    "workers": 3,
+    "target": "runcloud",
+    "success": false,
+    "elapsedMs": 575177,
+    "shards": [
+      {
+        "framework": "e2e",
+        "cases": 10,
+        "target": "runcloud",
+        "host": "blacksmith",
+        "runner": "linux",
+        "run": "50097362559",
+        "commit": "7c6031944176feafe9841baee195069a1d08ad50",
+        "ms": {
+          "setup": 42787,
+          "checkout": 324149,
+          "cleanup": 1397,
+          "connect": 5555,
+          "install": 36335,
+          "disconnect": 827,
+          "billed": 364000
+        },
+        "success": true,
+        "caseProgress": [
+          {
+            "case": 1,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 39889
+          },
+          {
+            "case": 2,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 30291
+          },
+          {
+            "case": 3,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 32369
+          },
+          {
+            "case": 4,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 36488
+          },
+          {
+            "case": 5,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 38090
+          },
+          {
+            "case": 6,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 31919
+          },
+          {
+            "case": 7,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 29562
+          },
+          {
+            "case": 8,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 27372
+          },
+          {
+            "case": 9,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 30564
+          },
+          {
+            "case": 10,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 27587
+          }
+        ],
+        "caseMs": [
+          39889,
+          30291,
+          32369,
+          36488,
+          38090,
+          31919,
+          29562,
+          27372,
+          30564,
+          27587
+        ],
+        "elapsedMs": 368333,
+        "index": 0,
+        "offset": 0,
+        "code": 0
+      },
+      {
+        "framework": "e2e",
+        "cases": 10,
+        "target": "runcloud",
+        "host": "blacksmith",
+        "runner": "linux",
+        "run": "50097362559",
+        "commit": "7c6031944176feafe9841baee195069a1d08ad50",
+        "ms": {
+          "connect": 5745,
+          "install": 9702,
+          "disconnect": 806,
+          "billed": 446000
+        },
+        "success": false,
+        "caseProgress": [
+          {
+            "case": 1,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 54856
+          },
+          {
+            "case": 2,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 36003
+          },
+          {
+            "case": 3,
+            "stages": [
+              "started",
+              "summary-visible",
+              "short-name",
+              "pickup",
+              "cash",
+              "still-missing"
+            ],
+            "stage": "still-missing",
+            "elapsedMs": 61831
+          },
+          {
+            "case": 4,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 35251
+          },
+          {
+            "case": 5,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 33919
+          },
+          {
+            "case": 6,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 34743
+          },
+          {
+            "case": 7,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 35771
+          },
+          {
+            "case": 8,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 35748
+          },
+          {
+            "case": 9,
+            "stages": [
+              "started",
+              "summary-visible",
+              "short-name",
+              "pickup",
+              "cash",
+              "still-missing"
+            ],
+            "stage": "still-missing",
+            "elapsedMs": 60835
+          },
+          {
+            "case": 10,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 36971
+          }
+        ],
+        "elapsedMs": 451402,
+        "index": 1,
+        "offset": 10,
+        "code": 1
+      },
+      {
+        "framework": "e2e",
+        "cases": 10,
+        "target": "runcloud",
+        "host": "blacksmith",
+        "runner": "linux",
+        "run": "50097362559",
+        "commit": "7c6031944176feafe9841baee195069a1d08ad50",
+        "ms": {
+          "connect": 5419,
+          "install": 36671,
+          "disconnect": 857,
+          "billed": 571000
+        },
+        "success": false,
+        "caseProgress": [
+          {
+            "case": 1,
+            "stages": [
+              "started",
+              "summary-visible",
+              "short-name",
+              "pickup",
+              "cash",
+              "still-missing"
+            ],
+            "stage": "still-missing",
+            "elapsedMs": 79941
+          },
+          {
+            "case": 2,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 47757
+          },
+          {
+            "case": 3,
+            "stages": [
+              "started",
+              "summary-visible",
+              "short-name",
+              "pickup",
+              "cash",
+              "still-missing"
+            ],
+            "stage": "still-missing",
+            "elapsedMs": 80443
+          },
+          {
+            "case": 4,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 39298
+          },
+          {
+            "case": 5,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 36251
+          },
+          {
+            "case": 6,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 46902
+          },
+          {
+            "case": 7,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 50568
+          },
+          {
+            "case": 8,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 43982
+          },
+          {
+            "case": 9,
+            "stages": [
+              "started",
+              "summary-visible",
+              "short-name",
+              "pickup",
+              "cash",
+              "still-missing"
+            ],
+            "stage": "still-missing",
+            "elapsedMs": 61716
+          },
+          {
+            "case": 10,
+            "stages": [
+              "started",
+              "summary-visible",
+              "verified"
+            ],
+            "stage": "verified",
+            "elapsedMs": 35056
+          }
+        ],
+        "elapsedMs": 575089,
+        "index": 2,
+        "offset": 20,
+        "code": 1
+      }
+    ]
+  }
+]

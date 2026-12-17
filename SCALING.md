@@ -52,9 +52,20 @@ Default lets e2e boot the simulator. Stagger delays successive starts by 55 seco
 | 60 | macos | 2 × 2 | stagger | Fail 45/60 | 7:52 | $1.104 | [49499102916](https://github.com/callstackincubator/ios-ci-benchmark/actions/runs/49499102916) |
 | 60 | macos | 2 × 2 | preboot | Fail 59/60 | 12:16 | $1.491 | [49501345944](https://github.com/callstackincubator/ios-ci-benchmark/actions/runs/49501345944) |
 
-## Estimates only
+## Parallel run.cloud follow-up, December 17
 
-No new Expo or run.cloud bookings. Each projection starts from a successful ten-case job, keeps its startup, first checkout and cleanup once per shard, then adds or subtracts the mean duration of cases 2–10 for each case above or below ten. Device time changes by the same amount, rounded up to seconds. We charge every shard and one prorated Linux runner. The table shows medians across the resulting scenarios and assumes equal shard speeds, enough capacity, no contention and no retries. A slow shard can delay the whole job.
+One two-vCPU Blacksmith Linux runner per job. We resolved the shared app directory before packaging it. Earlier setup attempts failed before the first case and are excluded here. The checkout assertion and plugin stayed unchanged. Costs include the runner and settled device seconds at $0.02/min.
+
+| Cases | Simulators | Verified | Job time | Attempt cost, prorated / rounded runner |
+| ---: | ---: | ---: | ---: | ---: |
+| [30](https://github.com/callstackincubator/ios-ci-benchmark/actions/runs/50097362559) | 3 | 25/30 | 9:48 | $0.4995 / $0.5003 |
+| [60](https://github.com/callstackincubator/ios-ci-benchmark/actions/runs/50097568541) | 5 | 58/60 | 9:59 | $0.8743 / $0.8743 |
+
+Both jobs failed. Six checkouts reached a summary with a shorter name than expected. One stopped before the summary with a snapshot engine error. We cannot infer a cost per passing job or an effect of concurrency from these two attempts.
+
+## Original December 15 estimates
+
+The model below predates the parallel run.cloud measurements. Each projection starts from a successful ten-case job, keeps its startup, first checkout and cleanup once per shard, then adds or subtracts the mean duration of cases 2–10 for each case above or below ten. Device time changes by the same amount, rounded up to seconds. We charge every shard and one prorated Linux runner. The table shows medians across the resulting scenarios and assumes equal shard speeds, enough capacity, no contention and no retries. A slow shard can delay the whole job.
 
 Expo's three samples had median setup of 44.7 s including 21.1 s to connect, then 19.4 s per warm checkout. The two successful run.cloud diagnostic jobs averaged 16.9 s setup including 3.6 s to connect, then 36.6 s per warm checkout. All three original ten-case run.cloud jobs failed the summary assertion. The diagnostics changed timing, so these numbers say little about the cost per successful run. Long projections may require a longer lease and workflow timeout. Expo uses $0.10/min and run.cloud $0.02/min, both prorated by second.
 
