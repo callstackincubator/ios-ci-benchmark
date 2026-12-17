@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { globSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { globSync, mkdtempSync, realpathSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { installLeasedApp } from '@e2e-dev/mobile/lease';
@@ -46,7 +46,8 @@ export function deviceRouter(session: string): DeviceProvider {
         'UNSUPPORTED_OPERATION',
       ];
       const reasons = known.filter(code => hints.includes(code));
-      if (args[0] === 'connect') writeFileSync('failure-code.txt', reasons.join(',') || 'unknown_connect_error');
+      if (args[0] === 'connect' || args[0] === 'install')
+        writeFileSync('failure-code.txt', args[0] + ':' + (reasons.join(',') || 'unknown'));
       throw Error(args[0] + ' failed');
     } finally {
       ms[args[0]] = Date.now() - start;
@@ -139,7 +140,8 @@ export function deviceRouter(session: string): DeviceProvider {
             save();
           }
         }
-        run(['install', appPath], env);
+        // Each shard links to the shared .app. Archive the bundle, not the symlink.
+        run(['install', vendor === 'runcloud' ? realpathSync(appPath) : appPath], env);
         // agent-device 0.22.4 starts one hosted daemon inside this disposable worker's state root.
         const dirs = globSync(join(root, 'cloud-connections', '*', 'daemon-*'));
         if (dirs.length !== 1 || !booking.leaseId) throw Error('Missing hosted lease');
