@@ -19,6 +19,18 @@ const cases = total / workers;
 const part = Number(process.env.BENCH_PART ?? 0);
 const base = part === 2 ? total : 0;
 const spacingMs = target === 'macos' && process.env.BENCH_STAGGER === 'true' ? 55000 : 0;
+if (target === 'runcloud') {
+  const response = await fetch('https://cloud.agent-device.dev/v1/catalog/view?platform=ios&vendor=runcloud&availability=live', {
+    headers: {authorization: 'Bearer ' + process.env.AGENT_DEVICE_CLOUD_API_KEY},
+    redirect: 'error', signal: AbortSignal.timeout(15000),
+  });
+  if (!response.ok) throw Error('Catalog HTTP ' + response.status);
+  const {data} = await response.json();
+  const offers = data.filter(o=>o.vendor==='runcloud' && o.platform==='ios');
+  if (!offers.length) throw Error('No matching catalog offers');
+  if (offers.every(o=>o.atAccountLimit)) throw Error('Account at capacity');
+  if (offers.every(o=>o.availability==='unavailable')) throw Error('No available capacity');
+}
 const start = Date.now();
 async function shard(index) {
   if (index && spacingMs) await delay(index * spacingMs);

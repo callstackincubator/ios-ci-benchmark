@@ -21,12 +21,20 @@ export function deviceRouter(session: string): DeviceProvider {
       );
       return JSON.parse(result).data;
     } catch (error) {
-      let reason;
+      const failureText = (error as { stdout?: string; stderr?: string });
+      const hints: string[] = [];
       try {
-        const failure = JSON.parse((error as { stdout: string }).stdout).error;
-        reason = failure.details?.reason ?? failure.code;
+        const failure = JSON.parse(failureText.stdout || failureText.stderr || '{}').error;
+        hints.push(failure.details?.reason, failure.details?.code, failure.code);
+        const message = String(failure.message ?? '').toLowerCase();
+        if (/unauthorized|invalid api key|401|authentication required/.test(message)) hints.push('unauthorized');
+        if (/forbidden|403/.test(message)) hints.push('forbidden');
       } catch {}
       const known = [
+        'unauthorized', 'forbidden', 'unsupported_vendor', 'vendor_not_allowed',
+        'cloud_plugin_required', 'no_vendor_matches', 'capacity', 'setup_required',
+        'budget_exceeded', 'key_budget_exceeded', 'account_cap_exceeded', 'sponsored_budget_exceeded',
+        'AUTH_REQUIRED', 'UNAUTHORIZED', 'INVALID_REQUEST', 'CLOUD_ERROR', 'NETWORK_ERROR',
         'concurrency_limit',
         'device_unavailable',
         'insufficient_balance',
@@ -37,7 +45,8 @@ export function deviceRouter(session: string): DeviceProvider {
         'INVALID_ARGS',
         'UNSUPPORTED_OPERATION',
       ];
-      if (known.includes(reason)) writeFileSync('failure-code.txt', reason);
+      const reasons = known.filter(code => hints.includes(code));
+      if (args[0] === 'connect') writeFileSync('failure-code.txt', reasons.join(',') || 'unknown_connect_error');
       throw Error(args[0] + ' failed');
     } finally {
       ms[args[0]] = Date.now() - start;
