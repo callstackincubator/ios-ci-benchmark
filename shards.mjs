@@ -10,8 +10,9 @@ const devices = JSON.parse(process.env.BENCH_DEVICES ?? 'null');
 const validLocalTotal = process.env.BENCH_SUITE === 'fixed-60'
   ? total === 60 && [4,5,6].includes(workers)
   : total === workers*3;
-if (devices ? (devices.length !== workers || !validLocalTotal || target !== 'macos') : ![30,60].includes(total) || !['limrun','macos'].includes(target) ||
+if (devices ? (devices.length !== workers || !validLocalTotal || target !== 'macos') : ![30,60].includes(total) || !['limrun','macos','runcloud'].includes(target) ||
     ![1,2,3,4,5,6,10].includes(workers) || total % workers ||
+    (target === 'runcloud' && workers !== (total === 30 ? 3 : 5)) ||
     (target === 'macos' && workers > 4) || (total === 30 && workers > 3))
   throw Error('Unsupported suite');
 const cases = total / workers;

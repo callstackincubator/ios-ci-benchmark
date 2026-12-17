@@ -41,7 +41,12 @@ jobs:
     if: >-
       (inputs.parallelism != 'scale' || (inputs.cases == '60' && inputs.target == 'limrun')) &&
       (inputs.parallelism != 'two-macs' || (inputs.cases == '60' && inputs.target == 'macos')) &&
-      github.ref == 'refs/heads/main' && (inputs.cases == '1' || inputs.cases == '10' || (inputs.host == 'blacksmith' && (inputs.target == 'macos' || inputs.target == 'limrun')))
+      github.ref == 'refs/heads/main' &&
+      (inputs.cases == '1' || inputs.cases == '10' ||
+        (inputs.host == 'blacksmith' && (inputs.target == 'macos' || inputs.target == 'limrun')) ||
+        (inputs.host == 'blacksmith' && inputs.target == 'runcloud' &&
+          ((inputs.cases == '30' && inputs.parallelism == '3') ||
+           (inputs.cases == '60' && inputs.parallelism == '5'))))
     strategy:
       fail-fast: false
       max-parallel: ${{ inputs.target == 'limrun' && 1 || 4 }}

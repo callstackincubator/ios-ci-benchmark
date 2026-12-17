@@ -12,7 +12,7 @@ const dir = mkdtempSync(join(tmpdir(),'shards-'));
 try {
   gh('run','download',id,'-D',dir);
   const rows = run.jobs.map(job=>{
-    const [,part,target,size,n] = /^(?:part ([12]) )?checkout \((macos|limrun)\) (30|60)x(\d+)$/.exec(job.name) ?? [];
+    const [,part,target,size,n] = /^(?:part ([12]) )?checkout \((macos|limrun|runcloud)\) (30|60)x(\d+)$/.exec(job.name) ?? [];
     const total = part ? 30 : Number(size);
     if (!target) throw Error('Unknown job');
     const data = JSON.parse(readFileSync(join(dir,'timing-'+(part?'part-'+part+'-':'')+target+'-'+n,'result.json'),'utf8'));
@@ -26,7 +26,7 @@ try {
     const seconds = (Date.parse(job.completedAt)-Date.parse(job.startedAt))/1000;
     const billed = data.shards.map(s=>s.ms.billed);
     const device = target==='macos'?0:billed.every(Number.isFinite)?
-      billed.reduce((sum,ms)=>sum+Math.ceil(ms/60000)*0.08,0):null;
+      billed.reduce((sum,ms)=>sum+(target==='runcloud'?Math.ceil(ms/1000)*0.02/60:Math.ceil(ms/60000)*0.08),0):null;
     const rate = target==='macos'?0.08:0.004;
     return {startedAt:job.startedAt,completedAt:job.completedAt,run:run.url,commit:run.headSha,conclusion:job.conclusion,seconds,
       usd:device===null?null:+(device+seconds/60*rate).toFixed(6),
