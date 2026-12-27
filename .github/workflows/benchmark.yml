@@ -8,6 +8,10 @@ on:
         options: [blacksmith, github-smoke]
         default: blacksmith
         required: true
+      verify_inputs:
+        description: Verify checkout inputs (1 or 10 cases only, excluded from timings)
+        type: boolean
+        default: false
       cases:
         description: Total checkouts per job
         type: choice
@@ -39,6 +43,7 @@ concurrency:
 jobs:
   checkout:
     if: >-
+      (!inputs.verify_inputs || inputs.cases == '1' || inputs.cases == '10') &&
       (inputs.parallelism != 'scale' || (inputs.cases == '60' && inputs.target == 'limrun')) &&
       (inputs.parallelism != 'two-macs' || (inputs.cases == '60' && inputs.target == 'macos')) &&
       github.ref == 'refs/heads/main' &&
@@ -79,6 +84,7 @@ jobs:
       - name: Measure checkout
         env:
           AGENT_DEVICE_CLOUD_API_KEY: ${{ matrix.target != 'macos' && secrets.AGENT_DEVICE_CLOUD_API_KEY || '' }}
+          BENCH_VERIFY_INPUTS: ${{ inputs.verify_inputs }}
           BENCH_WORKERS: ${{ matrix.workers }}
           BENCH_PREBOOT: ${{ inputs.preboot }}
           BENCH_STAGGER: ${{ inputs.stagger }}
