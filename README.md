@@ -6,7 +6,9 @@
 
 [30 and 60 tests in parallel](SCALING.md) covers local and remote simulators, startup strategies, failed attempts, and separate Expo and run.cloud projections.
 
-The [same e2e test](tests/checkout.e2e.ts) runs on a local iOS Simulator on a Blacksmith macOS M4 worker and on separate Linux x64 workers booking Limrun, Expo or run.cloud through DeviceRouter. Each job downloads the same checksum-verified [Agent Device Tester Release build](https://github.com/callstackincubator/ios-ci-benchmark/releases/tag/fixture-v1). The app build and queue time are excluded.
+The [same e2e test](tests/checkout.e2e.ts) runs on a local iOS Simulator on a Blacksmith macOS M4 worker and on separate Linux x64 workers booking Limrun, Expo or run.cloud through [DeviceRouter](https://router.agent-device.dev/). Each job downloads the same checksum-verified [Agent Device Tester Release build](https://github.com/callstackincubator/ios-ci-benchmark/releases/tag/fixture-v1). The app build and queue time are excluded.
+
+Callstack runs both this benchmark and DeviceRouter. To try the remote setup with your own app, see [Test iOS and Android in GitHub Actions](https://router.agent-device.dev/docs/ci).
 
 ## Ten checkouts sharing one simulator
 
